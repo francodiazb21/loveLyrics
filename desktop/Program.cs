@@ -36,7 +36,7 @@ static class Program
         var win = new LyricsWindow();
         var host = new NativeHost(win);
         win.Host = host;
-        if (demo) win.StartDemo();
+        if (demo) win.StartDemo(args.Contains("--grad"));
         else host.Start();
         app.Run();
     }
@@ -65,7 +65,7 @@ sealed class NativeHost
 
     public void Start()
     {
-        Send(new { type = "hello", version = "0.3.0" });
+        Send(new { type = "hello", version = "0.4.0" });
         var reader = new Thread(ReadLoop) { IsBackground = true, Name = "stdin" };
         reader.Start();
     }
@@ -180,13 +180,17 @@ sealed class LyricsWindow : Window
 
     // apariencia (la manda la extensión)
     double fontSize = 28;
+    Color textColor = Colors.White, textColor2 = Color.FromRgb(0xff, 0x6e, 0xb4);
+    bool gradient;              // degradado de arriba abajo en cada frase: de textColor a textColor2
     Brush textBrush = Brushes.White;
     int context = 2;
+    readonly DropShadowEffect outlineFx, haloFx;   // contorno fino y halo, del color que se elija (negro por defecto)
+    readonly LinearGradientBrush fadeMask;
 
     readonly Prefs prefs = Prefs.Load();
     readonly Border root;
     readonly Canvas view;
-    readonly Grid shadowHost;
+    readonly Grid shadowHost, glowHost;
     readonly StackPanel list;
     readonly TranslateTransform scroll = new();
     readonly TextBlock status;
@@ -216,21 +220,35 @@ sealed class LyricsWindow : Window
         // --- contenido ---
         list = new StackPanel { RenderTransform = scroll };
         // dos sombras: un contorno fino y un halo, para leerse sobre cualquier fondo
-        list.Effect = new DropShadowEffect { Color = Colors.Black, BlurRadius = 4, ShadowDepth = 0, Opacity = 1 };
-        shadowHost = new Grid { Effect = new DropShadowEffect { Color = Colors.Black, BlurRadius = 14, ShadowDepth = 0, Opacity = 0.75 } };
+        outlineFx = new DropShadowEffect { Color = Colors.Black, BlurRadius = 4, ShadowDepth = 0, Opacity = 1 };
+        haloFx = new DropShadowEffect { Color = Colors.Black, BlurRadius = 14, ShadowDepth = 0, Opacity = 0.75 };
+        list.Effect = outlineFx;
+        shadowHost = new Grid { Effect = haloFx };
         shadowHost.Children.Add(list);
+        glowHost = new Grid();      // capa exterior del resplandor (sin efecto si está apagado)
+        glowHost.Children.Add(shadowHost);
         view = new Canvas { ClipToBounds = true };
-        view.Children.Add(shadowHost);
-        view.OpacityMask = new LinearGradientBrush
+        view.Children.Add(glowHost);
+        // difuminado arriba y abajo. En coordenadas absolutas de la vista: con las relativas, WPF lo extendía sobre
+        // toda la letra de la canción (el contenido del Canvas, no lo visible), y la frase actual salía apagada al
+        // principio y al final de cada canción.
+        fadeMask = new LinearGradientBrush
         {
-            StartPoint = new Point(0, 0), EndPoint = new Point(0, 1),
+            MappingMode = BrushMappingMode.Absolute,
             GradientStops =
             {
                 new GradientStop(Colors.Transparent, 0), new GradientStop(Colors.Black, 0.2),
                 new GradientStop(Colors.Black, 0.8), new GradientStop(Colors.Transparent, 1)
             }
         };
-        view.SizeChanged += (_, _) => { shadowHost.Width = view.ActualWidth; Dispatcher.BeginInvoke(() => ShowIndex(current, true), DispatcherPriority.Loaded); };
+        view.OpacityMask = fadeMask;
+        view.SizeChanged += (_, _) =>
+        {
+            glowHost.Width = view.ActualWidth;
+            fadeMask.StartPoint = new Point(0, 0);
+            fadeMask.EndPoint = new Point(0, view.ActualHeight);
+            Dispatcher.BeginInvoke(() => ShowIndex(current, true), DispatcherPriority.Loaded);
+        };
 
         status = new TextBlock
         {
@@ -337,7 +355,28 @@ sealed class LyricsWindow : Window
             case "config":
                 if (m.TryGetProperty("fontSize", out var fs) && fs.TryGetDouble(out var f)) fontSize = Math.Clamp(f, 10, 120);
                 if (m.TryGetProperty("context", out var cx) && cx.TryGetInt32(out var c)) context = Math.Clamp(c, 0, 6);
-                try { textBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(Str(m, "color", "#ffffff"))); } catch { }
+                textColor = ParseColor(Str(m, "color"), textColor);
+                textColor2 = ParseColor(Str(m, "color2"), textColor2);
+                gradient = m.TryGetProperty("gradient", out var gr) && gr.ValueKind == JsonValueKind.True;
+                outlineFx.Color = ParseColor(Str(m, "outline"), outlineFx.Color);
+                // resplandor exterior: el halo pasa a ser del color elegido y se le suma una capa más amplia y suave
+                bool glow = m.TryGetProperty("glow", out var gl) && gl.ValueKind == JsonValueKind.True;
+                double glowSize = m.TryGetProperty("glowSize", out var gs) && gs.TryGetDouble(out var gsv) ? Math.Clamp(gsv, 2, 60) : 16;
+                if (glow)
+                {
+                    var gc = ParseColor(Str(m, "glowColor"), Color.FromRgb(0xff, 0x6e, 0xb4));
+                    haloFx.Color = gc; haloFx.BlurRadius = glowSize; haloFx.Opacity = 1;
+                    glowHost.Effect = new DropShadowEffect { Color = gc, BlurRadius = glowSize * 2, ShadowDepth = 0, Opacity = 0.7 };
+                }
+                else
+                {
+                    haloFx.Color = outlineFx.Color; haloFx.BlurRadius = 14; haloFx.Opacity = 0.75;
+                    glowHost.Effect = null;
+                }
+                textBrush = gradient
+                    ? new LinearGradientBrush(textColor, textColor2, 90)   // 90° = de arriba abajo, en cada frase
+                    : new SolidColorBrush(textColor);
+                textBrush.Freeze();
                 RebuildLines();
                 break;
             case "lyrics":
@@ -380,6 +419,11 @@ sealed class LyricsWindow : Window
                 break;
         }
         UpdateVisibility();
+    }
+
+    static Color ParseColor(string s, Color def)
+    {
+        try { return s.Length > 0 ? (Color)ColorConverter.ConvertFromString(s) : def; } catch { return def; }
     }
 
     static string Str(JsonElement e, string name, string def = "") =>
@@ -694,9 +738,10 @@ sealed class LyricsWindow : Window
     }
 
     // ---------------- demo (sin navegador) ----------------
-    public void StartDemo()
+    public void StartDemo(bool grad)
     {
-        Handle("""{"type":"config","fontSize":30,"color":"#ffffff","context":2}""");
+        Handle(grad ? """{"type":"config","fontSize":30,"color":"#ffffff","color2":"#ff6eb4","gradient":true,"outline":"#2a0018","glow":true,"glowColor":"#ff2d8a","glowSize":16,"context":2}"""
+            : """{"type":"config","fontSize":30,"color":"#ffffff","context":2}""");
         var demo = new[] { "loveLyrics · modo de prueba", "La letra flota sobre el escritorio", "sin ventana y sin fondo", "la frase actual se ve entera", "y las demás se desvanecen", "doble clic en el icono de la bandeja", "para moverla a otra pantalla", "♪" };
         var payload = new { type = "lyrics", lines = demo.Select((t, i) => new { t = i * 2.5, text = t }) };
         Handle(JsonSerializer.Serialize(payload));

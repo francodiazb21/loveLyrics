@@ -90,6 +90,29 @@ async function initSettings() {
     chrome.storage.sync.set({ context: Number(e.target.value) });
   });
   $('color').addEventListener('input', (e) => chrome.storage.sync.set({ color: e.target.value }));
+  $('gradient').checked = s.gradient;
+  $('color2').value = s.color2;
+  $('color2').disabled = !s.gradient;
+  $('outline').value = s.outline;
+  $('gradient').addEventListener('change', (e) => {
+    $('color2').disabled = !e.target.checked;
+    chrome.storage.sync.set({ gradient: e.target.checked });
+  });
+  $('color2').addEventListener('input', (e) => chrome.storage.sync.set({ color2: e.target.value }));
+  $('outline').addEventListener('input', (e) => chrome.storage.sync.set({ outline: e.target.value }));
+  $('glow').checked = s.glow;
+  $('glowColor').value = s.glowColor;
+  $('glowSize').value = s.glowSize; $('glowSizeOut').textContent = s.glowSize;
+  $('glowColor').disabled = $('glowSize').disabled = !s.glow;
+  $('glow').addEventListener('change', (e) => {
+    $('glowColor').disabled = $('glowSize').disabled = !e.target.checked;
+    chrome.storage.sync.set({ glow: e.target.checked });
+  });
+  $('glowColor').addEventListener('input', (e) => chrome.storage.sync.set({ glowColor: e.target.value }));
+  $('glowSize').addEventListener('input', (e) => {
+    $('glowSizeOut').textContent = e.target.value;
+    chrome.storage.sync.set({ glowSize: Number(e.target.value) });
+  });
   $('resetPos').addEventListener('click', () => chrome.storage.sync.set({ posX: LL.DEFAULTS.posX, posY: LL.DEFAULTS.posY }));
 }
 

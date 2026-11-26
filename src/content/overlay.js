@@ -35,7 +35,14 @@ LL.Overlay = class {
   .line { text-align: center; padding: .12em .4em; color: var(--ll-color, #fff); font-weight: 600;
     line-height: 1.3; opacity: .1; transform: scale(.86); transform-origin: center;
     transition: opacity .45s, transform .45s;
-    text-shadow: 0 0 2px #000, 0 0 6px rgb(0 0 0 / .9), 0 2px 10px rgb(0 0 0 / .8); }
+    text-shadow: 0 0 2px var(--ll-outline, #000), 0 0 6px color-mix(in srgb, var(--ll-outline, #000) 90%, transparent),
+      0 2px 10px color-mix(in srgb, var(--ll-outline, #000) 80%, transparent),
+      0 0 var(--ll-glow-size, 0px) var(--ll-glow, transparent), 0 0 calc(var(--ll-glow-size, 0px) * 2) var(--ll-glow, transparent); }
+  /* degradado de arriba abajo en cada frase; con el texto recortado, text-shadow se pintaría encima: drop-shadow */
+  .grad .line { background: linear-gradient(var(--ll-color, #fff), var(--ll-color2, #ff6eb4));
+    -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
+    filter: drop-shadow(0 0 1px var(--ll-outline, #000)) drop-shadow(0 0 4px color-mix(in srgb, var(--ll-outline, #000) 80%, transparent))
+      drop-shadow(0 0 calc(var(--ll-glow-size, 0px) / 2) var(--ll-glow, transparent)); }
   .line.d0 { opacity: 1; transform: scale(1); font-weight: 700; }
   .line.d1 { opacity: .45; transform: scale(.9); }
   .line.d2 { opacity: .22; transform: scale(.87); }
@@ -160,6 +167,11 @@ LL.Overlay = class {
   applySettings(s) {
     this.settings = { ...this.settings, ...s };
     this.host.style.setProperty('--ll-color', this.settings.color);
+    this.host.style.setProperty('--ll-color2', this.settings.color2);
+    this.host.style.setProperty('--ll-outline', this.settings.outline);
+    this.list.classList.toggle('grad', !!this.settings.gradient);
+    this.host.style.setProperty('--ll-glow', this.settings.glow ? this.settings.glowColor : 'transparent');
+    this.host.style.setProperty('--ll-glow-size', (this.settings.glow ? this.settings.glowSize : 0) + 'px');
     this.list.style.fontSize = this.settings.fontSize + 'px';
     this.place();
     this.paintPipBg();

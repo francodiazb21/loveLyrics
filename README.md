@@ -33,11 +33,11 @@ El navegador abre el programa solo cuando suena una canción y lo cierra cuando 
   del ratón afina en pasos de 0,1 s. Termina con Esc, clic derecho o volviendo a pulsar la opción.
 - **Menú del icono (clic derecho):** desfase (arriba), Ajustar la letra con el ratón, Mover y cambiar tamaño, Ocultar
   la letra, Volver abajo al centro, Salir.
-- Tamaño, color y número de frases se cambian desde el icono de la extensión.
+- Tamaño, color (con degradado opcional), color del contorno, resplandor exterior y número de frases se cambian desde el icono de la extensión.
 - Si el programa no está instalado o lo cierras, la letra vuelve a verse dentro de la página.
 - Desinstalar: `desktop\desinstalar.cmd`.
 - Errores del programa: `%APPDATA%\loveLyrics\error.log`. Prueba sin navegador:
-  `LoveLyricsDesktop.exe --demo`.
+  `LoveLyricsDesktop.exe --demo` (`--demo --grad` para ver el degradado y el resplandor).
 - La extensión lleva un ID fijo (campo `key` de `manifest.json`) para que el programa la reconozca. Si se cambia la
   clave (`node tools/extension-key.js --new`), hay que volver a ejecutar `instalar.cmd`.
 
@@ -56,7 +56,7 @@ El navegador abre el programa solo cuando suena una canción y lo cierra cuando 
   - un interruptor para activar o desactivar la extensión,
   - la canción detectada y el desfase,
   - **corregir artista/canción** si la detección falló (se recuerda para ese vídeo),
-  - tamaño de letra, cuántas frases se ven alrededor de la actual, color, y un botón para recolocar el panel.
+  - tamaño de letra, cuántas frases se ven alrededor de la actual, color, degradado, contorno, resplandor, y un botón para recolocar el panel.
 
 ## Cómo funciona
 - `src/content/identify.js`: saca artista y canción del título del vídeo y del canal (o de los metadatos de

@@ -11,10 +11,21 @@ $dest = Join-Path $env:LOCALAPPDATA 'loveLyrics\desktop'
 $extId = (& node (Join-Path $root 'tools\extension-key.js')).Trim()
 if ($extId -notmatch '^[a-p]{32}$') { throw "No se pudo calcular el ID de la extensión (¿está instalado Node.js?)" }
 
-Get-Process LoveLyricsDesktop -ErrorAction SilentlyContinue | Stop-Process -Force
-Write-Host "Compilando y copiando a $dest ..."
-& dotnet publish (Join-Path $PSScriptRoot 'LoveLyricsDesktop.csproj') -c Release -o $dest --nologo -v q
+Write-Host "Compilando ..."
+# se compila aparte y luego se copia: si el navegador está abierto, vuelve a lanzar el programa al instante y
+# bloquearía los archivos durante toda la compilación
+$stage = Join-Path $env:TEMP 'loveLyrics-publish'
+if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+& dotnet publish (Join-Path $PSScriptRoot 'LoveLyricsDesktop.csproj') -c Release -o $stage --nologo -v q
 if ($LASTEXITCODE -ne 0) { throw "Falló la compilación" }
+Write-Host "Copiando a $dest ..."
+New-Item -ItemType Directory -Force $dest | Out-Null
+for ($i = 1; ; $i++) {
+  Get-Process LoveLyricsDesktop -ErrorAction SilentlyContinue | Stop-Process -Force
+  try { Copy-Item (Join-Path $stage '*') $dest -Recurse -Force -ErrorAction Stop; break }
+  catch { if ($i -ge 20) { throw "No se pudo copiar (¿programa abierto?): $_" }; Start-Sleep -Milliseconds 300 }
+}
+Remove-Item $stage -Recurse -Force
 
 $exe = Join-Path $dest 'LoveLyricsDesktop.exe'
 $manifestPath = Join-Path $dest "$name.json"

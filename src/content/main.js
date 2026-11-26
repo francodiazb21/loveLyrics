@@ -48,7 +48,11 @@
   const desktopWanted = () => S.settings.enabled && S.settings.mode === 'desktop' && alive();
   const desktopActive = () => desktopWanted() && S.desktop.status === 'ok';
 
-  const dConfig = () => ({ type: 'config', fontSize: S.settings.fontSize, color: S.settings.color, context: S.settings.context });
+  const dConfig = () => ({
+    type: 'config', fontSize: S.settings.fontSize, color: S.settings.color, context: S.settings.context,
+    gradient: S.settings.gradient, color2: S.settings.color2, outline: S.settings.outline,
+    glow: S.settings.glow, glowColor: S.settings.glowColor, glowSize: S.settings.glowSize
+  });
   const dContent = () => (S.lines.length
     ? { type: 'lyrics', lines: S.lines, approx: S.approx, title: S.lyrics ? `${S.lyrics.artist} – ${S.lyrics.track}` : '' }
     : { type: 'status', text: S.info ? S.status : '' });
