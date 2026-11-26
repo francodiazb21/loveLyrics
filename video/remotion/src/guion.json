@@ -7,13 +7,13 @@
     {
       "escena": 1,
       "dur": 3,
-      "visual": "1080x1920, fondo degradado morado→negro. En el centro, captura de OBS del navegador (16:9) escalada al 92% del ancho, esquinas redondeadas y sombra; encima, la ventana flotante de loveLyrics con tres líneas de letra en tipografía grande. Un halo de luz late detrás de la tarjeta. Titular grande abajo, centrado.",
-      "texto": "La letra, sin salir",
-      "voz": "Mira la letra sin salir del vídeo.",
-      "recurso": "captura: navegador con un vídeo musical reproduciéndose y la ventana flotante de loveLyrics encima mostrando la letra — grabar con OBS solo la ventana del navegador, sin notificaciones, correos ni datos personales",
+      "visual": "1080x1920, fondo degradado morado→negro. En el centro, captura de OBS del navegador (16:9) escalada al 92% del ancho, esquinas redondeadas y sombra; encima, la letra flotante de loveLyrics en tipografía grande, sin caja ni fondo detrás. Un halo de luz late detrás de la tarjeta. Titular grande abajo, centrado.",
+      "texto": "La letra, encima de todo",
+      "voz": "La letra, flotando encima de todo.",
+      "recurso": "captura: navegador con un vídeo musical reproduciéndose y la letra de loveLyrics encima, grabado con OBS sin notificaciones, correos ni datos personales",
       "anim": "zoom lento",
       "notas": "Música libre de derechos a -38 LUFS (18-20 dB bajo la voz); golpe suave en el primer fotograma como gancho.",
-      "vozSeg": 2.88
+      "vozSeg": 3.072
     },
     {
       "escena": 2,
@@ -29,90 +29,90 @@
     {
       "escena": 3,
       "dur": 6,
-      "visual": "Fondo vuelve al color. Primer plano de la barra de extensiones de Edge y, al lado, la de Chrome; el icono de loveLyrics se resalta con un círculo de luz y la ventana flotante aparece bajo él. Dos etiquetas pequeñas: «Edge» y «Chrome».",
+      "visual": "Fondo vuelve al color. Primer plano de la barra de extensiones de Edge y, al lado, la de Chrome; el icono de loveLyrics se resalta con un círculo de luz. Dos etiquetas pequeñas: «Edge» y «Chrome».",
       "texto": "Para Edge y Chrome",
       "voz": "loveLyrics es un complemento para Edge y Chrome que se añade a tu navegador.",
       "recurso": "captura: barra de herramientas de Edge y de Chrome con el icono de loveLyrics fijado, grabada con OBS en primer plano",
       "anim": "texto que aparece",
-      "notas": "Sonido suave de «clic» al iluminar el icono.",
+      "notas": "Sonido suave de «clic» al iluminar el icono. Voz apretada: 14 palabras en 6 s; si no cabe, acortar el texto, no subir el rate.",
       "vozSeg": 4.656
     },
     {
       "escena": 4,
-      "dur": 7,
-      "visual": "Zoom sobre la ventana flotante: arriba, el título y el artista de la canción en grande; debajo, el bloque de letra. Se resalta el título con un subrayado animado.",
+      "dur": 6.5,
+      "visual": "Zoom sobre la letra flotante: arriba, el título y el artista de la canción en grande; debajo, el bloque de letra. Se resalta el título con un subrayado animado.",
       "texto": "Reconoce la canción",
-      "voz": "Cuando suena algo que te gusta, loveLyrics identifica la canción y te muestra el título y el artista.",
-      "recurso": "captura: ventana flotante de loveLyrics mostrando el título y el artista de una canción, grabada con OBS con el navegador de fondo",
+      "voz": "Reconoce la canción y te muestra el título y el artista.",
+      "recurso": "captura: letra flotante de loveLyrics mostrando el título y el artista, grabada con OBS con el navegador de fondo",
       "anim": "zoom lento",
-      "notas": "Subrayado que se dibuja de izquierda a derecha, sincronizado con la palabra «identifica».",
-      "vozSeg": 6.216
+      "notas": "Subrayado que se dibuja de izquierda a derecha, sincronizado con la palabra «reconoce».",
+      "vozSeg": 3.816
     },
     {
       "escena": 5,
-      "dur": 7,
-      "visual": "La misma ventana flotante, ahora con la letra ocupando el cuerpo y desplazándose lentamente hacia arriba; fondo con el vídeo musical desenfocado detrás.",
+      "dur": 6.5,
+      "visual": "La misma letra flotante, ahora con la letra ocupando el cuerpo y desplazándose lentamente hacia arriba; fondo con el vídeo musical desenfocado detrás.",
       "texto": "La letra, al momento",
-      "voz": "Y saca la letra al momento, sin que tengas que escribir nada ni buscar en Google.",
-      "recurso": "captura: ventana flotante de loveLyrics con la letra de la canción, desplazándola despacio con la rueda del ratón, grabada con OBS",
+      "voz": "Y saca la letra al momento, sin escribir nada ni buscar en Google.",
+      "recurso": "captura: letra flotante de loveLyrics desplazándose despacio con la rueda del ratón, grabada con OBS",
       "anim": "deslizar",
       "notas": "Desplazamiento constante y lento; ligero desenfoque en el fondo para que el texto destaque.",
-      "vozSeg": 5.232
+      "vozSeg": 4.608
     },
     {
       "escena": 6,
-      "dur": 6.5,
-      "visual": "Plano completo del navegador: el vídeo sigue reproduciéndose y la ventana flotante de loveLyrics está encima, en una esquina, sin tapar el centro. Un círculo resalta que no hay cambio de pestaña.",
-      "texto": "Flotante, sobre la página",
-      "voz": "Todo en una ventana flotante encima de la página: sigues viendo el vídeo mientras lees.",
-      "recurso": "captura: navegador reproduciendo un vídeo con la ventana flotante de loveLyrics encima, sin cambiar de pestaña, grabado con OBS",
+      "dur": 7,
+      "visual": "Escritorio limpio con el navegador minimizado y otro programa delante; la letra de loveLyrics sigue visible encima del programa, sin caja ni fondo. Rótulo pequeño: «navegador minimizado».",
+      "texto": "Siguen encima de todo",
+      "voz": "Minimiza el navegador o cambia de programa: las letras siguen ahí, encima de todo.",
+      "recurso": "captura: escritorio sin iconos personales con el navegador minimizado y la letra flotante sobre otro programa, grabada con OBS",
       "anim": "fundido",
-      "notas": "Marca visual de pestaña que no cambia; mantener el foco en la esquina de la ventana flotante.",
-      "vozSeg": 5.592
+      "notas": "Aquí se ve que no hay ventana, solo texto; sin notificaciones ni nombres de archivo personales.",
+      "vozSeg": 5.64
     },
     {
       "escena": 7,
-      "dur": 6.5,
-      "visual": "Pantalla dividida en tres columnas verticales iguales, separadas por líneas finas: columna 1, el icono del navegador; columna 2, el título y el artista; columna 3, la letra flotante. Cada columna con su etiqueta corta debajo.",
-      "texto": "Reconoce · Letra · Flotante",
-      "voz": "Reconoce, muestra y no te hace cambiar de pestaña. Tres cosas, un complemento.",
-      "recurso": "captura: tres recortes de la misma sesión de OBS (icono, título y artista, letra flotante) para las tres columnas",
-      "anim": "pantalla dividida",
-      "notas": "Las tres columnas entran escalonadas 0,15 s cada una; etiquetas con «texto que aparece».",
-      "vozSeg": 6.456
+      "dur": 7,
+      "visual": "El cursor arrastra la letra flotante por la pantalla: de una esquina al centro y luego a una segunda pantalla. Un trazo fino marca el recorrido.",
+      "texto": "Muévela donde quieras",
+      "voz": "Arrástrala donde la necesites: a una esquina, al centro o a tu segunda pantalla.",
+      "recurso": "captura: cursor arrastrando la letra flotante y soltándola en otra pantalla, grabada con OBS",
+      "anim": "deslizar",
+      "notas": "Si solo hay un monitor, grabar el arrastre dentro de la misma pantalla y anotarlo en guion.md.",
+      "vozSeg": 5.808
     },
     {
       "escena": 8,
-      "dur": 6.5,
-      "visual": "Detalle de la barra de extensiones: el cursor pulsa el icono de loveLyrics y la ventana flotante se abre al instante sobre la página. Etiquetas «Edge» y «Chrome» a los lados.",
-      "texto": "Edge y Chrome",
-      "voz": "Funciona en Edge y en Chrome, y se abre desde el icono del navegador.",
-      "recurso": "captura: cursor pulsando el icono de loveLyrics en la barra del navegador y abriéndose la ventana flotante, grabado con OBS",
-      "anim": "texto que aparece",
-      "notas": "Sonido de clic sincronizado con la apertura de la ventana.",
-      "vozSeg": 4.56
+      "dur": 6,
+      "visual": "Pantalla dividida en tres columnas verticales iguales, separadas por líneas finas: columna 1, el icono del navegador; columna 2, el título y el artista; columna 3, la letra flotante encima de una ventana minimizada. Cada columna con su etiqueta corta debajo.",
+      "texto": "Reconoce · Letra · Siempre encima",
+      "voz": "Reconoce, muestra y se queda encima. Tres cosas, un complemento.",
+      "recurso": "captura: tres recortes de la misma sesión de OBS (icono, título y artista, letra flotante) para las tres columnas",
+      "anim": "pantalla dividida",
+      "notas": "Las tres columnas entran escalonadas 0,15 s cada una; etiquetas con «texto que aparece».",
+      "vozSeg": 5.736
     },
     {
       "escena": 9,
       "dur": 6,
       "visual": "Fondo negro con anillo de luz; el logo de loveLyrics aparece en el centro y crece hasta ocupar un tercio del ancho. Debajo, el nombre en tipografía grande.",
       "texto": "loveLyrics",
-      "voz": "loveLyrics: la letra de la canción, flotando en tu navegador.",
+      "voz": "loveLyrics: la letra de tu canción, flotando donde tú quieras.",
       "recurso": "logo",
       "anim": "logo animado",
       "notas": "El anillo de luz se expande con un destello suave; la música sube un poco en este plano.",
-      "vozSeg": 4.584
+      "vozSeg": 4.776
     },
     {
       "escena": 10,
-      "dur": 6,
-      "visual": "Logo pequeño arriba y, debajo, captura desenfocada del navegador con la ventana flotante. En el centro, el texto de llamada a la acción en dos líneas grandes y un botón simulado con el icono de Chrome/Edge.",
-      "texto": "Añádelo a tu navegador",
-      "voz": "Añádelo a Edge o a Chrome y pruébalo con la próxima canción que te enganche.",
-      "recurso": "captura: navegador con la ventana flotante de loveLyrics, reutilizada de la escena 6 y desenfocada",
+      "dur": 7,
+      "visual": "Logo pequeño arriba y, debajo, captura desenfocada de la letra flotante. En el centro, el texto «Muy pronto en Edge y Chrome» en dos líneas grandes, sin botón de instalar.",
+      "texto": "Muy pronto en Edge y Chrome",
+      "voz": "loveLyrics llega muy pronto a Edge y a Chrome.",
+      "recurso": "captura: letra flotante de loveLyrics, reutilizada de la escena 6 y desenfocada",
       "anim": "fundido",
-      "notas": "Cierre con fundido a negro de 0,5 s; música baja de nuevo al nivel de fondo.",
-      "vozSeg": 4.704
+      "notas": "Cierre con fundido a negro de 0,5 s; música baja de nuevo al nivel de fondo. No está publicado todavía: «Muy pronto» y sin botón (qa de la tarjeta).",
+      "vozSeg": 3.336
     }
   ]
 }

@@ -81,7 +81,12 @@ const Centro: React.FC<{children: React.ReactNode; y?: number}> = ({children, y 
 );
 
 // ---------- escenas ----------
-const LETRA: Rect = {x: 300, y: 330, w: 1320, h: 600};      // la letra flotando sobre el vídeo
+// Tomas: la letra es la del programa de escritorio (sin caja ni fondo), encima del vídeo o de otro programa
+// (la letra del programa queda centrada en x≈1330 de la toma y ocupa ~760-1905)
+const VIDEO_E: Rect = {x: 300, y: 150, w: 1620, h: 858};    // vídeo del navegador con la letra encima
+const LETRA_E: Rect = {x: 720, y: 440, w: 1200, h: 520};    // solo la letra
+const ZONA6: Rect = {x: 400, y: 0, w: 1520, h: 1080};       // Paint con la letra y la barra de tareas
+const PANTALLA: Rect = {x: 0, y: 0, w: 1920, h: 1080};      // pantalla entera (con la barra de tareas)
 const NAVEGADOR: Rect = {x: 0, y: 0, w: 1920, h: 1008};     // ventana entera sin la barra de tareas
 const POPUP: Rect = {x: 1150, y: 100, w: 520, h: 330};      // ventana del icono: canción detectada
 
@@ -95,7 +100,7 @@ const E1 = () => {
     <Centro y={-140}>
       <div style={{position: 'absolute', width: 1100, height: 700, borderRadius: '50%', background: ROSA,
         filter: 'blur(140px)', opacity: halo}} />
-      <Recorte src="capturas/escena-01.mp4" r={LETRA} w={994} zoom={zoom * golpe} />
+      <Recorte src="capturas/escena-01.mp4" r={VIDEO_E} w={994} zoom={zoom * golpe} />
     </Centro>
     <Titular texto={guion.escenas[0].texto} retraso={2} />
   </>);
@@ -146,8 +151,8 @@ const E4 = () => {
   const f = useCurrentFrame(), durationInFrames = framesDe(guion.escenas[3]);
   const zoom = interpolate(f, [0, durationInFrames], [1, 1.08]);
   const k = 994 / POPUP.w;
-  // subrayado bajo «Luis Fonsi – Despacito» (x 1184-1455, y 250 en la toma), con la palabra «identifica»
-  const t0 = Math.round(1.6 * FPS);
+  // subrayado bajo «Luis Fonsi – Despacito» (x 1184-1455, y 250 en la toma), con la palabra «reconoce»
+  const t0 = Math.round(0.3 * FPS);
   const u = interpolate(f, [t0, t0 + 18], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (<>
     <Fondo />
@@ -165,32 +170,66 @@ const E4 = () => {
 const E5 = () => (<>
   <AbsoluteFill><OffthreadVideo src={staticFile('capturas/escena-05.mp4')} muted
     style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(40px) brightness(.45) saturate(1.3)'}} /></AbsoluteFill>
-  <Centro y={-60}><Recorte src="capturas/escena-05.mp4" r={LETRA} w={1020} /></Centro>
+  <Centro y={-60}><Recorte src="capturas/escena-05.mp4" r={LETRA_E} w={1020} /></Centro>
   <Titular texto={guion.escenas[4].texto} arriba />
 </>);
 
+// Navegador minimizado (su icono en la barra de tareas, ≈1260,1044) y Paint delante: la letra sigue encima
 const E6 = () => {
-  const k = 1000 / NAVEGADOR.w;
+  const k = 994 / ZONA6.w, ix = (1260 - ZONA6.x) * k;
   return (<>
     <Fondo />
     <Centro y={40}>
       <div style={{position: 'relative'}}>
-        <Recorte src="capturas/escena-06.mp4" r={NAVEGADOR} w={1000} radio={24} />
-        {/* una sola pestaña: no hay que cambiar de pestaña */}
-        <Aro x={(230 - NAVEGADOR.x) * k} y={30 * k} r={56} desde={30} />
+        <Recorte src="capturas/escena-06.mp4" r={ZONA6} w={994} radio={24} />
+        <Aro x={ix} y={1044 * k} r={40} desde={24} />
+        <Etiqueta texto="navegador minimizado" retraso={30}
+          style={{left: ix - 250, top: 1080 * k + 40, fontSize: 38, padding: '10px 26px'}} />
       </div>
     </Centro>
     <Titular texto={guion.escenas[5].texto} arriba />
   </>);
 };
 
-// Pantalla dividida: en vertical, tres franjas (icono · canción · letra) en vez de tres columnas estrechas
+// La letra se arrastra por la pantalla (modo «mover» del programa). Recorrido del ratón en la toma (px de la Kamvas)
+// y en qué segundo del clip llega a cada punto; el trazo fino lo dibuja detrás del cursor.
+const RECORRIDO = [{x: 960, y: 525, t: 1.9}, {x: 776, y: 250, t: 3.3}, {x: 1166, y: 610, t: 5.05}, {x: 960, y: 480, t: 6.4}];
 const E7 = () => {
+  const f = useCurrentFrame(), t = f / FPS, k = 994 / PANTALLA.w;
+  const pts: string[] = [];
+  for (let i = 0; i < RECORRIDO.length; i++) {
+    const a = RECORRIDO[i];
+    if (t < a.t) {
+      if (i > 0) {
+        const b = RECORRIDO[i - 1], u = (t - b.t) / (a.t - b.t), e = 0.5 - Math.cos(Math.max(0, u) * Math.PI) / 2;
+        if (u > 0) pts.push(`${(b.x + (a.x - b.x) * e) * k},${(b.y + (a.y - b.y) * e) * k}`);
+      }
+      break;
+    }
+    pts.push(`${a.x * k},${a.y * k}`);
+  }
+  return (<>
+    <Fondo />
+    <Centro y={40}>
+      <div style={{position: 'relative'}}>
+        <Recorte src="capturas/escena-07.mp4" r={PANTALLA} w={994} radio={24} />
+        <svg width={994} height={559} style={{position: 'absolute', left: 0, top: 0}}>
+          <polyline points={pts.join(' ')} fill="none" stroke={ROSA} strokeWidth={5} strokeDasharray="12 10"
+            strokeLinecap="round" style={{filter: `drop-shadow(0 0 8px ${ROSA})`}} />
+        </svg>
+      </div>
+    </Centro>
+    <Titular texto={guion.escenas[6].texto} arriba />
+  </>);
+};
+
+// Pantalla dividida: en vertical, tres franjas (icono · canción · letra) en vez de tres columnas estrechas
+const E8 = () => {
   const f = useCurrentFrame(), {fps} = useVideoConfig();
   const franjas: {src: string; r: Rect; label: string; desde: number}[] = [
     {src: 'capturas/escena-03.mp4', r: {x: 1440, y: 52, w: 420, h: 90}, label: 'Reconoce', desde: 0.5},
     {src: 'capturas/escena-04.mp4', r: {x: 1162, y: 175, w: 470, h: 100}, label: 'Letra', desde: 1},
-    {src: 'capturas/escena-05.mp4', r: {x: 330, y: 540, w: 1260, h: 270}, label: 'Flotante', desde: 0},
+    {src: 'capturas/escena-06.mp4', r: {x: 720, y: 560, w: 1200, h: 280}, label: 'Siempre encima', desde: 1},
   ];
   return (<>
     <Fondo />
@@ -203,24 +242,7 @@ const E7 = () => {
         {i < 2 ? <div style={{position: 'absolute', left: 0, right: 0, top: 425, height: 2, background: 'rgba(255,255,255,.15)'}} /> : null}
       </div>);
     })}
-    <Titular texto={guion.escenas[6].texto} arriba tam={84} />
-  </>);
-};
-
-const ANCHO8: Rect = {x: 700, y: 40, w: 1220, h: 960};
-const E8 = () => {
-  const k = 994 / ANCHO8.w;
-  return (<>
-    <Fondo />
-    <Centro y={40}>
-      <div style={{position: 'relative'}}>
-        <Recorte src="capturas/escena-08.mp4" r={ANCHO8} w={994} />
-        <Aro x={(1642 - ANCHO8.x) * k} y={(94 - ANCHO8.y) * k} r={50} desde={36} />
-      </div>
-    </Centro>
-    <Etiqueta texto="Edge" retraso={30} style={{left: 160, bottom: 260}} />
-    <Etiqueta texto="Chrome" retraso={40} style={{right: 160, bottom: 260}} />
-    <Titular texto={guion.escenas[7].texto} arriba />
+    <Titular texto={guion.escenas[7].texto} arriba tam={84} />
   </>);
 };
 
@@ -241,20 +263,19 @@ const E9 = () => {
 };
 
 const E10 = () => {
-  const f = useCurrentFrame(), {fps} = useVideoConfig(), durationInFrames = framesDe(guion.escenas[9]);
-  const s = spring({frame: f - 14, fps, config: {damping: 12}});
+  // No está publicado todavía: «Muy pronto», sin botón de instalar (qa de la tarjeta)
+  const f = useCurrentFrame(), durationInFrames = framesDe(guion.escenas[9]);
   const negro = interpolate(f, [durationInFrames - 15, durationInFrames], [0, 1], {extrapolateLeft: 'clamp'});
   return (<>
     <AbsoluteFill><OffthreadVideo src={staticFile('capturas/escena-06.mp4')} muted startFrom={30}
       style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(28px) brightness(.4)'}} /></AbsoluteFill>
     <Img src={staticFile('logo.png')} style={{position: 'absolute', left: 440, top: 200, width: 200, height: 200}} />
-    <div style={{position: 'absolute', left: 60, right: 60, top: 640, textAlign: 'center', color: 'white', fontFamily: FUENTE,
-      fontWeight: 900, fontSize: 124, lineHeight: 1.05, textShadow: `0 0 40px ${ROSA}88`}}>
-      <Linea t="Añádelo a tu" d={0} /><Linea t="navegador" d={6} />
+    <div style={{position: 'absolute', left: 60, right: 60, top: 700, textAlign: 'center', color: 'white', fontFamily: FUENTE,
+      fontWeight: 900, fontSize: 124, lineHeight: 1.1, textShadow: `0 0 40px ${ROSA}88`}}>
+      <Linea t="Muy pronto en" d={0} />
+      <div style={{background: `linear-gradient(90deg, ${ROSA}, #c084fc)`, WebkitBackgroundClip: 'text', color: 'transparent'}}>
+        <Linea t="Edge y Chrome" d={6} /></div>
     </div>
-    <div style={{position: 'absolute', left: 190, right: 190, top: 1120, padding: '34px 0', borderRadius: 999, textAlign: 'center',
-      background: `linear-gradient(90deg, ${ROSA}, ${VIOLETA})`, color: 'white', fontFamily: FUENTE, fontWeight: 800, fontSize: 52,
-      transform: `scale(${s})`, boxShadow: `0 20px 60px ${ROSA}66`}}>＋ Edge · Chrome</div>
     <AbsoluteFill style={{background: '#000', opacity: negro}} />
   </>);
 };
