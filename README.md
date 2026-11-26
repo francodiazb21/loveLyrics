@@ -79,7 +79,9 @@ El navegador abre el programa solo cuando suena una canción y lo cierra cuando 
   mucho 5 de LRCLIB, 4 de NetEase y 2 de lyrics.ovh, sin copias repetidas. Lo que devuelven se trata siempre como
   texto (se recorta y se quitan caracteres de control; nunca se interpreta como HTML). De NetEase se quitan las líneas
   de créditos (作词, Composer, Album…). Los resultados se guardan en caché mientras dure la sesión, y la letra elegida a
-  mano se guarda entera (`pick:<vídeo>` en `chrome.storage.local`).
+  mano se guarda entera en disco (`chrome.storage.local`): para ese vídeo (`pick:<vídeo>`) y para la canción
+  (`song:<artista título>`), así otro vídeo de la misma canción (videoclip, audio, lyric video, YouTube Music) la usa
+  sin volver a buscar. «Volver a la carga automática» olvida las dos.
 - `src/content/lrc.js`: lee el formato LRC. Si solo hay letra sin tiempos, la reparte a lo largo de la canción y el
   panel lo marca como «aprox.».
 - `src/content/overlay.js`: el panel, dentro de un Shadow DOM para que los estilos de YouTube no le afecten.

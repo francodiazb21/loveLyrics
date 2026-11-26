@@ -46,6 +46,40 @@
   const signature = (info) => (info ? info.videoId + '|' + info.rawTitle : null);
   const playing = () => { const v = video(); return !!v && !v.paused && !adShowing(); };
 
+  // ---------- letra elegida a mano: se recuerda por vídeo y por canción ----------
+  // `pick:<videoId>` = este vídeo; `song:<artista título>` = la misma canción en cualquier otro vídeo
+  // (videoclip, audio, lyric video, YouTube Music). Las claves de canción salen de las búsquedas con
+  // artista (no de las de solo título, que chocarían entre canciones) y del artista/título de la letra.
+  const normKey = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  function songKeys(queries, lyrics) {
+    const keys = new Set();
+    const add = (artist, track) => {
+      const k = normKey(`${artist || ''} ${track || ''}`);
+      if (artist && track && k.includes(' ')) keys.add('song:' + k);
+    };
+    for (const q of queries || []) add(q.artist, q.track);
+    if (lyrics) add(lyrics.artist, lyrics.track);
+    return [...keys];
+  }
+  async function savePick(info, c) {
+    const data = { ['pick:' + info.videoId]: c };
+    for (const k of songKeys(S.queries, c)) data[k] = c;
+    await chrome.storage.local.set(data);
+  }
+  async function findPick(info, queries) {
+    const pickKey = 'pick:' + info.videoId;
+    const keys = [pickKey, ...songKeys(queries)];
+    const got = await chrome.storage.local.get(keys);
+    for (const k of keys) if (got[k]?.synced || got[k]?.plain) return got[k];
+    return null;
+  }
+  // Olvida la elección de este vídeo y la de la canción (con lo que se buscó y con la letra cargada).
+  async function forgetPick(info, queries = S.queries) {
+    const keys = ['pick:' + info.videoId, ...songKeys(queries, S.picked ? S.lyrics : null)];
+    await chrome.storage.local.remove(keys);
+  }
+
   // ---------- programa de escritorio (letra transparente fuera del navegador) ----------
   // Si está instalado, la letra se ve allí y el panel de la página se oculta. Si no, se usa el panel.
   // Solo una pestaña «posee» el escritorio: la que está sonando (needSync = otra pestaña lo tiene).
@@ -168,11 +202,10 @@
     const duration = v && isFinite(v.duration) && !adShowing() ? v.duration : 0;
     S.queries = queries; S.duration = duration;
 
-    // letra elegida a mano en el popup para este vídeo: se usa tal cual, sin buscar
-    const pickKey = 'pick:' + info.videoId;
-    const pick = (await chrome.storage.local.get(pickKey))[pickKey];
+    // letra elegida a mano en el popup para este vídeo o esta canción: se usa tal cual, sin buscar
+    const pick = await findPick(info, queries);
     if (S.loadedSig !== sig) return;
-    if (pick?.synced || pick?.plain) {
+    if (pick) {
       S.picked = true;
       await applyLyrics(pick);
       return;
@@ -319,12 +352,17 @@
       if (msg.type === 'setOffset' && Number.isFinite(msg.value)) await setOffset(Math.max(-60, Math.min(60, msg.value)));
       if (msg.type === 'resetOffset') await setOffset(0);
       if (msg.type === 'override' && current()) {
+        // otro nombre = otra canción: la elección de este vídeo ya no vale (la de la canción anterior se queda)
         await chrome.storage.local.remove('pick:' + current().videoId);
         await chrome.storage.local.set({ ['ovr:' + current().videoId]: { artist: msg.artist || '', track: msg.track } });
         await load(LL.identify() || current());
       }
       if (msg.type === 'clearOverride' && current()) {
-        await chrome.storage.local.remove(['ovr:' + current().videoId, 'pick:' + current().videoId]);
+        // vuelta a lo automático: también se olvida lo elegido para el nombre detectado
+        const auto = LL.identify() || current();
+        await forgetPick(current());
+        await forgetPick(auto, auto.queries);
+        await chrome.storage.local.remove('ovr:' + current().videoId);
         await load(LL.identify() || current());
       }
       if (msg.type === 'research' && LL.identify()) await load(LL.identify());
@@ -332,13 +370,14 @@
         const list = await candidates();
         const c = Array.isArray(list) ? list.find((x) => x.key === msg.key) : null;
         if (c) {
-          await chrome.storage.local.set({ ['pick:' + S.info.videoId]: c });
+          if (S.picked) await forgetPick(S.info); // la elección anterior pudo dejar claves con otro artista/título
+          await savePick(S.info, c);
           S.picked = true;
           await applyLyrics(c);
         }
       }
       if (msg.type === 'clearPick' && current()) {
-        await chrome.storage.local.remove('pick:' + current().videoId);
+        await forgetPick(current());
         const keep = S.candidates;
         await load(LL.identify() || current());
         if (Array.isArray(keep)) S.candidates = keep; // la lista de alternativas no cambia
