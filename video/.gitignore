@@ -1,0 +1,7 @@
+# Pesado o regenerable: tomas de OBS, clips recortados, salida y node_modules (montaje.cmd lo rehace)
+remotion/node_modules/
+remotion/out/
+remotion/public/capturas/
+capturas/
+salida/
+revision/

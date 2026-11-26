@@ -1,0 +1,22 @@
+{
+  "name": "remotion-base",
+  "version": "1.0.0",
+  "description": "Proyecto base de Remotion para los videos de la receta video-proyecto (Cerebro)",
+  "main": "index.js",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Prueba out/prueba.mp4"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@remotion/cli": "^4.0.547",
+    "@remotion/transitions": "^4.0.547",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.547"
+  },
+  "private": true
+}
