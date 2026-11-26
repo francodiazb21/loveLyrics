@@ -1,0 +1,15 @@
+// Ajustes compartidos (content script y popup los leen de chrome.storage.sync).
+globalThis.LL = globalThis.LL || {};
+LL.DEFAULTS = {
+  enabled: true,
+  fontSize: 28,      // px de la frase actual
+  context: 2,        // frases visibles antes y después de la actual
+  posX: 0.5,         // centro del panel, fracción del ancho de la ventana
+  posY: 0.78,        // centro del panel, fracción del alto de la ventana
+  color: '#ffffff',
+  mode: 'desktop',   // desktop = letra transparente sobre el escritorio (si el programa está instalado); page = en la página
+  pipBg: '#0d0d12',  // fondo de la ventana flotante (no puede ser transparente)
+  pipW: 560,         // último tamaño de la ventana flotante
+  pipH: 260
+};
+LL.loadSettings = async () => ({ ...LL.DEFAULTS, ...(await chrome.storage.sync.get(LL.DEFAULTS)) });

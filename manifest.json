@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "loveLyrics",
+  "version": "0.2.0",
+  "description": "Muestra la letra sincronizada de la canción que suena en YouTube, flotando sobre la página con fondo transparente.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "loveLyrics",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "permissions": [
+    "storage",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://lrclib.net/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://music.youtube.com/*"
+      ],
+      "js": [
+        "src/content/settings.js",
+        "src/content/identify.js",
+        "src/content/lrc.js",
+        "src/content/overlay.js",
+        "src/content/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwBksmRqlY2mK/Jxq78ja9GAhSSvl7kO0o5hecbYgRN5OMGG0kc4mzv9qW2otq6cYlSU9+mpieKabPD8ZLHqwk0myE3fJo2/Ez/eaRkjWqmKwqq9+mFPEWlva6ngBoX+50aKf8+XS37o55Wr9J9A1JbLuqxE1dc265fPlFG9CC1LWEzn4CNC8e+7GIL9CWwUttlxgFRhViLTbNOyRzGqsxoGqFOJ/GrVVdNE0UTJYsXzpo0wcWmNYQXUjHVHAmtbQJrSIq8/MBHjja23dzxMjg8mPLgzjn8D2qtTfzBULcOGzj5D/AKMNQ1vRLA2tROXYy/UI5v+9PFHVwcJh6FUpQwIDAQAB"
+}

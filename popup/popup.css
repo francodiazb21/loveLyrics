@@ -1,0 +1,29 @@
+:root { color-scheme: light dark; --accent: #e8457c; --line: color-mix(in srgb, currentColor 18%, transparent); }
+* { box-sizing: border-box; }
+body { width: 320px; margin: 0; padding: 12px 14px; font: 13px/1.4 "Segoe UI", system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+h1 { font-size: 16px; margin: 0; flex: 1; }
+h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; opacity: .65; margin: 0 0 6px; }
+section { padding: 10px 0; border-top: 1px solid var(--line); }
+p { margin: 0; }
+section p.muted { margin-bottom: 6px; }
+.muted { opacity: .65; }
+.match { font-weight: 600; margin-top: 2px; }
+.row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+button { font: inherit; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+button.ghost { background: transparent; color: inherit; border-color: var(--line); }
+button:hover { filter: brightness(1.08); }
+output#offset { min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
+form input:not([type]) { width: 100%; font: inherit; padding: 5px 8px; margin-bottom: 6px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: inherit; }
+.field { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.field input[type=range] { flex: 1; accent-color: var(--accent); }
+.field output { width: 28px; text-align: right; font-variant-numeric: tabular-nums; }
+footer { padding-top: 8px; border-top: 1px solid var(--line); font-size: 11px; }
+a { color: var(--accent); }
+.switch { position: relative; width: 36px; height: 20px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch span { position: absolute; inset: 0; border-radius: 999px; background: var(--line); cursor: pointer; transition: background .2s; }
+.switch span::before { content: ""; position: absolute; width: 16px; height: 16px; left: 2px; top: 2px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.switch input:checked + span { background: var(--accent); }
+.switch input:checked + span::before { transform: translateX(16px); }
+.switch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }

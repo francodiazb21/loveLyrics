@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>loveLyrics</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon-32.png" alt="" width="20" height="20">
+    <h1>loveLyrics</h1>
+    <label class="switch" title="Mostrar letras">
+      <input type="checkbox" id="enabled">
+      <span></span>
+    </label>
+  </header>
+
+  <section id="now">
+    <p class="muted" id="state">Abre un vídeo de YouTube.</p>
+    <p id="match" class="match"></p>
+  </section>
+
+  <section id="offsetBox" hidden>
+    <h2>Sincronía</h2>
+    <div class="row">
+      <button id="offMinus" title="La letra va adelantada">−0,5 s</button>
+      <output id="offset">0.0 s</output>
+      <button id="offPlus" title="La letra va atrasada">+0,5 s</button>
+      <button id="offReset" class="ghost" title="Quitar desfase">↺</button>
+    </div>
+  </section>
+
+  <section id="fixBox" hidden>
+    <h2>¿No es la canción? Corrígela</h2>
+    <form id="fix">
+      <input id="artist" placeholder="Artista" autocomplete="off">
+      <input id="track" placeholder="Canción" autocomplete="off" required>
+      <div class="row">
+        <button type="submit">Buscar</button>
+        <button type="button" id="clearFix" class="ghost" hidden>Volver a la detección automática</button>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    <h2>Dónde ver la letra</h2>
+    <label class="field"><input type="radio" name="mode" value="desktop"> Sobre el escritorio, transparente</label>
+    <label class="field"><input type="radio" name="mode" value="page"> Dentro de la página de YouTube</label>
+    <p class="muted" id="desktopState"></p>
+    <button id="desktopRetry" class="ghost" hidden>Volver a abrir el programa de escritorio</button>
+  </section>
+
+  <section>
+    <h2>Ventana flotante del navegador</h2>
+    <p class="muted">Para ver la letra en otra pestaña, con el navegador minimizado o en otra pantalla: en YouTube
+      pulsa <b>Alt+L</b> o el botón <b>⧉ Flotante</b> de la barrita que hay encima de la letra. La ventana queda siempre
+      encima y la puedes arrastrar a cualquier monitor.</p>
+    <label class="field">Fondo de la ventana <input type="color" id="pipBg"></label>
+  </section>
+
+  <section>
+    <h2>Apariencia</h2>
+    <label class="field">Tamaño <input type="range" id="fontSize" min="16" max="56" step="1"> <output id="fontSizeOut"></output></label>
+    <label class="field">Frases alrededor <input type="range" id="context" min="0" max="4" step="1"> <output id="contextOut"></output></label>
+    <label class="field">Color <input type="color" id="color"></label>
+    <button id="resetPos" class="ghost">Recolocar el panel abajo al centro</button>
+  </section>
+
+  <footer class="muted">Letras de <a href="https://lrclib.net" target="_blank" rel="noopener">LRCLIB</a></footer>
+
+  <script src="../src/content/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
