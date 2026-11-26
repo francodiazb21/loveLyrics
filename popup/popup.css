@@ -18,6 +18,14 @@ form input:not([type]) { width: 100%; font: inherit; padding: 5px 8px; margin-bo
 .field { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 .field input[type=range] { flex: 1; accent-color: var(--accent); }
 .field output { width: 28px; text-align: right; font-variant-numeric: tabular-nums; }
+.cands { list-style: none; margin: 0 0 6px; padding: 0; max-height: 220px; overflow-y: auto; }
+.cands button { display: block; width: 100%; text-align: left; margin-bottom: 4px; padding: 6px 8px; background: transparent; color: inherit; border-color: var(--line); }
+.cands button.current { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.cands .t { font-weight: 600; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cands .m, .cands .p { font-size: 11px; opacity: .7; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cands .p { font-style: italic; }
+.badge { display: inline-block; padding: 0 5px; border-radius: 4px; font-size: 10px; font-weight: 600; background: var(--line); margin-right: 4px; }
+.badge.sync { background: color-mix(in srgb, var(--accent) 30%, transparent); }
 footer { padding-top: 8px; border-top: 1px solid var(--line); font-size: 11px; }
 a { color: var(--accent); }
 .switch { position: relative; width: 36px; height: 20px; }

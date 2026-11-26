@@ -55,6 +55,9 @@ El navegador abre el programa solo cuando suena una canción y lo cierra cuando 
 - En el **icono** de la extensión:
   - un interruptor para activar o desactivar la extensión,
   - la canción detectada y el desfase,
+  - **Otras letras encontradas:** la lista de letras que tienen las tres fuentes para esa canción, con la fuente,
+    si va sincronizada o sin tiempos, la duración y el primer verso. Pulsa una para usarla en ese vídeo; se recuerda.
+    **Volver a la carga automática** quita la elección,
   - **corregir artista/canción** si la detección falló (se recuerda para ese vídeo),
   - tamaño de letra, cuántas frases se ven alrededor de la actual, color, degradado, contorno, resplandor, y un botón para recolocar el panel.
 
@@ -62,9 +65,17 @@ El navegador abre el programa solo cuando suena una canción y lo cierra cuando 
 - `src/content/identify.js`: saca artista y canción del título del vídeo y del canal (o de los metadatos de
   reproducción en YouTube Music). Quita «(Official Video)», «[HD]», «ft. …», «VEVO», «- Topic», etc., y prepara varias
   búsquedas alternativas.
-- `src/background.js`: busca en [LRCLIB](https://lrclib.net), una base de datos de letras libre y gratuita que no pide
-  clave. Prefiere las letras sincronizadas cuya duración se parece a la del vídeo. Guarda los resultados en caché
-  mientras dure la sesión.
+- `src/background.js`: busca la letra en tres fuentes públicas. Todas van por HTTPS y ninguna pide cuenta ni clave:
+  1. [LRCLIB](https://lrclib.net): base de datos de letras sincronizadas, libre y gratuita. Es la fuente principal.
+  2. [NetEase Cloud Music](https://music.163.com): letras sincronizadas. Se usa si LRCLIB no da una buena.
+  3. [lyrics.ovh](https://lyricsovh.docs.apiary.io): letra sin tiempos. Se usa solo si las otras dos no tienen nada.
+
+  Prefiere las letras sincronizadas cuya duración se parece a la del vídeo. La carga automática se para en cuanto
+  encuentra una buena. La lista del popup («Otras letras encontradas») pregunta a las tres a la vez y muestra como
+  mucho 5 de LRCLIB, 4 de NetEase y 2 de lyrics.ovh, sin copias repetidas. Lo que devuelven se trata siempre como
+  texto (se recorta y se quitan caracteres de control; nunca se interpreta como HTML). De NetEase se quitan las líneas
+  de créditos (作词, Composer, Album…). Los resultados se guardan en caché mientras dure la sesión, y la letra elegida a
+  mano se guarda entera (`pick:<vídeo>` en `chrome.storage.local`).
 - `src/content/lrc.js`: lee el formato LRC. Si solo hay letra sin tiempos, la reparte a lo largo de la canción y el
   panel lo marca como «aprox.».
 - `src/content/overlay.js`: el panel, dentro de un Shadow DOM para que los estilos de YouTube no le afecten.
@@ -76,11 +87,14 @@ El navegador abre el programa solo cuando suena una canción y lo cierra cuando 
   tiempo del vídeo. El programa sigue el tiempo con su propio reloj entre un mensaje y otro.
 
 ## Privacidad
-Solo se envían a lrclib.net el artista y el título que se buscan, junto con la duración del vídeo. Los ajustes, los
+A lrclib.net, music.163.com y api.lyrics.ovh solo se envían el artista y el título que se buscan (la duración del
+vídeo se usa en el navegador para elegir la mejor letra). No se mandan cookies ni datos de la cuenta. Los ajustes, los
 desfases y las correcciones se guardan en el navegador.
 
 ## Límites conocidos
 - La detección depende del título del vídeo. En recopilaciones, mezclas o títulos poco claros hay que corregir la
   canción a mano desde el icono.
-- Si LRCLIB no tiene la canción, no se muestra letra.
+- Si ninguna de las tres fuentes tiene la canción, no se muestra letra.
+- NetEase y lyrics.ovh no tienen una API oficial documentada para terceros. Si dejan de responder, la extensión sigue
+  con las demás fuentes.
 - La letra transparente sobre el escritorio solo funciona en Windows, con el programa de `desktop/`.

@@ -21,14 +21,17 @@ const PHASES = {
   searching: 'Buscando letra…',
   found: 'Letra encontrada',
   notfound: 'No se encontró letra',
-  error: 'Error al conectar con LRCLIB'
+  error: 'Error al buscar la letra'
 };
+
+const SOURCES = { lrclib: 'LRCLIB', netease: 'NetEase', ovh: 'lyrics.ovh' };
+const mmss = (sec) => (sec ? `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}` : '');
 
 function render(st) {
   if (!st || !st.onWatch) {
     $('state').textContent = st ? PHASES.idle : 'Abre YouTube o YouTube Music (recarga la pestaña si ya estaba abierta).';
     $('match').textContent = '';
-    $('offsetBox').hidden = true; $('fixBox').hidden = true;
+    $('offsetBox').hidden = true; $('fixBox').hidden = true; $('sourceBox').hidden = true;
     return;
   }
   $('fixBox').hidden = false;
@@ -36,8 +39,9 @@ function render(st) {
   if (st.phase === 'found' && st.approx) state += ' (sin sincronizar: tiempos aproximados)';
   $('state').textContent = state;
   $('match').textContent = st.match
-    ? `${st.match.artist} – ${st.match.track}`
+    ? `${st.match.artist} – ${st.match.track} · ${SOURCES[st.match.source] || st.match.source}${st.picked ? ' (elegida a mano)' : ''}`
     : `${st.artist ? st.artist + ' – ' : ''}${st.track}`;
+  renderCandidates(st);
   $('offsetBox').hidden = st.phase !== 'found';
   $('offset').textContent = (st.offset > 0 ? '+' : '') + st.offset.toFixed(1) + ' s';
   $('clearFix').hidden = !st.override;
@@ -60,7 +64,46 @@ function renderDesktop(d) {
   else el.textContent = 'Sin conexión con el programa de escritorio: ' + (d.error || '') + ' (la letra se ve en la página).';
 }
 
-async function refresh() { render(await send({ type: 'status' })); }
+// Lista de letras de todas las fuentes. Solo se rehace cuando cambia (el popup se refresca cada 1,5 s).
+let candSig = '';
+function renderCandidates(st) {
+  const box = $('sourceBox');
+  box.hidden = st.phase === 'searching' || st.phase === 'idle';
+  $('clearPick').hidden = !st.picked;
+  const list = st.candidates;
+  $('sourceState').textContent = !list
+    ? 'Buscando en LRCLIB, NetEase y lyrics.ovh…'
+    : list.length ? 'Pulsa una para usarla en este vídeo (se recuerda).' : 'Ninguna fuente tiene otra letra para esta canción.';
+  const sig = JSON.stringify(list);
+  if (sig === candSig) return;
+  candSig = sig;
+  const ul = $('candidates');
+  ul.replaceChildren();
+  for (const c of list || []) {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    if (c.current) b.classList.add('current');
+    const t = document.createElement('span'); t.className = 't';
+    t.textContent = `${c.artist} – ${c.track}`;
+    const m = document.createElement('span'); m.className = 'm';
+    const src = document.createElement('span'); src.className = 'badge'; src.textContent = SOURCES[c.source] || c.source;
+    const kind = document.createElement('span'); kind.className = 'badge' + (c.synced ? ' sync' : '');
+    kind.textContent = c.synced ? 'sincronizada' : 'sin tiempos';
+    m.append(src, kind, [mmss(c.duration), c.album].filter(Boolean).join(' · '));
+    const pv = document.createElement('span'); pv.className = 'p'; pv.textContent = c.preview;
+    b.append(t, m, pv);
+    b.title = c.current ? 'Es la letra que se está mostrando' : 'Usar esta letra';
+    b.addEventListener('click', async () => {
+      $('state').textContent = 'Cargando la letra elegida…';
+      render(await send({ type: 'pick', key: c.key, withCandidates: true }));
+    });
+    li.append(b);
+    ul.append(li);
+  }
+}
+
+async function refresh() { render(await send({ type: 'status', withCandidates: true })); }
 
 // ---------- ajustes ----------
 async function initSettings() {
@@ -124,6 +167,10 @@ $('fix').addEventListener('submit', async (e) => {
   e.preventDefault();
   $('state').textContent = PHASES.searching;
   render(await send({ type: 'override', artist: $('artist').value.trim(), track: $('track').value.trim() }));
+});
+$('clearPick').addEventListener('click', async () => {
+  $('state').textContent = PHASES.searching;
+  render(await send({ type: 'clearPick', withCandidates: true }));
 });
 $('clearFix').addEventListener('click', async () => {
   $('state').textContent = PHASES.searching;

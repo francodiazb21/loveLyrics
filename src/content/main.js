@@ -10,7 +10,11 @@
     pendingSig: null,    // firma vista en el último sondeo (para esperar a que se estabilice)
     loadedSig: null,     // firma de la canción cuya letra está cargada
     phase: 'idle',       // idle | searching | found | notfound | error
-    lyrics: null,        // resultado de LRCLIB
+    lyrics: null,        // candidato cargado (LRCLIB, NetEase o lyrics.ovh; ver background.js)
+    picked: false,       // la letra la eligió el usuario en el popup (se recuerda por vídeo)
+    queries: [],         // búsquedas de la canción actual y duración del vídeo (para pedir alternativas)
+    duration: 0,
+    candidates: null,    // null | Promise | lista de letras de todas las fuentes
     lines: [],
     approx: false,
     offset: 0,           // segundos; positivo = la letra va más tarde
@@ -138,7 +142,8 @@
   // ---------- búsqueda ----------
   async function load(info) {
     const sig = signature(info);
-    S.loadedSig = sig; S.info = info; S.phase = 'searching'; S.lyrics = null;
+    S.loadedSig = sig; S.info = info; S.phase = 'searching'; S.lyrics = null; S.picked = false;
+    S.candidates = null;
     S.lines = []; overlay.setLines([]); S.offset = 0; overlay.setOffset(0);
     setStatus('Buscando letra…', 0);
 
@@ -154,6 +159,18 @@
 
     const v = video();
     const duration = v && isFinite(v.duration) && !adShowing() ? v.duration : 0;
+    S.queries = queries; S.duration = duration;
+
+    // letra elegida a mano en el popup para este vídeo: se usa tal cual, sin buscar
+    const pickKey = 'pick:' + info.videoId;
+    const pick = (await chrome.storage.local.get(pickKey))[pickKey];
+    if (S.loadedSig !== sig) return;
+    if (pick?.synced || pick?.plain) {
+      S.picked = true;
+      await applyLyrics(pick);
+      return;
+    }
+
     let res;
     try {
       res = await chrome.runtime.sendMessage({ type: 'findLyrics', queries, duration });
@@ -172,18 +189,46 @@
       setStatus(`Sin letra para «${info.artist ? info.artist + ' – ' : ''}${info.track}»`);
       return;
     }
-    S.lyrics = res.result; S.phase = 'found';
-    S.approx = !res.result.synced;
-    S.lines = res.result.synced
-      ? LL.parseLRC(res.result.synced)
-      : LL.estimatePlain(res.result.plain, duration || res.result.duration);
+    await applyLyrics(res.result);
+  }
+
+  // Muestra un candidato (de la carga automática o elegido en el popup) con su desfase guardado.
+  async function applyLyrics(result) {
+    const sig = S.loadedSig;
+    S.lyrics = result; S.phase = 'found';
+    S.approx = !result.synced;
+    S.lines = result.synced
+      ? LL.parseLRC(result.synced)
+      : LL.estimatePlain(result.plain, S.duration || result.duration);
     overlay.setLines(S.lines, { approx: S.approx });
-    const offKey = 'off:' + res.result.id;
-    S.offset = (await chrome.storage.local.get(offKey))[offKey] || 0;
+    const offKey = 'off:' + result.id;
+    const off = (await chrome.storage.local.get(offKey))[offKey] || 0;
+    if (S.loadedSig !== sig) return;
+    S.offset = off;
     overlay.setOffset(S.offset);
     setStatus('');
     sync(true);
   }
+
+  // ---------- otras letras (todas las fuentes) para elegir desde el popup ----------
+  function candidates() {
+    if (!S.candidates && S.queries.length) {
+      const sig = S.loadedSig;
+      S.candidates = chrome.runtime.sendMessage({ type: 'findCandidates', queries: S.queries, duration: S.duration })
+        .then((r) => (r?.ok && Array.isArray(r.result) ? r.result : []))
+        .catch(() => [])
+        .then((list) => { if (S.loadedSig === sig) S.candidates = list; return list; });
+    }
+    return S.candidates;
+  }
+
+  const preview = (c) => (c.synced ? LL.parseLRC(c.synced).map((l) => l.text) : (c.plain || '').split(/\r?\n/))
+    .map((s) => s.trim()).filter((s) => s && s !== '♪').slice(0, 2).join(' / ').slice(0, 90);
+
+  const summary = (list) => (Array.isArray(list) ? list.map((c) => ({
+    key: c.key, source: c.source, artist: c.artist, track: c.track, album: c.album,
+    duration: c.duration, synced: !!c.synced, preview: preview(c), current: !!S.lyrics && c.key === S.lyrics.key
+  })) : null);
 
   // Sondeo: YouTube es una SPA y el título tarda en actualizarse tras navegar.
   // Se busca cuando la misma firma se ve dos veces seguidas.
@@ -194,6 +239,7 @@
     if (!info) {
       if (S.info) {
         S.info = null; S.loadedSig = null; S.lines = []; S.lyrics = null; S.phase = 'idle';
+        S.picked = false; S.candidates = null; S.queries = [];
         overlay.setLines([]); setStatus(overlay.pip ? 'Esperando una canción…' : '', 0);
         desktopSend([{ type: 'hide' }]);
       }
@@ -257,7 +303,7 @@
 
   // ---------- mensajes del popup ----------
   chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
-    const types = ['status', 'offset', 'setOffset', 'resetOffset', 'override', 'clearOverride', 'research'];
+    const types = ['status', 'offset', 'setOffset', 'resetOffset', 'override', 'clearOverride', 'research', 'pick', 'clearPick'];
     if (!types.includes(msg?.type)) return false;
     (async () => {
       const current = () => S.info || LL.identify();
@@ -265,14 +311,32 @@
       if (msg.type === 'setOffset' && Number.isFinite(msg.value)) await setOffset(Math.max(-60, Math.min(60, msg.value)));
       if (msg.type === 'resetOffset') await setOffset(0);
       if (msg.type === 'override' && current()) {
+        await chrome.storage.local.remove('pick:' + current().videoId);
         await chrome.storage.local.set({ ['ovr:' + current().videoId]: { artist: msg.artist || '', track: msg.track } });
         await load(LL.identify() || current());
       }
       if (msg.type === 'clearOverride' && current()) {
-        await chrome.storage.local.remove('ovr:' + current().videoId);
+        await chrome.storage.local.remove(['ovr:' + current().videoId, 'pick:' + current().videoId]);
         await load(LL.identify() || current());
       }
       if (msg.type === 'research' && LL.identify()) await load(LL.identify());
+      if (msg.type === 'pick' && S.info) {
+        const list = await candidates();
+        const c = Array.isArray(list) ? list.find((x) => x.key === msg.key) : null;
+        if (c) {
+          await chrome.storage.local.set({ ['pick:' + S.info.videoId]: c });
+          S.picked = true;
+          await applyLyrics(c);
+        }
+      }
+      if (msg.type === 'clearPick' && current()) {
+        await chrome.storage.local.remove('pick:' + current().videoId);
+        const keep = S.candidates;
+        await load(LL.identify() || current());
+        if (Array.isArray(keep)) S.candidates = keep; // la lista de alternativas no cambia
+      }
+      // la lista de alternativas se pide en segundo plano la primera vez que el popup la quiere
+      if (msg.withCandidates && S.info && S.phase !== 'searching') candidates();
       sendResponse({
         onWatch: !!S.info,
         artist: S.info?.artist || '',
@@ -282,7 +346,10 @@
         phase: S.phase,
         approx: S.approx,
         offset: S.offset,
-        match: S.lyrics ? { artist: S.lyrics.artist, track: S.lyrics.track, album: S.lyrics.album } : null,
+        match: S.lyrics ? { artist: S.lyrics.artist, track: S.lyrics.track, album: S.lyrics.album, source: S.lyrics.source || 'lrclib' } : null,
+        picked: S.picked,
+        candidates: summary(S.candidates),
+        candidatesLoading: !!S.candidates && !Array.isArray(S.candidates),
         desktop: S.desktop
       });
     })();
