@@ -54,7 +54,7 @@
     : { type: 'status', text: S.info ? S.status : '' });
   const dState = () => {
     const v = video();
-    return { type: 'state', t: v ? v.currentTime - S.offset : 0, playing: playing(), rate: v?.playbackRate || 1 };
+    return { type: 'state', t: v ? v.currentTime - S.offset : 0, playing: playing(), rate: v?.playbackRate || 1, offset: S.offset };
   };
 
   async function desktopSend(items, take = false) {
@@ -253,11 +253,12 @@
 
   // ---------- mensajes del popup ----------
   chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
-    const types = ['status', 'offset', 'resetOffset', 'override', 'clearOverride', 'research'];
+    const types = ['status', 'offset', 'setOffset', 'resetOffset', 'override', 'clearOverride', 'research'];
     if (!types.includes(msg?.type)) return false;
     (async () => {
       const current = () => S.info || LL.identify();
       if (msg.type === 'offset') await setOffset(S.offset + (msg.delta || 0));
+      if (msg.type === 'setOffset' && Number.isFinite(msg.value)) await setOffset(Math.max(-60, Math.min(60, msg.value)));
       if (msg.type === 'resetOffset') await setOffset(0);
       if (msg.type === 'override' && current()) {
         await chrome.storage.local.set({ ['ovr:' + current().videoId]: { artist: msg.artist || '', track: msg.track } });

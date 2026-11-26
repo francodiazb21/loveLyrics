@@ -25,7 +25,14 @@ El navegador abre el programa solo cuando suena una canción y lo cierra cuando 
 - **Mover o cambiar de pantalla:** haz doble clic en el corazón de loveLyrics en la bandeja de Windows (junto al
   reloj, a veces dentro de la flecha ^). Aparece un marco: arrástralo a donde quieras y cambia su tamaño desde la
   esquina. Vuelve a hacer doble clic para fijarlo. Se acuerda de la posición y de la pantalla.
-- **Menú del icono (clic derecho):** Mover y cambiar tamaño, Ocultar la letra, Volver abajo al centro, Salir.
+- **Corregir el desfase desde la bandeja (clic derecho en el corazón):** arriba del menú se ve el desfase actual y
+  hay **◀ Va tarde: adelantar 0,5 s**, **▶ Va antes: retrasar 0,5 s** y **↺ Quitar el desfase**. El menú no se cierra
+  al pulsarlos, así que puedes darles varias veces. Se guarda por canción, igual que el − / + de la página.
+- **Ajustar la letra con el ratón…** (en el mismo menú): la letra se enmarca en rosa. Agárrala, arrástrala hacia
+  arriba o abajo hasta que quede en el centro la frase que está sonando y suelta: el desfase se calcula solo. La rueda
+  del ratón afina en pasos de 0,1 s. Termina con Esc, clic derecho o volviendo a pulsar la opción.
+- **Menú del icono (clic derecho):** desfase (arriba), Ajustar la letra con el ratón, Mover y cambiar tamaño, Ocultar
+  la letra, Volver abajo al centro, Salir.
 - Tamaño, color y número de frases se cambian desde el icono de la extensión.
 - Si el programa no está instalado o lo cierras, la letra vuelve a verse dentro de la página.
 - Desinstalar: `desktop\desinstalar.cmd`.

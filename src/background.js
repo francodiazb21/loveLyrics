@@ -96,6 +96,10 @@ function connectHost() {
   p.onMessage.addListener(async (m) => {
     if (m?.type === 'hello') { hostReady = true; hostError = ''; }
     if (m?.type === 'bye') await chrome.storage.session.set({ desktopDismissed: true });
+    // desfase ajustado desde el programa (menú de la bandeja o arrastrando la letra): lo guarda la pestaña
+    if (m?.type === 'setOffset' && syncedTab !== null && Number.isFinite(m.value)) {
+      chrome.tabs.sendMessage(syncedTab, { type: 'setOffset', value: m.value }).catch(() => {});
+    }
   });
   p.onDisconnect.addListener(() => {
     hostError = chrome.runtime.lastError?.message || 'El programa de escritorio se cerró';
