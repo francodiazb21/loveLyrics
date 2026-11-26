@@ -7,7 +7,7 @@
 //   ovh     — https://api.lyrics.ovh        letras sin tiempos (último recurso)
 // Lo que devuelven se trata como texto: se valida el tipo, se recorta y se quitan caracteres de control.
 
-const CLIENT = 'loveLyrics 0.5.0 (browser extension)';
+const CLIENT = 'loveLyrics 0.6.0 (browser extension)';
 const TIMEOUT_MS = 8000;
 const MAX_TEXT = 60000;
 
@@ -212,10 +212,33 @@ async function findCandidates({ queries, duration }) {
 const HOST = 'com.lovelyrics.desktop';
 const RETRY_MS = 15000;
 let port = null, hostReady = false, hostError = '', lastTry = 0;
-let syncedTab = null; // pestaña cuya letra muestra el programa
+
+// Pestaña «dueña» del escritorio: la primera que suena con una canción. Se queda con él aunque otra pestaña
+// de YouTube empiece a reproducir algo (un vídeo cualquiera no le roba la letra). Solo lo suelta si:
+//   - se cierra o sale del vídeo (manda 'hide'),
+//   - deja de tener una canción con letra (sin letra / error: `weak`), o
+//   - el usuario pulsa en el popup de otra pestaña «Mostrar la letra de esta pestaña» (`force`).
+// Se guarda en storage.session para que un reinicio del service worker no la deje libre al primero que suene.
+// `hostSynced`: el programa abierto ahora ya recibió la configuración y la letra de la dueña.
+let owner = null, ownerWeak = false, ownerLoaded = false, hostSynced = false;
+
+async function loadOwner() {
+  if (ownerLoaded) return;
+  const { desktopOwner } = await chrome.storage.session.get('desktopOwner');
+  if (ownerLoaded) return;
+  owner = Number.isInteger(desktopOwner?.tab) ? desktopOwner.tab : null;
+  ownerWeak = !!desktopOwner?.weak;
+  ownerLoaded = true;
+}
+function setOwner(tab, weak = false) {
+  if (owner === tab && ownerWeak === weak) return;
+  owner = tab; ownerWeak = weak;
+  chrome.storage.session.set({ desktopOwner: { tab, weak } }).catch(() => {});
+}
+const tabExists = (id) => chrome.tabs.get(id).then(() => true, () => false);
 
 function connectHost() {
-  lastTry = Date.now(); hostReady = false; syncedTab = null;
+  lastTry = Date.now(); hostReady = false; hostSynced = false;
   let p;
   try {
     p = chrome.runtime.connectNative(HOST);
@@ -228,32 +251,53 @@ function connectHost() {
     if (m?.type === 'hello') { hostReady = true; hostError = ''; }
     if (m?.type === 'bye') await chrome.storage.session.set({ desktopDismissed: true });
     // desfase ajustado desde el programa (menú de la bandeja o arrastrando la letra): lo guarda la pestaña
-    if (m?.type === 'setOffset' && syncedTab !== null && Number.isFinite(m.value)) {
-      chrome.tabs.sendMessage(syncedTab, { type: 'setOffset', value: m.value }).catch(() => {});
+    if (m?.type === 'setOffset' && owner !== null && Number.isFinite(m.value)) {
+      chrome.tabs.sendMessage(owner, { type: 'setOffset', value: m.value }).catch(() => {});
     }
   });
   p.onDisconnect.addListener(() => {
     hostError = chrome.runtime.lastError?.message || 'El programa de escritorio se cerró';
-    if (port === p) { port = null; hostReady = false; syncedTab = null; }
+    if (port === p) { port = null; hostReady = false; hostSynced = false; }
   });
 }
 
+// msg: { items, take, force, weak }
+//   take  — la pestaña quiere el escritorio (manda config + letra + estado completos)
+//   force — se lo quita a la dueña actual (botón «Mostrar esta pestaña» del popup)
+//   weak  — la pestaña no tiene una canción con letra: si es la dueña, otra que suene puede quitárselo
 async function handleDesktop(msg, tabId) {
   const { desktopDismissed } = await chrome.storage.session.get('desktopDismissed');
   if (desktopDismissed) return { status: 'error', error: 'Cerrado desde la bandeja', dismissed: true };
   if (!port && Date.now() - lastTry > RETRY_MS) connectHost();
   if (!port) return { status: 'error', error: hostError };
   if (!hostReady) return { status: 'pending' };
-  if (msg.take) syncedTab = tabId;
-  if (tabId === syncedTab) {
-    for (const item of msg.items || []) port.postMessage(item);
-    if ((msg.items || []).some((i) => i.type === 'hide')) syncedTab = null;
+  await loadOwner();
+  if (owner !== null && owner !== tabId && !(await tabExists(owner))) setOwner(null);
+  const items = msg.items || [];
+  if (msg.take && tabId !== null && (owner === null || owner === tabId || ownerWeak || msg.force)) {
+    setOwner(tabId, !!msg.weak);
+    hostSynced = true;
   }
-  return { status: 'ok', needSync: tabId !== syncedTab, noOwner: syncedTab === null };
+  if (tabId !== null && tabId === owner) {
+    if (hostSynced) for (const item of items) port.postMessage(item);
+    if (items.some((i) => i.type === 'hide')) setOwner(null);
+    else setOwner(tabId, !!msg.weak);
+  }
+  const mine = tabId !== null && tabId === owner;
+  return {
+    status: 'ok',
+    owner: mine,
+    needSync: mine && !hostSynced,   // es la dueña pero el programa se acaba de (re)abrir
+    canTake: !mine && (owner === null || ownerWeak),
+    otherOwner: !mine && owner !== null
+  };
 }
 
-chrome.tabs.onRemoved.addListener((tabId) => {
-  if (tabId === syncedTab && port && hostReady) { port.postMessage({ type: 'hide' }); syncedTab = null; }
+chrome.tabs.onRemoved.addListener(async (tabId) => {
+  await loadOwner();
+  if (tabId !== owner) return;
+  setOwner(null);
+  if (port && hostReady) port.postMessage({ type: 'hide' });
 });
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {

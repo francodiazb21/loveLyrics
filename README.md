@@ -34,6 +34,10 @@ El navegador abre el programa solo cuando suena una canción y lo cierra cuando 
 - **Menú del icono (clic derecho):** desfase (arriba), Ajustar la letra con el ratón, Mover y cambiar tamaño, Ocultar
   la letra, Volver abajo al centro, Salir.
 - Tamaño, color (con degradado opcional), color del contorno, resplandor exterior y número de frases se cambian desde el icono de la extensión.
+- **Varias pestañas de YouTube:** el escritorio se queda con la primera pestaña que suena con una canción. Si abres
+  otra pestaña con un vídeo cualquiera, no le quita la letra. Solo cambia de pestaña cuando la primera se cierra, sale
+  del vídeo o se queda sin letra, o cuando en el icono de la extensión de la otra pestaña pulsas **Mostrar la letra
+  de esta pestaña**.
 - Si el programa no está instalado o lo cierras, la letra vuelve a verse dentro de la página.
 - Desinstalar: `desktop\desinstalar.cmd`.
 - Errores del programa: `%APPDATA%\loveLyrics\error.log`. Prueba sin navegador:

@@ -65,23 +65,30 @@
     return { type: 'state', t: v ? v.currentTime - S.offset : 0, playing: playing(), rate: v?.playbackRate || 1, offset: S.offset };
   };
 
-  async function desktopSend(items, take = false) {
+  // Sin canción con letra (vídeo cualquiera, sin letra, error): esta pestaña no le quita el escritorio a la
+  // que lo tiene, y si es la dueña, otra pestaña con música puede quitárselo.
+  const weak = () => !S.info || !(S.phase === 'found' || S.phase === 'searching');
+
+  async function desktopSend(items, take = false, force = false) {
     if (!desktopWanted()) return;
     let r;
     try {
-      r = await chrome.runtime.sendMessage({ type: 'desktop', items, take });
+      r = await chrome.runtime.sendMessage({ type: 'desktop', items, take, force, weak: weak() });
     } catch (err) {
       r = { status: 'error', error: String(err?.message || err) };
     }
     if (!r) return;
-    const changed = r.status !== S.desktop.status;
+    const changed = r.status !== S.desktop.status || r.owner !== S.desktop.owner;
     S.desktop = r;
     if (changed) refreshVisibility();
-    // tomar el escritorio si nadie lo tiene o si esta pestaña es la que suena
-    if (!take && r.status === 'ok' && r.needSync && S.info && (playing() || r.noOwner)) {
+    if (take || r.status !== 'ok' || !S.info) return;
+    // es la dueña y el programa se acaba de abrir, o el escritorio está libre y esta pestaña suena una canción
+    if (r.needSync || (r.canTake && playing() && !weak())) {
       await desktopSend([dConfig(), dContent(), dState()], true);
     }
   }
+  // botón del popup: mostrar en el escritorio la letra de esta pestaña aunque otra lo tenga
+  const desktopTakeOver = () => desktopSend([dConfig(), dContent(), dState()], true, true);
   const pushContent = () => desktopSend([dContent(), dState()]);
   const pushState = () => desktopSend([dState()]);
 
@@ -303,10 +310,11 @@
 
   // ---------- mensajes del popup ----------
   chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
-    const types = ['status', 'offset', 'setOffset', 'resetOffset', 'override', 'clearOverride', 'research', 'pick', 'clearPick'];
+    const types = ['status', 'offset', 'setOffset', 'resetOffset', 'override', 'clearOverride', 'research', 'pick', 'clearPick', 'desktopTake'];
     if (!types.includes(msg?.type)) return false;
     (async () => {
       const current = () => S.info || LL.identify();
+      if (msg.type === 'desktopTake' && S.info) await desktopTakeOver();
       if (msg.type === 'offset') await setOffset(S.offset + (msg.delta || 0));
       if (msg.type === 'setOffset' && Number.isFinite(msg.value)) await setOffset(Math.max(-60, Math.min(60, msg.value)));
       if (msg.type === 'resetOffset') await setOffset(0);

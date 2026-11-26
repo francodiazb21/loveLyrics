@@ -56,8 +56,10 @@ function renderDesktop(d) {
   const mode = document.querySelector('input[name=mode]:checked')?.value;
   const el = $('desktopState');
   $('desktopRetry').hidden = !(d?.dismissed);
+  $('desktopTake').hidden = !(mode === 'desktop' && d?.status === 'ok' && d.otherOwner);
   if (mode !== 'desktop' || !d) { el.textContent = ''; return; }
-  if (d.status === 'ok') el.textContent = '✔ Programa de escritorio conectado. Para moverlo: doble clic en el icono de loveLyrics en la bandeja de Windows.';
+  if (d.status === 'ok' && d.otherOwner) el.textContent = 'El escritorio muestra la letra de otra pestaña (la primera que sonó con música). Esta pestaña no se la quita.';
+  else if (d.status === 'ok') el.textContent = '✔ Programa de escritorio conectado. Para moverlo: doble clic en el icono de loveLyrics en la bandeja de Windows.';
   else if (d.status === 'pending' || d.status === 'off') el.textContent = 'Conectando con el programa de escritorio…';
   else if (d.dismissed) el.textContent = 'Cerraste el programa de escritorio; mientras tanto la letra se ve en la página.';
   else if (/not found|no se encontr/i.test(d.error || '')) el.textContent = 'El programa de escritorio no está instalado: ejecuta desktop\\instalar.cmd (la letra se ve en la página mientras tanto).';
@@ -120,6 +122,7 @@ async function initSettings() {
     await chrome.runtime.sendMessage({ type: 'desktopRetry' });
     refresh();
   });
+  $('desktopTake').addEventListener('click', async () => render(await send({ type: 'desktopTake', withCandidates: true })));
   $('pipBg').value = s.pipBg;
   $('pipBg').addEventListener('input', (e) => chrome.storage.sync.set({ pipBg: e.target.value }));
 
