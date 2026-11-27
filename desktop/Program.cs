@@ -667,7 +667,10 @@ sealed class LyricsWindow : Window
 
     void UpdateVisibility()
     {
-        bool show = !userHidden && (hasContent || mode != Mode.Locked);
+        // con el vídeo en pausa (o un anuncio) la letra se oculta y vuelve al darle a play; los avisos
+        // («Buscando…») y los modos mover/ajustar siguen visibles
+        bool paused = !playing && lines.Count > 0;
+        bool show = !userHidden && ((hasContent && !paused) || mode != Mode.Locked);
         if (show && !IsVisible) { Show(); Topmost = false; Topmost = true; }
         else if (!show && IsVisible) Hide();
     }
