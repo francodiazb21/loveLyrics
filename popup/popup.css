@@ -26,6 +26,9 @@ form input:not([type]) { width: 100%; font: inherit; padding: 5px 8px; margin-bo
 .cands .p { font-style: italic; }
 .badge { display: inline-block; padding: 0 5px; border-radius: 4px; font-size: 10px; font-weight: 600; background: var(--line); margin-right: 4px; }
 .badge.sync { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.kofi { display: block; margin: 4px 0 10px; padding: 7px 10px; border-radius: 8px; background: #72a4f2; color: #fff; font-weight: 600; text-align: center; text-decoration: none; }
+.kofi:hover { filter: brightness(1.08); }
+.kofi:focus-visible { outline: 2px solid #72a4f2; outline-offset: 2px; }
 footer { padding-top: 8px; border-top: 1px solid var(--line); font-size: 11px; }
 a { color: var(--accent); }
 .switch { position: relative; width: 36px; height: 20px; }

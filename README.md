@@ -16,6 +16,10 @@
 </p>
 
 <p align="center">
+  <a href="https://ko-fi.com/N4R52BEP4H"><img alt="Apóyame con un Ko-fi" src="https://img.shields.io/badge/Ap%C3%B3yame%20con%20un-Ko--fi-72a4f2?style=for-the-badge&logo=kofi&logoColor=white"></a>
+</p>
+
+<p align="center">
   <img src="docs/captura.png" alt="La letra flotando sobre el vídeo: la frase actual opaca y las demás desvanecidas" width="760">
 </p>
 
@@ -41,6 +45,7 @@ otro programa.
 - [Estructura del repositorio](#estructura-del-repositorio)
 - [Privacidad](#privacidad)
 - [Límites conocidos y problemas](#límites-conocidos-y-problemas)
+- [Apoya el proyecto](#apoya-el-proyecto)
 - [Licencia](#licencia)
 
 ## Qué hace
@@ -226,6 +231,11 @@ ejecutar `desktop\instalar.cmd`.
 | La letra sale en la página y no en el escritorio | Comprueba que ejecutaste `desktop\instalar.cmd` y recarga la extensión. Mira `%APPDATA%\loveLyrics\error.log`. |
 | `instalar.cmd` dice que no puede calcular el ID | Falta Node.js o no está en el PATH. |
 | `instalar.cmd` falla al compilar | Falta el SDK de .NET 10 (`dotnet --list-sdks`). |
+
+## Apoya el proyecto
+loveLyrics es gratis y lo seguirá siendo. Si te resulta útil y quieres invitarme a un café:
+
+<a href="https://ko-fi.com/N4R52BEP4H"><img alt="Apóyame con un Ko-fi" src="https://img.shields.io/badge/Ap%C3%B3yame%20con%20un-Ko--fi-72a4f2?style=for-the-badge&logo=kofi&logoColor=white"></a>
 
 ## Licencia
 [MIT](LICENSE). Las letras pertenecen a sus autores; loveLyrics solo las muestra desde fuentes públicas mientras
