@@ -1,106 +1,233 @@
-# loveLyrics
+<p align="center">
+  <img src="docs/logo.png" alt="loveLyrics" width="120">
+</p>
 
-Extensión para Chrome y Edge (Manifest V3) que reconoce la canción que suena en **YouTube** o **YouTube Music**
-y muestra su letra **flotando sobre la página, con fondo transparente**. La letra avanza con la canción: la frase
-actual se ve opaca y las anteriores y siguientes se desvanecen (al estilo del antiguo MiniLyrics).
+<h1 align="center">loveLyrics</h1>
 
-## Instalar (modo desarrollador)
-1. Chrome: `chrome://extensions` · Edge: `edge://extensions`.
-2. Activa **Modo de desarrollador**.
-3. **Cargar descomprimida** → elige esta carpeta (`loveLyrics`, la que contiene `manifest.json`).
-4. Recarga las pestañas de YouTube que ya tuvieras abiertas.
+<p align="center">
+  La letra de la canción que suena en YouTube, sincronizada y flotando con fondo transparente,<br>
+  sobre la página o directamente sobre el escritorio de Windows.
+</p>
 
-## Letra transparente sobre el escritorio (programa para Windows)
-Con el programa de escritorio la letra flota directamente sobre el escritorio, **sin ventana ni fondo**. Queda
-siempre encima, deja pasar los clics y sigue visible aunque cambies de pestaña, minimices el navegador o uses otro
-programa. La puedes poner en cualquier monitor.
+<p align="center">
+  <img alt="Chrome y Edge" src="https://img.shields.io/badge/Chrome%20%7C%20Edge-Manifest%20V3-ff4f9a">
+  <img alt="Windows" src="https://img.shields.io/badge/escritorio-Windows%20%C2%B7%20.NET%2010-8a5cf6">
+  <img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-green">
+</p>
 
-1. Requisitos: SDK de .NET 10 y Node.js.
-2. Ejecuta **`desktop\instalar.cmd`**. Compila el programa y lo copia a `%LOCALAPPDATA%\loveLyrics\desktop`. Después
-   lo registra en Chrome y Edge, solo para tu usuario.
-3. Recarga la extensión y la pestaña de YouTube. En el icono de la extensión, «Dónde ver la letra» debe estar en
-   **Sobre el escritorio** (es la opción por defecto).
+<p align="center">
+  <img src="docs/captura.png" alt="La letra flotando sobre el vídeo: la frase actual opaca y las demás desvanecidas" width="760">
+</p>
 
-El navegador abre el programa solo cuando suena una canción y lo cierra cuando cierras el navegador.
-- **Mover o cambiar de pantalla:** haz doble clic en el corazón de loveLyrics en la bandeja de Windows (junto al
-  reloj, a veces dentro de la flecha ^). Aparece un marco: arrástralo a donde quieras y cambia su tamaño desde la
-  esquina. Vuelve a hacer doble clic para fijarlo. Se acuerda de la posición y de la pantalla.
-- **Corregir el desfase desde la bandeja (clic derecho en el corazón):** arriba del menú se ve el desfase actual y
-  hay **◀ Va tarde: adelantar 0,5 s**, **▶ Va antes: retrasar 0,5 s** y **↺ Quitar el desfase**. El menú no se cierra
-  al pulsarlos, así que puedes darles varias veces. Se guarda por canción, igual que el − / + de la página.
-- **Ajustar la letra con el ratón…** (en el mismo menú): la letra se enmarca en rosa. Agárrala, arrástrala hacia
-  arriba o abajo hasta que quede en el centro la frase que está sonando y suelta: el desfase se calcula solo. La rueda
-  del ratón afina en pasos de 0,1 s. Termina con Esc, clic derecho o volviendo a pulsar la opción.
-- **Menú del icono (clic derecho):** desfase (arriba), Ajustar la letra con el ratón, Mover y cambiar tamaño, Ocultar
-  la letra, Volver abajo al centro, Salir.
-- Tamaño, color (con degradado opcional), color del contorno, resplandor exterior y número de frases se cambian desde el icono de la extensión.
-- **Varias pestañas de YouTube:** el escritorio se queda con la primera pestaña que suena con una canción. Si abres
-  otra pestaña con un vídeo cualquiera, no le quita la letra. Solo cambia de pestaña cuando la primera se cierra, sale
-  del vídeo o se queda sin letra, o cuando en el icono de la extensión de la otra pestaña pulsas **Mostrar la letra
-  de esta pestaña**.
-- Si el programa no está instalado o lo cierras, la letra vuelve a verse dentro de la página.
-- Desinstalar: `desktop\desinstalar.cmd`.
-- Errores del programa: `%APPDATA%\loveLyrics\error.log`. Prueba sin navegador:
-  `LoveLyricsDesktop.exe --demo` (`--demo --grad` para ver el degradado y el resplandor).
-- La extensión lleva un ID fijo (campo `key` de `manifest.json`) para que el programa la reconozca. Si se cambia la
-  clave (`node tools/extension-key.js --new`), hay que volver a ejecutar `instalar.cmd`.
+**loveLyrics** es una extensión para Chrome y Edge que reconoce la canción que suena en **YouTube** o
+**YouTube Music**, busca su letra sincronizada y la muestra encima, sin ventana ni fondo. La letra avanza con la
+canción: la frase actual se ve opaca y las anteriores y siguientes se desvanecen, al estilo del antiguo MiniLyrics.
+
+Con el **programa de escritorio** opcional (Windows) la letra sale del navegador y flota sobre el escritorio: queda
+siempre encima, deja pasar los clics y se sigue viendo aunque cambies de pestaña, minimices el navegador o uses
+otro programa.
+
+> Todavía no está en la Chrome Web Store ni en la tienda de Edge. Por ahora se instala desde este repositorio
+> (abajo explico cómo, son unos minutos).
+
+## Índice
+- [Qué hace](#qué-hace)
+- [Instalación](#instalación)
+  - [1. La extensión (Chrome o Edge)](#1-la-extensión-chrome-o-edge)
+  - [2. Opcional: letra sobre el escritorio (Windows)](#2-opcional-letra-sobre-el-escritorio-windows)
+  - [Actualizar y desinstalar](#actualizar-y-desinstalar)
+- [Uso](#uso)
+- [Cómo funciona](#cómo-funciona)
+- [Estructura del repositorio](#estructura-del-repositorio)
+- [Privacidad](#privacidad)
+- [Límites conocidos y problemas](#límites-conocidos-y-problemas)
+- [Licencia](#licencia)
+
+## Qué hace
+- **Detecta la canción sola** a partir del título del vídeo y del canal (o de los datos de YouTube Music), quitando
+  «(Official Video)», «[HD]», «ft. …», «VEVO», «- Topic», etc.
+- **Busca la letra sincronizada** en tres fuentes públicas y gratuitas (LRCLIB, NetEase y lyrics.ovh), sin cuentas ni
+  claves, y elige la que mejor encaja con la duración del vídeo.
+- **La muestra transparente** sobre el vídeo, también en pantalla completa. Se oculta durante los anuncios.
+- **Corrección del desfase** en pasos de 0,5 s, guardada por canción.
+- **Otras letras encontradas:** si la automática no es buena, eliges otra de la lista; se recuerda para ese vídeo y
+  para la misma canción en otros vídeos.
+- **Corregir artista/canción** a mano cuando el título del vídeo despista.
+- **Personalizable:** tamaño, número de frases visibles, color (con degradado), contorno y resplandor.
+- **Tres sitios donde verla:** dentro de la página, en una ventanita flotante siempre encima, o sobre el escritorio
+  de Windows con el programa de escritorio.
+
+## Instalación
+
+### Requisitos
+| Para | Necesitas |
+|---|---|
+| La extensión | Google Chrome o Microsoft Edge (cualquier sistema) |
+| La letra sobre el escritorio | Windows 10/11, el [SDK de .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) y [Node.js](https://nodejs.org) |
+
+### Descargar el código
+- **Sin Git:** botón verde **Code → Download ZIP** de esta página y descomprímelo en una carpeta que no vayas a borrar
+  (el navegador carga la extensión desde ahí cada vez que arranca).
+- **Con Git:**
+  ```sh
+  git clone https://github.com/francodiazb21/loveLyrics.git
+  ```
+
+### 1. La extensión (Chrome o Edge)
+1. Abre `chrome://extensions` (Chrome) o `edge://extensions` (Edge).
+2. Activa **Modo de desarrollador** (arriba a la derecha en Chrome; en el panel izquierdo en Edge).
+3. Pulsa **Cargar descomprimida** y elige la carpeta `loveLyrics` (la que contiene `manifest.json`).
+4. Recarga las pestañas de YouTube que tuvieras abiertas.
+5. Opcional: fija el icono (el corazón) en la barra con la chincheta del menú de extensiones.
+
+Abre un vídeo musical: cuando encuentra la letra, aparece abajo al centro del vídeo.
+
+> Si no instalas el programa de escritorio, la letra se ve dentro de la página aunque la opción «Dónde ver la
+> letra» diga **Sobre el escritorio**: la extensión lo detecta y vuelve a la página sola.
+
+### 2. Opcional: letra sobre el escritorio (Windows)
+1. Instala el [SDK de .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) y [Node.js](https://nodejs.org)
+   si no los tienes (`dotnet --version` y `node --version` en una terminal lo comprueban).
+2. Ejecuta **`desktop\instalar.cmd`** (doble clic). Hace todo esto, solo para tu usuario y sin pedir permisos de
+   administrador:
+   - compila el programa y lo copia a `%LOCALAPPDATA%\loveLyrics\desktop`;
+   - escribe el manifiesto de *native messaging* `com.lovelyrics.desktop.json`;
+   - lo registra en Chrome y Edge con claves en `HKCU\Software\…\NativeMessagingHosts`.
+3. Recarga la extensión (en `chrome://extensions`, la flecha circular) y la pestaña de YouTube.
+4. En el icono de la extensión, **Dónde ver la letra** debe estar en **Sobre el escritorio** (es la opción por
+   defecto).
+
+El navegador abre el programa solo cuando suena una canción y lo cierra cuando cierras el navegador. Mientras
+funciona, verás un corazón en la bandeja de Windows (junto al reloj, a veces dentro de la flecha ^).
+
+Para probar el programa sin navegador: `%LOCALAPPDATA%\loveLyrics\desktop\LoveLyricsDesktop.exe --demo`
+(`--demo --grad` enseña el degradado y el resplandor).
+
+### Actualizar y desinstalar
+- **Actualizar:** descarga la versión nueva encima (o `git pull`), pulsa recargar en la extensión y, si usas el
+  programa de escritorio, vuelve a ejecutar `desktop\instalar.cmd`.
+- **Desinstalar el programa de escritorio:** `desktop\desinstalar.cmd` (borra el programa y las claves del
+  registro).
+- **Desinstalar la extensión:** **Quitar** en `chrome://extensions` / `edge://extensions`.
 
 ## Uso
-- Abre un vídeo musical. El panel aparece abajo al centro cuando encuentra la letra.
-- Pasa el ratón por el panel para ver su barra: **⠿⠿** para arrastrarlo, **− / +** para corregir el desfase en pasos de
-  0,5 s (se guarda por canción) y **✕** para ocultarlo.
-- También funciona en pantalla completa. Durante los anuncios el panel se oculta.
-- **Ventana flotante (⧉ en la barra del panel):** abre la letra en una ventanita aparte, siempre encima de las demás.
-  Se sigue viendo si cambias de pestaña o minimizas el navegador, y la puedes arrastrar a otra pantalla.
-  Recuerda su tamaño. Ciérrala con su ✕ o con ⧉ para devolver la letra a la página.
-  - Esta ventana no puede tener el fondo transparente: tiene un fondo sólido (el color se cambia en el icono).
-  - Se cierra si cierras o recargas la pestaña de YouTube.
-  - Para abrirla hace falta un clic en el botón ⧉ de la página: el navegador no deja abrirla sola.
-- En el **icono** de la extensión:
-  - un interruptor para activar o desactivar la extensión,
-  - la canción detectada y el desfase,
-  - **Otras letras encontradas:** la lista de letras que tienen las tres fuentes para esa canción, con la fuente,
-    si va sincronizada o sin tiempos, la duración y el primer verso. Pulsa una para usarla en ese vídeo; se recuerda.
-    **Volver a la carga automática** quita la elección,
-  - **corregir artista/canción** si la detección falló (se recuerda para ese vídeo),
-  - tamaño de letra, cuántas frases se ven alrededor de la actual, color, degradado, contorno, resplandor, y un botón para recolocar el panel.
+
+### En la página
+- Pasa el ratón por la letra para ver su barra: **⠿⠿** para arrastrarla, **− / +** para corregir el desfase en pasos
+  de 0,5 s (se guarda por canción) y **✕** para ocultarla.
+- **Ventana flotante (⧉):** abre la letra en una ventanita aparte, siempre encima de las demás. Se sigue viendo si
+  cambias de pestaña o minimizas el navegador, y se puede llevar a otra pantalla. Tiene fondo sólido (el navegador
+  no permite ventanas transparentes) y se cierra con su ✕, con ⧉ o al cerrar la pestaña de YouTube.
+
+### En el icono de la extensión
+- Interruptor para activar o desactivar la extensión.
+- La canción detectada y su desfase.
+- **Dónde ver la letra:** en la página o sobre el escritorio.
+- **Otras letras encontradas:** las letras que tienen las tres fuentes para esa canción, con la fuente, si va
+  sincronizada o sin tiempos, la duración y el primer verso. Pulsa una para usarla; **Volver a la carga automática**
+  quita la elección.
+- **Corregir artista/canción** si la detección falló (se recuerda para ese vídeo).
+- Tamaño de letra, frases alrededor de la actual, color, degradado, contorno, resplandor y recolocar el panel.
+- **Mostrar la letra de esta pestaña** (cuando hay varias pestañas de YouTube con música).
+
+### Sobre el escritorio (Windows)
+- **Mover o cambiar de pantalla:** doble clic en el corazón de la bandeja. Aparece un marco: arrástralo y cambia su
+  tamaño desde la esquina. Otro doble clic lo fija. Recuerda la posición y la pantalla.
+- **Corregir el desfase (clic derecho en el corazón):** arriba se ve el desfase actual, con **◀ Va tarde: adelantar
+  0,5 s**, **▶ Va antes: retrasar 0,5 s** y **↺ Quitar el desfase**. El menú no se cierra al pulsarlos.
+- **Ajustar la letra con el ratón…:** la letra se enmarca en rosa; arrástrala arriba o abajo hasta que quede en el
+  centro la frase que suena y suelta: el desfase se calcula solo. La rueda afina en pasos de 0,1 s. Termina con Esc,
+  clic derecho o volviendo a pulsar la opción.
+- El mismo menú tiene **Mover y cambiar tamaño**, **Ocultar la letra**, **Volver abajo al centro** y **Salir**.
+- Con el vídeo en pausa la letra se oculta y vuelve al darle a reproducir.
+- **Varias pestañas:** el escritorio se queda con la primera pestaña que suena con una canción; otra pestaña no le
+  quita la letra salvo que la primera se cierre, salga del vídeo o se quede sin letra, o que lo pidas desde el icono.
 
 ## Cómo funciona
-- `src/content/identify.js`: saca artista y canción del título del vídeo y del canal (o de los metadatos de
-  reproducción en YouTube Music). Quita «(Official Video)», «[HD]», «ft. …», «VEVO», «- Topic», etc., y prepara varias
-  búsquedas alternativas.
-- `src/background.js`: busca la letra en tres fuentes públicas. Todas van por HTTPS y ninguna pide cuenta ni clave:
-  1. [LRCLIB](https://lrclib.net): base de datos de letras sincronizadas, libre y gratuita. Es la fuente principal.
-  2. [NetEase Cloud Music](https://music.163.com): letras sincronizadas. Se usa si LRCLIB no da una buena.
-  3. [lyrics.ovh](https://lyricsovh.docs.apiary.io): letra sin tiempos. Se usa solo si las otras dos no tienen nada.
 
-  Prefiere las letras sincronizadas cuya duración se parece a la del vídeo. La carga automática se para en cuanto
-  encuentra una buena. La lista del popup («Otras letras encontradas») pregunta a las tres a la vez y muestra como
-  mucho 5 de LRCLIB, 4 de NetEase y 2 de lyrics.ovh, sin copias repetidas. Lo que devuelven se trata siempre como
-  texto (se recorta y se quitan caracteres de control; nunca se interpreta como HTML). De NetEase se quitan las líneas
-  de créditos (作词, Composer, Album…). Los resultados se guardan en caché mientras dure la sesión, y la letra elegida a
-  mano se guarda entera en disco (`chrome.storage.local`): para ese vídeo (`pick:<vídeo>`) y para la canción
-  (`song:<artista título>`), así otro vídeo de la misma canción (videoclip, audio, lyric video, YouTube Music) la usa
-  sin volver a buscar. «Volver a la carga automática» olvida las dos.
-- `src/content/lrc.js`: lee el formato LRC. Si solo hay letra sin tiempos, la reparte a lo largo de la canción y el
-  panel lo marca como «aprox.».
-- `src/content/overlay.js`: el panel, dentro de un Shadow DOM para que los estilos de YouTube no le afecten.
-- `src/content/main.js`: detecta los cambios de vídeo (YouTube es una aplicación de una sola página), pide la letra y
-  sincroniza el panel con el tiempo del vídeo.
-- `popup/`: la ventana del icono.
-- `tools/make-icons.js`: vuelve a crear los iconos PNG y `desktop/icon.ico` (`node tools/make-icons.js`).
-- `desktop/`: el programa de escritorio (C#/WPF, .NET 10). La extensión le envía la letra, la configuración y el
-  tiempo del vídeo. El programa sigue el tiempo con su propio reloj entre un mensaje y otro.
+```mermaid
+flowchart LR
+  YT["Pestaña de YouTube<br/>(content scripts)"] -- "artista, título, duración" --> BG["Service worker<br/>src/background.js"]
+  BG -- "búsqueda HTTPS" --> SRC["LRCLIB · NetEase · lyrics.ovh"]
+  SRC -- "letra LRC" --> BG
+  BG -- "letra" --> YT
+  YT -- "tiempo del vídeo, ajustes" --> BG
+  BG -- "native messaging<br/>(JSON por stdin)" --> DESK["LoveLyricsDesktop.exe<br/>(C# / WPF)"]
+  DESK -- "desfase corregido" --> BG
+```
+
+1. **Identificar** (`src/content/identify.js`): saca artista y canción del título del vídeo y del canal, o de los
+   metadatos de reproducción en YouTube Music, limpia el ruido y prepara varias búsquedas alternativas.
+2. **Buscar** (`src/background.js`): pregunta a tres fuentes públicas, todas por HTTPS y sin cuenta ni clave:
+   1. [LRCLIB](https://lrclib.net), base de datos libre de letras sincronizadas (fuente principal);
+   2. [NetEase Cloud Music](https://music.163.com), letras sincronizadas, si LRCLIB no da una buena;
+   3. [lyrics.ovh](https://lyricsovh.docs.apiary.io), letra sin tiempos, solo si las otras no tienen nada.
+
+   Prefiere letras sincronizadas cuya duración se parece a la del vídeo y se para en cuanto encuentra una buena. Lo
+   que devuelven se trata siempre como texto (nunca como HTML), y de NetEase se quitan las líneas de créditos. Los
+   resultados se guardan en caché durante la sesión; la letra elegida a mano se guarda en `chrome.storage.local` para
+   el vídeo (`pick:<vídeo>`) y para la canción (`song:<artista título>`).
+3. **Leer** (`src/content/lrc.js`): interpreta el formato LRC. Si la letra no tiene tiempos, la reparte a lo largo
+   de la canción y el panel la marca como «aprox.».
+4. **Sincronizar** (`src/content/main.js`): detecta los cambios de vídeo (YouTube es una aplicación de una sola
+   página), pide la letra y mueve el panel con el tiempo del vídeo.
+5. **Mostrar** (`src/content/overlay.js`): el panel vive en un Shadow DOM para que los estilos de YouTube no le
+   afecten.
+6. **Escritorio** (`desktop/Program.cs`): la extensión abre el programa por
+   [native messaging](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging) y le manda la
+   letra, los ajustes y el tiempo del vídeo (mensajes JSON con 4 bytes de longitud delante). El programa dibuja la
+   letra en una ventana WPF transparente, siempre encima y que deja pasar los clics, y sigue el tiempo con su propio
+   reloj entre mensaje y mensaje. Cuando corriges el desfase allí, se lo devuelve a la extensión, que lo guarda por
+   canción.
+
+La extensión lleva un **ID fijo** (campo `key` de `manifest.json`, una clave pública) para que el programa de
+escritorio solo acepte conexiones de ella. Si cambias la clave (`node tools/extension-key.js --new`), vuelve a
+ejecutar `desktop\instalar.cmd`.
+
+## Estructura del repositorio
+| Ruta | Qué es |
+|---|---|
+| `manifest.json` | Manifiesto de la extensión (Manifest V3) |
+| `src/background.js` | Service worker: búsqueda de letras, caché y puente con el programa de escritorio |
+| `src/content/` | Scripts de la página de YouTube: identificación, LRC, panel y sincronización |
+| `popup/` | La ventana del icono de la extensión |
+| `icons/` | Iconos de la extensión |
+| `desktop/` | Programa de escritorio (C#/WPF, .NET 10) e instaladores `instalar.cmd` / `desinstalar.cmd` |
+| `tools/` | `make-icons.js` (regenera los PNG y `desktop/icon.ico`) y `extension-key.js` (ID de la extensión) |
+| `video/` | Vídeo de presentación: guion, grabación con OBS, voz y montaje con Remotion (ver [video/herramientas/LEEME.md](video/herramientas/LEEME.md)) |
+| `docs/` | Imágenes de este README |
+
+### Desarrollo
+- No hay paso de compilación para la extensión: edita los archivos y pulsa recargar en `chrome://extensions`.
+- Programa de escritorio: `dotnet build desktop` para compilar; `desktop\instalar.cmd` para instalar la versión
+  compilada.
+- Errores del programa de escritorio: `%APPDATA%\loveLyrics\error.log`.
+- Errores de la extensión: en `chrome://extensions`, **Errores** o **Inspeccionar vistas: service worker**.
 
 ## Privacidad
-A lrclib.net, music.163.com y api.lyrics.ovh solo se envían el artista y el título que se buscan (la duración del
-vídeo se usa en el navegador para elegir la mejor letra). No se mandan cookies ni datos de la cuenta. Los ajustes, los
-desfases y las correcciones se guardan en el navegador.
+- A lrclib.net, music.163.com y api.lyrics.ovh solo se envían el **artista y el título** que se buscan. La duración
+  del vídeo se usa en el navegador para elegir la mejor letra.
+- No se mandan cookies ni datos de la cuenta de YouTube o Google.
+- Los ajustes, desfases y correcciones se guardan solo en tu navegador.
+- El programa de escritorio no se conecta a internet: solo habla con la extensión.
 
-## Límites conocidos
+## Límites conocidos y problemas
 - La detección depende del título del vídeo. En recopilaciones, mezclas o títulos poco claros hay que corregir la
   canción a mano desde el icono.
 - Si ninguna de las tres fuentes tiene la canción, no se muestra letra.
-- NetEase y lyrics.ovh no tienen una API oficial documentada para terceros. Si dejan de responder, la extensión sigue
-  con las demás fuentes.
-- La letra transparente sobre el escritorio solo funciona en Windows, con el programa de `desktop/`.
+- NetEase y lyrics.ovh no tienen una API oficial documentada para terceros; si dejan de responder, la extensión sigue
+  con las demás.
+- La letra sobre el escritorio solo funciona en Windows.
+
+| Problema | Solución |
+|---|---|
+| No aparece la letra | Recarga la pestaña de YouTube. Mira en el icono qué canción detectó y corrígela si hace falta. |
+| La letra va adelantada o atrasada | − / + en la barra del panel, o el menú del corazón en la bandeja. |
+| La letra sale en la página y no en el escritorio | Comprueba que ejecutaste `desktop\instalar.cmd` y recarga la extensión. Mira `%APPDATA%\loveLyrics\error.log`. |
+| `instalar.cmd` dice que no puede calcular el ID | Falta Node.js o no está en el PATH. |
+| `instalar.cmd` falla al compilar | Falta el SDK de .NET 10 (`dotnet --list-sdks`). |
+
+## Licencia
+[MIT](LICENSE). Las letras pertenecen a sus autores; loveLyrics solo las muestra desde fuentes públicas mientras
+escuchas la canción. La fuente Outfit del vídeo de presentación va con su propia licencia
+([OFL](video/remotion/public/fuentes/OFL.txt)).
