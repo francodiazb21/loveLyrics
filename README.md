@@ -31,12 +31,13 @@ Con el **programa de escritorio** opcional (Windows) la letra sale del navegador
 siempre encima, deja pasar los clics y se sigue viendo aunque cambies de pestaña, minimices el navegador o uses
 otro programa.
 
-> Todavía no está en la Chrome Web Store ni en la tienda de Edge. Por ahora se instala desde este repositorio
-> (abajo explico cómo, son unos minutos).
+> No está en la Chrome Web Store ni en la tienda de Edge: en Windows se instala con un ZIP y un doble clic, y la
+> extensión se añade al navegador en modo de desarrollador ([Instalación fácil](#instalación-fácil-windows)).
 
 ## Índice
 - [Qué hace](#qué-hace)
-- [Instalación](#instalación)
+- [Instalación fácil (Windows)](#instalación-fácil-windows)
+- [Instalación desde el código](#instalación)
   - [1. La extensión (Chrome o Edge)](#1-la-extensión-chrome-o-edge)
   - [2. Opcional: letra sobre el escritorio (Windows)](#2-opcional-letra-sobre-el-escritorio-windows)
   - [Actualizar y desinstalar](#actualizar-y-desinstalar)
@@ -62,7 +63,24 @@ otro programa.
 - **Tres sitios donde verla:** dentro de la página, en una ventanita flotante siempre encima, o sobre el escritorio
   de Windows con el programa de escritorio.
 
+## Instalación fácil (Windows)
+1. Descarga **`loveLyrics-<versión>-windows.zip`** de la [última versión](https://github.com/francodiazb21/loveLyrics/releases/latest)
+   y descomprímelo (clic derecho → **Extraer todo**).
+2. Doble clic en **`Instalar loveLyrics.cmd`**. Si Windows avisa «Windows protegió su PC», pulsa **Más información →
+   Ejecutar de todas formas** (el instalador no está firmado; el código es este repositorio).
+   Instala el programa de escritorio ya compilado (no hace falta .NET ni Node), copia la extensión a
+   `%LOCALAPPDATA%\loveLyrics\extension` y abre la página de extensiones del navegador.
+3. En esa página activa **Modo de desarrollador**, pulsa **Cargar descomprimida** y elige la carpeta que dice el
+   instalador (la ruta queda copiada: pégala con Ctrl+V).
+4. Recarga YouTube y pon un vídeo musical.
+
+Todo se instala solo para tu usuario, sin permisos de administrador. Para **actualizar**, ejecuta el instalador de
+la versión nueva y pulsa recargar en la extensión. Para **desinstalar**: Configuración → Aplicaciones → Aplicaciones
+instaladas → loveLyrics, y luego **Quitar** la extensión en el navegador.
+
 ## Instalación
+
+Desde el código, para desarrollar o en otros sistemas (la extensión sola funciona en cualquiera).
 
 ### Requisitos
 | Para | Necesitas |
@@ -198,7 +216,8 @@ ejecutar `desktop\instalar.cmd`.
 | `popup/` | La ventana del icono de la extensión |
 | `icons/` | Iconos de la extensión |
 | `desktop/` | Programa de escritorio (C#/WPF, .NET 10) e instaladores `instalar.cmd` / `desinstalar.cmd` |
-| `tools/` | `make-icons.js` (regenera los PNG y `desktop/icon.ico`) y `extension-key.js` (ID de la extensión) |
+| `tools/` | `make-icons.js` (regenera los PNG y `desktop/icon.ico`), `extension-key.js` (ID de la extensión) y `empaquetar.cmd` (crea el ZIP de la versión descargable en `dist/`) |
+| `release/` | Instalador, desinstalador y LEEME que van dentro del ZIP descargable |
 | `video/` | Vídeo de presentación: guion, grabación con OBS, voz y montaje con Remotion (ver [video/herramientas/LEEME.md](video/herramientas/LEEME.md)) |
 | `docs/` | Imágenes de este README |
 
@@ -207,6 +226,8 @@ ejecutar `desktop\instalar.cmd`.
 - Programa de escritorio: `dotnet build desktop` para compilar; `desktop\instalar.cmd` para instalar la versión
   compilada.
 - Errores del programa de escritorio: `%APPDATA%\loveLyrics\error.log`.
+- Versión descargable: sube `version` en `manifest.json`, ejecuta `tools\empaquetar.cmd` y adjunta
+  `dist\loveLyrics-<versión>-windows.zip` a una release nueva en GitHub (etiqueta `v<versión>`).
 - Errores de la extensión: en `chrome://extensions`, **Errores** o **Inspeccionar vistas: service worker**.
 
 ## Privacidad
