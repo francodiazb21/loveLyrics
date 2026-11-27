@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://ko-fi.com/N4R52BEP4H"><img alt="Apóyame con un Ko-fi" src="https://img.shields.io/badge/Ap%C3%B3yame%20con%20un-Ko--fi-72a4f2?style=for-the-badge&logo=kofi&logoColor=white"></a>
+  <a href="https://ko-fi.com/N4R52BEP4H"><img alt="ko-fi" src="https://ko-fi.com/img/githubbutton_sm.svg"></a>
 </p>
 
 <p align="center">
@@ -235,7 +235,7 @@ ejecutar `desktop\instalar.cmd`.
 ## Apoya el proyecto
 loveLyrics es gratis y lo seguirá siendo. Si te resulta útil y quieres invitarme a un café:
 
-<a href="https://ko-fi.com/N4R52BEP4H"><img alt="Apóyame con un Ko-fi" src="https://img.shields.io/badge/Ap%C3%B3yame%20con%20un-Ko--fi-72a4f2?style=for-the-badge&logo=kofi&logoColor=white"></a>
+<a href="https://ko-fi.com/N4R52BEP4H"><img alt="ko-fi" src="https://ko-fi.com/img/githubbutton_sm.svg"></a>
 
 ## Licencia
 [MIT](LICENSE). Las letras pertenecen a sus autores; loveLyrics solo las muestra desde fuentes públicas mientras
