@@ -1,19 +1,80 @@
 {
   "proyecto": "loveLyrics",
   "fps": 30,
-  "ancho": 1080,
-  "alto": 1920,
+  "trans": 8,
   "escenas": [
     {
       "escena": 1,
       "dur": 3,
-      "visual": "1080x1920, fondo degradado morado→negro. En el centro, captura de OBS del navegador (16:9) escalada al 92% del ancho, esquinas redondeadas y sombra; encima, la letra flotante de loveLyrics en tipografía grande, sin caja ni fondo detrás. Un halo de luz late detrás de la tarjeta. Titular grande abajo, centrado.",
-      "texto": "La letra, encima de todo",
-      "voz": "La letra, flotando encima de todo.",
-      "recurso": "captura: navegador con un vídeo musical reproduciéndose y la letra de loveLyrics encima, grabado con OBS sin notificaciones, correos ni datos personales",
-      "anim": "zoom lento",
-      "notas": "Música libre de derechos a -38 LUFS (18-20 dB bajo la voz); golpe suave en el primer fotograma como gancho.",
-      "vozSeg": 3.072
+      "visual": "GANCHO (2 primeros segundos). Plano 1: Paint en blanco en la pantalla, sin nada más. De golpe la letra de loveLyrics aparece encima, sin caja ni ventana, con un golpe de sonido y un destello. Plano 2: acercamiento a la frase que se ilumina. Titular grande arriba.",
+      "texto": "Esta letra no está en ninguna ventana",
+      "voz": "Esta letra no está en ninguna ventana… y sigue a la canción.",
+      "recurso": "captura: toma-demo (marca «gancho»): Paint maximizado en la Kamvas, el navegador minimizado y la letra que se apaga y vuelve",
+      "anim": "corte",
+      "notas": "Golpe (golpe.wav) en el fotograma en que aparece la letra; música desde el primer fotograma, 18-20 dB bajo la voz.",
+      "vozSeg": 4.272,
+      "palabras": [
+        {
+          "t": 0.098,
+          "d": 0.298,
+          "w": "Esta"
+        },
+        {
+          "t": 0.407,
+          "d": 0.31,
+          "w": "letra"
+        },
+        {
+          "t": 0.729,
+          "d": 0.167,
+          "w": "no"
+        },
+        {
+          "t": 0.907,
+          "d": 0.238,
+          "w": "está"
+        },
+        {
+          "t": 1.157,
+          "d": 0.048,
+          "w": "en"
+        },
+        {
+          "t": 1.217,
+          "d": 0.357,
+          "w": "ninguna"
+        },
+        {
+          "t": 1.586,
+          "d": 0.5,
+          "w": "ventana"
+        },
+        {
+          "t": 2.348,
+          "d": 0.071,
+          "w": "y"
+        },
+        {
+          "t": 2.431,
+          "d": 0.31,
+          "w": "sigue"
+        },
+        {
+          "t": 2.752,
+          "d": 0.036,
+          "w": "a"
+        },
+        {
+          "t": 2.8,
+          "d": 0.095,
+          "w": "la"
+        },
+        {
+          "t": 2.907,
+          "d": 0.524,
+          "w": "canción"
+        }
+      ]
     },
     {
       "escena": 2,
@@ -23,8 +84,55 @@
       "voz": "Antes: abrir otra pestaña, buscar la letra y volver.",
       "recurso": "captura: navegador con varias pestañas abiertas y una búsqueda escrita en el buscador (texto genérico), grabado con OBS sin datos personales",
       "anim": "deslizar",
-      "notas": "Filtrar la captura a blanco y negro y bajar saturación; pequeño efecto de temblor en el aspa.",
-      "vozSeg": 4.296
+      "notas": "Filtrar la captura a blanco y negro y bajar saturación; pequeño efecto de temblor en el aspa. Ritmo: 2-3 planos de 1,5-3 s (general, acercamiento, detalle) sin alargar la voz.",
+      "vozSeg": 4.296,
+      "palabras": [
+        {
+          "t": 0.098,
+          "d": 0.488,
+          "w": "Antes"
+        },
+        {
+          "t": 0.812,
+          "d": 0.298,
+          "w": "abrir"
+        },
+        {
+          "t": 1.121,
+          "d": 0.19,
+          "w": "otra"
+        },
+        {
+          "t": 1.324,
+          "d": 0.488,
+          "w": "pestaña"
+        },
+        {
+          "t": 2.11,
+          "d": 0.357,
+          "w": "buscar"
+        },
+        {
+          "t": 2.479,
+          "d": 0.095,
+          "w": "la"
+        },
+        {
+          "t": 2.586,
+          "d": 0.357,
+          "w": "letra"
+        },
+        {
+          "t": 2.955,
+          "d": 0.048,
+          "w": "y"
+        },
+        {
+          "t": 3.014,
+          "d": 0.44,
+          "w": "volver"
+        }
+      ]
     },
     {
       "escena": 3,
@@ -34,8 +142,80 @@
       "voz": "loveLyrics es un complemento para Edge y Chrome que se añade a tu navegador.",
       "recurso": "captura: barra de herramientas de Edge y de Chrome con el icono de loveLyrics fijado, grabada con OBS en primer plano",
       "anim": "texto que aparece",
-      "notas": "Sonido suave de «clic» al iluminar el icono. Voz apretada: 14 palabras en 6 s; si no cabe, acortar el texto, no subir el rate.",
-      "vozSeg": 4.656
+      "notas": "Sonido suave de «clic» al iluminar el icono. Voz apretada: 14 palabras en 6 s; si no cabe, acortar el texto, no subir el rate. Ritmo: 2-3 planos de 1,5-3 s (general, acercamiento, detalle) sin alargar la voz.",
+      "vozSeg": 4.656,
+      "palabras": [
+        {
+          "t": 0.098,
+          "d": 0.702,
+          "w": "loveLyrics"
+        },
+        {
+          "t": 0.812,
+          "d": 0.143,
+          "w": "es"
+        },
+        {
+          "t": 0.967,
+          "d": 0.107,
+          "w": "un"
+        },
+        {
+          "t": 1.086,
+          "d": 0.595,
+          "w": "complemento"
+        },
+        {
+          "t": 1.693,
+          "d": 0.25,
+          "w": "para"
+        },
+        {
+          "t": 1.955,
+          "d": 0.155,
+          "w": "Edge"
+        },
+        {
+          "t": 2.121,
+          "d": 0.06,
+          "w": "y"
+        },
+        {
+          "t": 2.193,
+          "d": 0.274,
+          "w": "Chrome"
+        },
+        {
+          "t": 2.479,
+          "d": 0.119,
+          "w": "que"
+        },
+        {
+          "t": 2.61,
+          "d": 0.107,
+          "w": "se"
+        },
+        {
+          "t": 2.729,
+          "d": 0.321,
+          "w": "añade"
+        },
+        {
+          "t": 3.062,
+          "d": 0.036,
+          "w": "a"
+        },
+        {
+          "t": 3.11,
+          "d": 0.107,
+          "w": "tu"
+        },
+        {
+          "t": 3.229,
+          "d": 0.607,
+          "w": "navegador"
+        }
+      ]
     },
     {
       "escena": 4,
@@ -45,8 +225,65 @@
       "voz": "Reconoce la canción y te muestra el título y el artista.",
       "recurso": "captura: letra flotante de loveLyrics mostrando el título y el artista, grabada con OBS con el navegador de fondo",
       "anim": "zoom lento",
-      "notas": "Subrayado que se dibuja de izquierda a derecha, sincronizado con la palabra «reconoce».",
-      "vozSeg": 3.816
+      "notas": "Subrayado que se dibuja de izquierda a derecha, sincronizado con la palabra «reconoce». Ritmo: 2-3 planos de 1,5-3 s (general, acercamiento, detalle) sin alargar la voz.",
+      "vozSeg": 3.816,
+      "palabras": [
+        {
+          "t": 0.098,
+          "d": 0.512,
+          "w": "Reconoce"
+        },
+        {
+          "t": 0.621,
+          "d": 0.083,
+          "w": "la"
+        },
+        {
+          "t": 0.717,
+          "d": 0.405,
+          "w": "canción"
+        },
+        {
+          "t": 1.133,
+          "d": 0.06,
+          "w": "y"
+        },
+        {
+          "t": 1.205,
+          "d": 0.095,
+          "w": "te"
+        },
+        {
+          "t": 1.312,
+          "d": 0.357,
+          "w": "muestra"
+        },
+        {
+          "t": 1.681,
+          "d": 0.107,
+          "w": "el"
+        },
+        {
+          "t": 1.8,
+          "d": 0.417,
+          "w": "título"
+        },
+        {
+          "t": 2.229,
+          "d": 0.095,
+          "w": "y"
+        },
+        {
+          "t": 2.336,
+          "d": 0.107,
+          "w": "el"
+        },
+        {
+          "t": 2.455,
+          "d": 0.524,
+          "w": "artista"
+        }
+      ]
     },
     {
       "escena": 5,
@@ -56,8 +293,75 @@
       "voz": "Y saca la letra al momento, sin escribir nada ni buscar en Google.",
       "recurso": "captura: letra flotante de loveLyrics desplazándose despacio con la rueda del ratón, grabada con OBS",
       "anim": "deslizar",
-      "notas": "Desplazamiento constante y lento; ligero desenfoque en el fondo para que el texto destaque.",
-      "vozSeg": 4.608
+      "notas": "Desplazamiento constante y lento; ligero desenfoque en el fondo para que el texto destaque. Ritmo: 2-3 planos de 1,5-3 s (general, acercamiento, detalle) sin alargar la voz.",
+      "vozSeg": 4.608,
+      "palabras": [
+        {
+          "t": 0.098,
+          "d": 0.107,
+          "w": "Y"
+        },
+        {
+          "t": 0.217,
+          "d": 0.31,
+          "w": "saca"
+        },
+        {
+          "t": 0.538,
+          "d": 0.095,
+          "w": "la"
+        },
+        {
+          "t": 0.645,
+          "d": 0.31,
+          "w": "letra"
+        },
+        {
+          "t": 0.967,
+          "d": 0.083,
+          "w": "al"
+        },
+        {
+          "t": 1.062,
+          "d": 0.464,
+          "w": "momento"
+        },
+        {
+          "t": 1.788,
+          "d": 0.179,
+          "w": "sin"
+        },
+        {
+          "t": 1.979,
+          "d": 0.476,
+          "w": "escribir"
+        },
+        {
+          "t": 2.467,
+          "d": 0.274,
+          "w": "nada"
+        },
+        {
+          "t": 2.752,
+          "d": 0.119,
+          "w": "ni"
+        },
+        {
+          "t": 2.883,
+          "d": 0.369,
+          "w": "buscar"
+        },
+        {
+          "t": 3.264,
+          "d": 0.107,
+          "w": "en"
+        },
+        {
+          "t": 3.383,
+          "d": 0.393,
+          "w": "Google"
+        }
+      ]
     },
     {
       "escena": 6,
@@ -67,8 +371,80 @@
       "voz": "Minimiza el navegador o cambia de programa: las letras siguen ahí, encima de todo.",
       "recurso": "captura: escritorio sin iconos personales con el navegador minimizado y la letra flotante sobre otro programa, grabada con OBS",
       "anim": "fundido",
-      "notas": "Aquí se ve que no hay ventana, solo texto; sin notificaciones ni nombres de archivo personales.",
-      "vozSeg": 5.64
+      "notas": "Aquí se ve que no hay ventana, solo texto; sin notificaciones ni nombres de archivo personales. Ritmo: 2-3 planos de 1,5-3 s (general, acercamiento, detalle) sin alargar la voz.",
+      "vozSeg": 5.64,
+      "palabras": [
+        {
+          "t": 0.098,
+          "d": 0.548,
+          "w": "Minimiza"
+        },
+        {
+          "t": 0.657,
+          "d": 0.071,
+          "w": "el"
+        },
+        {
+          "t": 0.74,
+          "d": 0.5,
+          "w": "navegador"
+        },
+        {
+          "t": 1.252,
+          "d": 0.06,
+          "w": "o"
+        },
+        {
+          "t": 1.324,
+          "d": 0.298,
+          "w": "cambia"
+        },
+        {
+          "t": 1.633,
+          "d": 0.107,
+          "w": "de"
+        },
+        {
+          "t": 1.752,
+          "d": 0.476,
+          "w": "programa"
+        },
+        {
+          "t": 2.526,
+          "d": 0.179,
+          "w": "las"
+        },
+        {
+          "t": 2.717,
+          "d": 0.333,
+          "w": "letras"
+        },
+        {
+          "t": 3.062,
+          "d": 0.31,
+          "w": "siguen"
+        },
+        {
+          "t": 3.383,
+          "d": 0.262,
+          "w": "ahí"
+        },
+        {
+          "t": 3.86,
+          "d": 0.429,
+          "w": "encima"
+        },
+        {
+          "t": 4.3,
+          "d": 0.119,
+          "w": "de"
+        },
+        {
+          "t": 4.431,
+          "d": 0.369,
+          "w": "todo"
+        }
+      ]
     },
     {
       "escena": 7,
@@ -78,8 +454,80 @@
       "voz": "Arrástrala donde la necesites: a una esquina, al centro o a tu segunda pantalla.",
       "recurso": "captura: cursor arrastrando la letra flotante y soltándola en otra pantalla, grabada con OBS",
       "anim": "deslizar",
-      "notas": "Si solo hay un monitor, grabar el arrastre dentro de la misma pantalla y anotarlo en guion.md.",
-      "vozSeg": 5.808
+      "notas": "Si solo hay un monitor, grabar el arrastre dentro de la misma pantalla y anotarlo en guion.md. Ritmo: 2-3 planos de 1,5-3 s (general, acercamiento, detalle) sin alargar la voz.",
+      "vozSeg": 5.808,
+      "palabras": [
+        {
+          "t": 0.098,
+          "d": 0.679,
+          "w": "Arrástrala"
+        },
+        {
+          "t": 0.788,
+          "d": 0.262,
+          "w": "donde"
+        },
+        {
+          "t": 1.062,
+          "d": 0.071,
+          "w": "la"
+        },
+        {
+          "t": 1.145,
+          "d": 0.714,
+          "w": "necesites"
+        },
+        {
+          "t": 2.05,
+          "d": 0.071,
+          "w": "a"
+        },
+        {
+          "t": 2.133,
+          "d": 0.167,
+          "w": "una"
+        },
+        {
+          "t": 2.312,
+          "d": 0.417,
+          "w": "esquina"
+        },
+        {
+          "t": 2.979,
+          "d": 0.179,
+          "w": "al"
+        },
+        {
+          "t": 3.169,
+          "d": 0.488,
+          "w": "centro"
+        },
+        {
+          "t": 3.669,
+          "d": 0.095,
+          "w": "o"
+        },
+        {
+          "t": 3.776,
+          "d": 0.048,
+          "w": "a"
+        },
+        {
+          "t": 3.836,
+          "d": 0.119,
+          "w": "tu"
+        },
+        {
+          "t": 3.967,
+          "d": 0.417,
+          "w": "segunda"
+        },
+        {
+          "t": 4.395,
+          "d": 0.571,
+          "w": "pantalla"
+        }
+      ]
     },
     {
       "escena": 8,
@@ -89,8 +537,60 @@
       "voz": "Reconoce, muestra y se queda encima. Tres cosas, un complemento.",
       "recurso": "captura: tres recortes de la misma sesión de OBS (icono, título y artista, letra flotante) para las tres columnas",
       "anim": "pantalla dividida",
-      "notas": "Las tres columnas entran escalonadas 0,15 s cada una; etiquetas con «texto que aparece».",
-      "vozSeg": 5.736
+      "notas": "Las tres columnas entran escalonadas 0,15 s cada una; etiquetas con «texto que aparece». Ritmo: 2-3 planos de 1,5-3 s (general, acercamiento, detalle) sin alargar la voz.",
+      "vozSeg": 5.736,
+      "palabras": [
+        {
+          "t": 0.098,
+          "d": 0.595,
+          "w": "Reconoce"
+        },
+        {
+          "t": 0.979,
+          "d": 0.381,
+          "w": "muestra"
+        },
+        {
+          "t": 1.371,
+          "d": 0.048,
+          "w": "y"
+        },
+        {
+          "t": 1.431,
+          "d": 0.155,
+          "w": "se"
+        },
+        {
+          "t": 1.598,
+          "d": 0.238,
+          "w": "queda"
+        },
+        {
+          "t": 1.848,
+          "d": 0.476,
+          "w": "encima"
+        },
+        {
+          "t": 3.143,
+          "d": 0.262,
+          "w": "Tres"
+        },
+        {
+          "t": 3.417,
+          "d": 0.44,
+          "w": "cosas"
+        },
+        {
+          "t": 4.119,
+          "d": 0.095,
+          "w": "un"
+        },
+        {
+          "t": 4.226,
+          "d": 0.679,
+          "w": "complemento"
+        }
+      ]
     },
     {
       "escena": 9,
@@ -100,19 +600,148 @@
       "voz": "loveLyrics: la letra de tu canción, flotando donde tú quieras.",
       "recurso": "logo",
       "anim": "logo animado",
-      "notas": "El anillo de luz se expande con un destello suave; la música sube un poco en este plano.",
-      "vozSeg": 4.776
+      "notas": "El anillo de luz se expande con un destello suave; la música sube un poco en este plano. Ritmo: 2-3 planos de 1,5-3 s (general, acercamiento, detalle) sin alargar la voz.",
+      "vozSeg": 4.776,
+      "palabras": [
+        {
+          "t": 0.098,
+          "d": 0.774,
+          "w": "loveLyrics"
+        },
+        {
+          "t": 1.133,
+          "d": 0.119,
+          "w": "la"
+        },
+        {
+          "t": 1.264,
+          "d": 0.298,
+          "w": "letra"
+        },
+        {
+          "t": 1.574,
+          "d": 0.119,
+          "w": "de"
+        },
+        {
+          "t": 1.705,
+          "d": 0.095,
+          "w": "tu"
+        },
+        {
+          "t": 1.812,
+          "d": 0.476,
+          "w": "canción"
+        },
+        {
+          "t": 2.538,
+          "d": 0.476,
+          "w": "flotando"
+        },
+        {
+          "t": 3.026,
+          "d": 0.25,
+          "w": "donde"
+        },
+        {
+          "t": 3.288,
+          "d": 0.119,
+          "w": "tú"
+        },
+        {
+          "t": 3.419,
+          "d": 0.524,
+          "w": "quieras"
+        }
+      ]
     },
     {
       "escena": 10,
-      "dur": 7,
-      "visual": "Logo pequeño arriba y, debajo, captura desenfocada de la letra flotante. En el centro, el texto «Muy pronto en Edge y Chrome» en dos líneas grandes, sin botón de instalar.",
-      "texto": "Muy pronto en Edge y Chrome",
-      "voz": "loveLyrics llega muy pronto a Edge y a Chrome.",
-      "recurso": "captura: letra flotante de loveLyrics, reutilizada de la escena 6 y desenfocada",
+      "dur": 5,
+      "visual": "Logo arriba, «Muy pronto en Edge y Chrome» grande y debajo la tarjeta de la cuenta: «Sígueme en TikTok @francodiazb · un enfermero maker». Fondo: la letra sobre Paint desenfocada. Fundido a negro al final.",
+      "texto": "Muy pronto en Edge y Chrome · Sígueme en TikTok @francodiazb",
+      "voz": "Llega muy pronto a Edge y Chrome. Sígueme en TikTok para probarlo el primero.",
+      "recurso": "logo + captura: toma-demo (letra sobre Paint) desenfocada",
       "anim": "fundido",
-      "notas": "Cierre con fundido a negro de 0,5 s; música baja de nuevo al nivel de fondo. No está publicado todavía: «Muy pronto» y sin botón (qa de la tarjeta).",
-      "vozSeg": 3.336
+      "notas": "No está publicado: «Muy pronto», sin botón de instalar (qa). Llamada a la acción: seguir la cuenta de TikTok del usuario (@francodiazb), presentado como enfermero maker (respondido en el chat 2026-11-27).",
+      "vozSeg": 5.688,
+      "palabras": [
+        {
+          "t": 0.098,
+          "d": 0.31,
+          "w": "Llega"
+        },
+        {
+          "t": 0.419,
+          "d": 0.202,
+          "w": "muy"
+        },
+        {
+          "t": 0.633,
+          "d": 0.405,
+          "w": "pronto"
+        },
+        {
+          "t": 1.05,
+          "d": 0.119,
+          "w": "a"
+        },
+        {
+          "t": 1.181,
+          "d": 0.179,
+          "w": "Edge"
+        },
+        {
+          "t": 1.371,
+          "d": 0.06,
+          "w": "y"
+        },
+        {
+          "t": 1.443,
+          "d": 0.298,
+          "w": "Chrome"
+        },
+        {
+          "t": 2.571,
+          "d": 0.44,
+          "w": "Sígueme"
+        },
+        {
+          "t": 3.024,
+          "d": 0.131,
+          "w": "en"
+        },
+        {
+          "t": 3.167,
+          "d": 0.476,
+          "w": "TikTok"
+        },
+        {
+          "t": 3.655,
+          "d": 0.214,
+          "w": "para"
+        },
+        {
+          "t": 3.881,
+          "d": 0.429,
+          "w": "probarlo"
+        },
+        {
+          "t": 4.321,
+          "d": 0.071,
+          "w": "el"
+        },
+        {
+          "t": 4.405,
+          "d": 0.452,
+          "w": "primero"
+        }
+      ]
     }
-  ]
+  ],
+  "voz": {
+    "motor": "edge-tts",
+    "voz": "es-MX-JorgeNeural",
+    "velocidad": "+5%"
+  }
 }

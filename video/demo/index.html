@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Demo - Brilla en la pantalla</title>
+<!--
+  Página de demostración para GRABAR el vídeo de loveLyrics (no es parte de la extensión).
+  La sirve nav/comun.js con Playwright (ctx.route) en una dirección de vídeo, para que la extensión se cargue tal cual;
+  la letra (cancion.lrc) la devuelve la misma ruta en lugar de la búsqueda de letras. Canción y vídeo inventados y
+  generados aquí (vídeo: composición «Cancion» de remotion\), así que no hay anuncios, errores ni derechos de terceros.
+  Los nombres de etiqueta (ytd-watch-metadata, #movie_player, video.html5-main-video) son los que lee identify.js.
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0e0b14; color: #f3eefc; font: 15px/1.4 "Segoe UI", system-ui, sans-serif; }
+  header { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 24px; border-bottom: 1px solid #241d33; }
+  header .marca { font-weight: 700; letter-spacing: .3px; }
+  header .marca b { color: #e8457c; }
+  header .buscar { margin-left: 40px; flex: 0 1 520px; height: 34px; border-radius: 17px; background: #1b1526; border: 1px solid #2c2340;
+    color: #8f85a6; display: flex; align-items: center; padding: 0 16px; font-size: 14px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; padding: 20px 24px; max-width: 1700px; margin: 0 auto; }
+  #movie_player { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 14px; overflow: hidden; }
+  #movie_player video { width: 100%; height: 100%; display: block; object-fit: cover; filter: brightness(.72) saturate(1.1); }
+  ytd-watch-metadata { display: block; margin-top: 14px; }
+  ytd-watch-metadata h1 { margin: 0; font-size: 22px; font-weight: 700; }
+  ytd-channel-name { display: flex; align-items: center; gap: 10px; margin-top: 10px; color: #b9b0cc; }
+  ytd-channel-name .av { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #e8457c, #7c3aed); }
+  ytd-channel-name a { color: #f3eefc; font-weight: 600; text-decoration: none; }
+  aside .item { display: flex; gap: 10px; margin-bottom: 14px; }
+  aside .min { width: 150px; aspect-ratio: 16 / 9; border-radius: 8px; flex: none; }
+  aside .t { font-size: 14px; font-weight: 600; }
+  aside .s { font-size: 12px; color: #8f85a6; margin-top: 4px; }
+</style>
+</head>
+<body>
+<header><span class="marca">♪ Reproductor <b>de demostración</b></span><span class="buscar">Buscar</span></header>
+<main>
+  <section>
+    <div id="movie_player"><video class="html5-main-video" src="/demo/cancion.mp4" autoplay muted loop playsinline></video></div>
+    <ytd-watch-metadata>
+      <h1>Aurora Demo - Brilla en la pantalla</h1>
+      <ytd-channel-name><span class="av"></span><a href="#">Aurora Demo</a><span>· vídeo de demostración</span></ytd-channel-name>
+    </ytd-watch-metadata>
+  </section>
+  <aside id="lista"></aside>
+</main>
+<script>
+  // lista lateral de relleno (colores, sin imágenes ni nombres reales)
+  const L = [['Noches de neón', '#3b82f6,#9333ea'], ['Ciudad despierta', '#f59e0b,#e8457c'], ['Ritmo en la ventana', '#10b981,#3b82f6'],
+    ['Canción de papel', '#e8457c,#7c3aed'], ['Brilla otra vez (acústica)', '#6366f1,#ec4899'], ['Aurora en directo', '#14b8a6,#a855f7']];
+  document.getElementById('lista').innerHTML = L.map(([t, c]) => `<div class="item"><div class="min" style="background:linear-gradient(135deg,${c})"></div>
+    <div><div class="t">${t}</div><div class="s">Aurora Demo</div></div></div>`).join('');
+  const v = document.querySelector('video');
+  v.play().catch(() => {});
+</script>
+</body>
+</html>

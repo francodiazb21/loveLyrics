@@ -1,7 +1,17 @@
-# Pesado o regenerable: tomas de OBS, clips recortados, salida y node_modules (montaje.cmd lo rehace)
+# Pesado o regenerable: tomas de OBS, clips recortados, salida y node_modules (montaje.cmd lo rehace).
+# Las marcas y el recorrido del ratón de cada toma y clip (.json) sí van: sin ellos no se pueden cortar ni montar.
 remotion/node_modules/
 remotion/out/
-remotion/public/capturas/
-capturas/
+remotion/public/capturas/*
+!remotion/public/capturas/*.json
+capturas/*
+!capturas/*.json
 salida/
 revision/
+# perfil del Chromium de grabación (herramientas\nav\comun.js lo crea)
+herramientas/nav/perfil/
+herramientas/desktop.json.respaldo
+herramientas/paint.pid
+# regenerables: vídeo de la canción de demo (composición Cancion) y música (la baja herramientas\efectos.cmd)
+demo/cancion.mp4
+remotion/public/audio/musica.mp3

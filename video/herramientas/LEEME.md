@@ -1,0 +1,67 @@
+# Herramientas del vídeo de loveLyrics
+
+Scripts para grabar, cortar, poner voz y montar el vídeo de presentación (receta `video-proyecto` v4 del planificador
+Cerebro, tarjeta `nyje7q`). Todas las rutas son relativas a esta carpeta; nada depende de carpetas temporales.
+
+Requisitos: Node 22+ (WebSocket integrado), FFmpeg 9 (winget `Gyan.FFmpeg`; los scripts lo buscan en la ruta de winget
+si no está en el PATH), `uv` (para edge-tts), OBS con el servidor WebSocket activo, y el Chromium de Playwright instalado
+en `CEREBRO\herramientas\prueba` (o la variable `PLAYWRIGHT_CORE` con la ruta de `playwright-core`).
+
+## Orden de uso
+
+| Paso | Orden | Qué hace |
+|---|---|---|
+| 1. Guion | `node guion.js` | Copia la tabla de la tarjeta (`CEREBRO\Diseno\plan.json`) a `remotion\src\guion.json`. `node diff-guion.js` enseña qué cambió. |
+| 2. Voz | `uv run --with edge-tts==7.3.1 python voz.py [escenas]` | `remotion\public\voz\escena-NN.mp3` + `vozSeg` y `palabras` (tiempo de cada palabra) en guion.json. `VOZ=…`, `VELOCIDAD=…`. |
+| 3. Sonido | `efectos.cmd` | Sintetiza golpe, zas, clic y brillo con FFmpeg y baja la música si falta (`remotion\public\audio\`). |
+| 4. Demo | `cd ..\remotion && npx remotion render src/index.ts Cancion ..\demo\cancion.mp4 --muted` y luego añadirle pista de audio en silencio (ver abajo) | Vídeo de la canción de demostración. |
+| 5. Prueba | `node nav\prueba.js` | Abre la demo con la extensión (letra en la página) y dice si la reconoce. No graba. |
+| 6. Ensayo | `ENSAYO=1 node nav\toma-demo.js` | Hace la toma sin grabar: OBS saca una foto en cada marca (`revision\ensayo-*.png`). |
+| 7. Tomas | `node nav\toma-demo.js` y `node nav\toma-arrastre.js` | Graban con OBS → `capturas\<toma>.mp4` + `.json` (marcas y ratón). |
+| 8. Clips | `node cortar.js [clip…]` | Corta los planos por las marcas → `remotion\public\capturas\<clip>.mp4` + `.json`. |
+| 9. Vista previa | `cd ..\remotion && npx remotion studio` | Ver y retocar antes de renderizar. |
+| 10. Montaje | `..\montaje.cmd [Video\|Horizontal\|Corto]` | Render + volumen −16 LUFS + portadas + `.srt` en `salida\`. Lanzarlo por su ruta desde PowerShell o cmd. |
+| 11. Revisión | `powershell -File revision.ps1 [-Mp4 salida\….mp4] [-Ids 1,5,10 -Pad 0.15]` | Dos fotogramas por escena en una hoja, medidas y volumen. Luego «🧐 Revisar vídeo» (Gemini) en la tarjeta. |
+
+Pista en silencio para la demo (Chrome pausa en segundo plano los vídeos sin audio):
+`ffmpeg -i cancion.mp4 -f lavfi -i anullsrc=r=48000:cl=stereo -shortest -c:v copy -c:a aac -b:a 32k cancion2.mp4`.
+
+## Archivos
+
+- `nav\comun.js` — `abrir()` lanza el Chromium limpio de Playwright (perfil en `nav\perfil\`, sin datos del usuario) con
+  la extensión, maximizado en la Kamvas 13; sirve la página de `..\demo\` en `www.youtube.com/watch?v=…` con `ctx.route()`
+  para que la extensión se cargue sin tocarla (ninguna petición sale a YouTube) y contesta la búsqueda de letras de lrclib
+  con `demo\cancion.lrc`. `cancion()` espera a que suene. `grabar(nombre, fn)` arranca y para OBS por WebSocket, registra
+  el ratón y guarda las marcas. `raton()` mueve el ratón real en coordenadas de la captura.
+- `nav\obs.js` — cliente mínimo de obs-websocket 5; lee puerto y contraseña de la configuración del propio OBS.
+- `nav\toma-demo.js` — toma principal: letra del programa de escritorio sobre la demo, clic real en el icono (ventana del
+  complemento), pestañas buscando la letra, navegador minimizado con Paint delante, la letra que se apaga y vuelve de golpe
+  (gancho) y el ratón en la barra de tareas. `ICONO=x,y` y `TAREAS=x,y` si cambian de sitio.
+- `nav\toma-arrastre.js` — el programa en modo «Mover» y el ratón arrastrando la letra.
+- `nav\prueba.js` — comprobación sin grabar.
+- `preparar.ps1` — apunta `%APPDATA%\loveLyrics\desktop.json` a la Kamvas (con copia en `desktop.json.respaldo`) y registra
+  el host de native messaging para el Chromium de pruebas; `-Mover` lo deja en modo mover; `-Deshacer` restaura todo y
+  cierra el Paint que abrió `paint.ps1`. Las tomas lo llaman solas, también si fallan. No cierra el LoveLyricsDesktop del
+  usuario.
+- `paint.ps1` — Paint en blanco maximizado en la Kamvas (el «otro programa» de la escena 6).
+- `raton.ps1` — ratón real: arrastre (por defecto), `-SinPulsar` o `-Clic`. `cursor.ps1` — registra la posición y el botón.
+- `cortar.js` — lista `CLIPS` (toma, marca, desplazamiento, duración). La marca `pulsa` = primer momento con el botón pulsado
+  (más fiable que la marca puesta antes de lanzar el ratón, porque PowerShell tarda en arrancar).
+- `guion.js`, `diff-guion.js` — tabla de la tarjeta ↔ guion.json.
+- `voz.py` — narración y tiempos por palabra (la línea de órdenes de edge-tts 7.3 solo da frases enteras).
+- `tiempos.js` — inicio y fin de cada escena con las reglas de `Video.tsx` (voz + 0,35 s, transiciones de 8 fotogramas).
+- `srt.js` — subtítulos `.srt` con los tiempos de cada palabra.
+- `revision.ps1` — hoja de fotogramas, medidas y volumen.
+- `logo.js` — logo de 640 px con el dibujo de `tools\make-icons.js`.
+- `efectos.cmd` — efectos sintetizados y música.
+
+Del vídeo anterior (grabado sobre YouTube, ya no se usan; se pueden borrar): `cortar.ps1`, `cortar2.ps1`, `voz.ps1`,
+`vozseg.js`, `nav\01.js`, `nav\c.js`, `nav\toma.js`, `nav\toma-c.js`, `nav\toma-escritorio.js`.
+
+## Reglas
+
+- Capturas y grabaciones SOLO en el monitor Kamvas 13 (esquina en 4,1080 de Windows; `KAMVAS_X`/`KAMVAS_Y` si cambia).
+  OBS abierto antes (`obs64.exe --minimize-to-tray`), escena «Video loveLyrics».
+- Nada privado en pantalla; nada con derechos de terceros (por eso la canción de demostración).
+- Restaurar siempre `desktop.json` y las claves del registro; no cerrar la copia de LoveLyricsDesktop del usuario.
+- Las tomas mueven el ratón real durante ~1 minuto: no usar el ordenador mientras graban.
