@@ -12,12 +12,12 @@ en `CEREBRO\herramientas\prueba` (o la variable `PLAYWRIGHT_CORE` con la ruta de
 | Paso | Orden | Qué hace |
 |---|---|---|
 | 1. Guion | `node guion.js` | Copia la tabla de la tarjeta (`CEREBRO\Diseno\plan.json`) a `remotion\src\guion.json`. `node diff-guion.js` enseña qué cambió. |
-| 2. Voz | `uv run --with edge-tts==7.3.1 python voz.py [escenas]` | `remotion\public\voz\escena-NN.mp3` + `vozSeg` y `palabras` (tiempo de cada palabra) en guion.json. `VOZ=…`, `VELOCIDAD=…`. |
-| 3. Sonido | `efectos.cmd` | Sintetiza golpe, zas, clic y brillo con FFmpeg y baja la música si falta (`remotion\public\audio\`). |
+| 2. Voz | `uv run --with faster-whisper python voz-franco.py [escenas]` | Voz del propio Franco. Escenas con toma en la columna «adjuntos» (cámara): corta la toma por la primera y la última palabra → `remotion\public\camara\escena-NN.mp4` (sin sonido) + `remotion\public\voz\escena-NN.mp3`. Las demás: procesa la voz clonada de `..\voz-originales\escena-NN.mp3` (generada antes con el MCP de ElevenLabs, voz «Franco» `2bdqNezuQZs1QUKDc7EK`, `eleven_multilingual_v2`, una vez por escena con el texto de la columna voz). Mismo perfil a todas (−16 LUFS) y `vozSeg` + `palabras` (faster-whisper) en guion.json. Si cambia lo dicho en una toma, corregir `DICHO`. |
+| 3. Sonido | — | v4: solo voz (regla de tono). `efectos.cmd` y la música eran del vídeo v3. |
 | 4. Demo | `cd ..\remotion && npx remotion render src/index.ts Cancion ..\demo\cancion.mp4 --muted` y luego añadirle pista de audio en silencio (ver abajo) | Vídeo de la canción de demostración. |
 | 5. Prueba | `node nav\prueba.js` | Abre la demo con la extensión (letra en la página) y dice si la reconoce. No graba. |
 | 6. Ensayo | `ENSAYO=1 node nav\toma-demo.js` | Hace la toma sin grabar: OBS saca una foto en cada marca (`revision\ensayo-*.png`). |
-| 7. Tomas | `node nav\toma-demo.js` y `node nav\toma-arrastre.js` | Graban con OBS → `capturas\<toma>.mp4` + `.json` (marcas y ratón). |
+| 7. Tomas | `node nav\toma-demo.js` y `node nav\toma-arrastre.js` | Graban con OBS → `capturas\<toma>.mp4` + `.json` (marcas y ratón). Ponen la escena «Video loveLyrics» y el lienzo 1920x1080 solo durante la toma y dejan OBS como estaba (p. ej. con la escena y el lienzo vertical de la cámara). |
 | 8. Clips | `node cortar.js [clip…]` | Corta los planos por las marcas → `remotion\public\capturas\<clip>.mp4` + `.json`. |
 | 9. Vista previa | `cd ..\remotion && npx remotion studio` | Ver y retocar antes de renderizar. |
 | 10. Montaje | `..\montaje.cmd [Video\|Horizontal\|Corto]` | Render + volumen −16 LUFS + portadas + `.srt` en `salida\`. Lanzarlo por su ruta desde PowerShell o cmd. |
@@ -39,7 +39,8 @@ Pista en silencio para la demo (Chrome pausa en segundo plano los vídeos sin au
   (gancho) y el ratón en la barra de tareas. `ICONO=x,y` y `TAREAS=x,y` si cambian de sitio.
 - `nav\toma-arrastre.js` — el programa en modo «Mover» y el ratón arrastrando la letra.
 - `nav\prueba.js` — comprobación sin grabar.
-- `preparar.ps1` — apunta `%APPDATA%\loveLyrics\desktop.json` a la Kamvas (con copia en `desktop.json.respaldo`) y registra
+- `preparar.ps1` — usa la posición y el tamaño del `%APPDATA%\loveLyrics\desktop.json` del usuario (la letra arriba y al
+  centro de la Kamvas, como la usa; con copia en `desktop.json.respaldo`), solo cambia el bloqueo, y registra
   el host de native messaging para el Chromium de pruebas; `-Mover` lo deja en modo mover; `-Deshacer` restaura todo y
   cierra el Paint que abrió `paint.ps1`. Las tomas lo llaman solas, también si fallan. No cierra el LoveLyricsDesktop del
   usuario.
@@ -48,8 +49,10 @@ Pista en silencio para la demo (Chrome pausa en segundo plano los vídeos sin au
 - `cortar.js` — lista `CLIPS` (toma, marca, desplazamiento, duración). La marca `pulsa` = primer momento con el botón pulsado
   (más fiable que la marca puesta antes de lanzar el ratón, porque PowerShell tarda en arrancar).
 - `guion.js`, `diff-guion.js` — tabla de la tarjeta ↔ guion.json.
-- `voz.py` — narración y tiempos por palabra (la línea de órdenes de edge-tts 7.3 solo da frases enteras).
-- `tiempos.js` — inicio y fin de cada escena con las reglas de `Video.tsx` (voz + 0,35 s, transiciones de 8 fotogramas).
+- `voz-franco.py` — voz real y clonada y tiempos por palabra (v4). `voz.py` — narración con edge-tts (v3; respaldo si
+  ElevenLabs falla).
+- `tiempos.js` — inicio y fin de cada escena con las reglas de `Video.tsx` (la duración de la tabla, entre voz + 0,4 s y
+  voz + 2,5 s; transiciones de 8 fotogramas).
 - `srt.js` — subtítulos `.srt` con los tiempos de cada palabra.
 - `revision.ps1` — hoja de fotogramas, medidas y volumen.
 - `logo.js` — logo de 640 px con el dibujo de `tools\make-icons.js`.

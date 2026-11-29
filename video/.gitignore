@@ -15,3 +15,10 @@ herramientas/paint.pid
 # regenerables: vídeo de la canción de demo (composición Cancion) y música (la baja herramientas\efectos.cmd)
 demo/cancion.mp4
 remotion/public/audio/musica.mp3
+# la cara y la voz del usuario (el repositorio es público): tomas a cámara cortadas, voz real y clonada.
+# Se rehacen con herramientas\voz-franco.py (las clonadas, desde voz-originales\, que se guarda solo en local).
+remotion/public/camara/
+remotion/public/voz/
+voz-originales/
+# capturas de archivo de Winamp y MiniLyrics (imágenes de la tarjeta, de terceros): se copian de CEREBRO\Diseno\img
+remotion/public/archivo/

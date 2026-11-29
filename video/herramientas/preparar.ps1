@@ -1,4 +1,4 @@
-# Prepara la grabación de la letra sobre el escritorio en la Kamvas 13 (y deshace con -Deshacer).
+﻿# Prepara la grabación de la letra sobre el escritorio en la Kamvas 13 (y deshace con -Deshacer).
 param([switch]$Deshacer, [switch]$Mover)
 $S = $PSScriptRoot
 $cfg = "$env:APPDATA\loveLyrics\desktop.json"
@@ -13,8 +13,10 @@ if ($Deshacer) {
   return
 }
 if (-not (Test-Path $bak)) { Copy-Item $cfg $bak; 'copia de desktop.json hecha' }
-# en la Kamvas (física: 4,1080 1920x1080, área útil 1008 de alto), abajo al centro
+# la posición y el tamaño son los del usuario (su desktop.json: la letra arriba y al centro de la Kamvas 13, como la usa);
+# solo se cambia el bloqueo: -Mover lo quita para la toma del arrastre
+$j = Get-Content $bak -Raw | ConvertFrom-Json
 $locked = if ($Mover) { 'false' } else { 'true' }
-[IO.File]::WriteAllText($cfg, "{`n  `"X`": 214,`n  `"Y`": 1380,`n  `"W`": 1000,`n  `"H`": 300,`n  `"Locked`": $locked`n}")
+[IO.File]::WriteAllText($cfg, "{`n  `"X`": $($j.X),`n  `"Y`": $($j.Y),`n  `"W`": $($j.W),`n  `"H`": $($j.H),`n  `"Locked`": $locked`n}")
 foreach ($k in $keys) { if (-not (Test-Path $k)) { New-Item $k -Force | Out-Null }; Set-ItemProperty $k -Name '(default)' -Value $manifest }
 "desktop.json -> Kamvas (Locked=$locked); claves de registro puestas"

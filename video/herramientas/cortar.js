@@ -17,7 +17,7 @@ const CLIPS = {
   pestanas:  { toma: 'toma-demo', marca: 'pestanas', mas: 0.3, dur: 10 },     // «antes»: pestañas y búsqueda
   minimizar: { toma: 'toma-demo', marca: 'minimizar', mas: -0.6, dur: 5.4 },  // se minimiza y la letra sigue sobre Paint
   encima:    { toma: 'toma-demo', marca: 'gancho', mas: 1.2, dur: 11.5 },     // letra sobre Paint y el ratón a la barra de tareas
-  arrastre:  { toma: 'toma-arrastre', marca: 'pulsa', mas: -0.8, dur: 10 },   // arrastrar la letra (modo «Mover»)
+  arrastre:  { toma: 'toma-arrastre', marca: 'pulsa', mas: -0.8, dur: 9 },    // arrastrar la letra de arriba al centro y abajo (modo «Mover»)
 };
 
 const tomas = {};

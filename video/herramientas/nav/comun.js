@@ -76,7 +76,7 @@ async function abrir({ modo = 'desktop' } = {}) {
 
   let sw = ctx.serviceWorkers().find(w => w.url().includes(EXT_ID));
   if (!sw) sw = await ctx.waitForEvent('serviceworker', { predicate: w => w.url().includes(EXT_ID), timeout: 15000 });
-  await sw.evaluate((m) => chrome.storage.sync.set({ enabled: true, mode: m, fontSize: 44, context: 2, gradient: true,
+  await sw.evaluate((m) => chrome.storage.sync.set({ enabled: true, mode: m, fontSize: 44, context: 1, gradient: true,
     glow: true, posX: 0.5, posY: 0.52 }), modo);
   ctx._sw = sw;
   const page = ctx.pages()[0] || await ctx.newPage();
@@ -101,16 +101,31 @@ async function cancion(page) {
 
 // graba una toma con OBS; fn(marca) hace la acción y llama marca('nombre') en cada momento que luego se corta.
 // ENSAYO=1: no graba; en cada marca guarda una foto de la escena de OBS en video\revision\ensayo-<nombre>-<marca>.png
+// La escena «Video loveLyrics» (captura de la Kamvas) y el lienzo 1920x1080 a 30 fps se ponen solo para la toma: lo que el
+// usuario tenía en OBS (otra escena activa, lienzo vertical para la cámara…) se deja como estaba al terminar.
+const ESCENA = 'Video loveLyrics';
+async function prepararObs(obs) {
+  const { currentProgramSceneName: antes } = await obs.llamar('GetCurrentProgramScene');
+  const vid = await obs.llamar('GetVideoSettings');
+  const lienzo = { baseWidth: 1920, baseHeight: 1080, outputWidth: 1920, outputHeight: 1080, fpsNumerator: 30, fpsDenominator: 1 };
+  const cambia = Object.keys(lienzo).some(k => vid[k] !== lienzo[k]);
+  if (cambia) await obs.llamar('SetVideoSettings', lienzo);
+  if (antes !== ESCENA) await obs.llamar('SetCurrentProgramScene', { sceneName: ESCENA });
+  return async () => {
+    if (antes !== ESCENA) await obs.llamar('SetCurrentProgramScene', { sceneName: antes }).catch(e => console.error(e.message));
+    if (cambia) await obs.llamar('SetVideoSettings', vid).catch(e => console.error(e.message));
+  };
+}
 async function grabar(nombre, fn) {
   if (process.env.ENSAYO) {
     const obs = await conectar(), t0 = Date.now(), fotos = [];
-    const { currentProgramSceneName: escena } = await obs.llamar('GetCurrentProgramScene');
+    const escena = ESCENA, restaurar = await prepararObs(obs);
     const marca = m => {
       console.log(`[${((Date.now() - t0) / 1000).toFixed(2)}] ${m}`);
       fotos.push(obs.llamar('SaveSourceScreenshot', { sourceName: escena, imageFormat: 'png', imageWidth: 960, imageHeight: 540,
         imageFilePath: path.join(VIDEO, 'revision', `ensayo-${nombre}-${m}.png`) }).catch(e => console.error(e.message)));
     };
-    try { await fn(marca); } finally { marca('fin'); await Promise.all(fotos); obs.cerrar(); }
+    try { await fn(marca); } finally { marca('fin'); await Promise.all(fotos); await restaurar(); obs.cerrar(); }
     return;
   }
   const cursor = [], marcas = {};
@@ -123,6 +138,7 @@ async function grabar(nombre, fn) {
   const obs = await conectar();
   const st = await obs.llamar('GetRecordStatus');
   if (st.outputActive) throw new Error('OBS ya está grabando');
+  const restaurar = await prepararObs(obs);
   await obs.llamar('StartRecord');
   const t0 = Date.now();
   const marca = m => { marcas[m] = +((Date.now() - t0) / 1000).toFixed(3); console.log(`[${marcas[m].toFixed(2)}] ${m}`); };
@@ -130,6 +146,8 @@ async function grabar(nombre, fn) {
   try { await fn(marca); } catch (e) { error = e; }
   marca('fin');
   const { outputPath } = await obs.llamar('StopRecord');
+  await sleep(800);
+  await restaurar();
   obs.cerrar(); log.kill();
   await sleep(1500);
   const mp4 = path.join(CAPTURAS, nombre + '.mp4');
