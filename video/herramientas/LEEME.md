@@ -12,7 +12,7 @@ en `CEREBRO\herramientas\prueba` (o la variable `PLAYWRIGHT_CORE` con la ruta de
 | Paso | Orden | Qué hace |
 |---|---|---|
 | 1. Guion | `node guion.js` | Copia la tabla de la tarjeta (`CEREBRO\Diseno\plan.json`) a `remotion\src\guion.json`. `node diff-guion.js` enseña qué cambió. |
-| 2. Voz | `uv run --with faster-whisper python voz-franco.py [escenas]` | Voz REAL del propio Franco en las diez escenas (v5), de la columna «adjuntos» de la tabla: `.mp4` = toma a cámara → `remotion\public\camara\escena-NN.mp4` (sin sonido) + `remotion\publicoz\escena-NN.mp3`; `.wav` = voz en off → solo el mp3. Recorta el aire con silencedetect (0,15 s delante, 0,1 s en la escena 1; 0,25 s detrás), mismo perfil a todas (−16 LUFS) y `vozSeg` + `palabras` (faster-whisper) en guion.json. Si cambia lo dicho en una grabación, corregir `DICHO`. Sin adjunto: respaldo con la voz clonada de `..oz-originales\`. |
+| 2. Voz | `uv run --with faster-whisper python voz-franco.py [escenas]` | Voz REAL del propio Franco en las diez escenas (v5), de la columna «adjuntos» de la tabla: `.mp4` = toma a cámara → `remotion\public\camara\escena-NN.mp4` (sin sonido) + `remotion\public\voz\escena-NN.mp3`; `.wav` = voz en off → solo el mp3. Recorta el aire con silencedetect (0,15 s delante, 0,1 s en la escena 1; 0,25 s detrás), mismo perfil a todas (−16 LUFS) y `vozSeg` + `palabras` (faster-whisper) en guion.json. Si cambia lo dicho en una grabación, corregir `DICHO`. Sin adjunto: respaldo con la voz clonada de `..\voz-originales\`. |
 | 3. Sonido | `efectos.cmd` | Baja la música de fondo («Electro Cabello», Kevin MacLeod, CC BY 4.0) a `remotion\public\audio\musica.mp3`. `Video.tsx` la pone con ducking (tarjeta «Música de fondo»). Los efectos ya no se usan. |
 | 4. Demo | `cd ..\remotion && npx remotion render src/index.ts Cancion ..\demo\cancion.mp4 --muted` y luego añadirle pista de audio en silencio (ver abajo) | Vídeo de la canción de demostración. |
 | 5. Prueba | `node nav\prueba.js` | Abre la demo con la extensión (letra en la página) y dice si la reconoce. No graba. |
@@ -21,7 +21,8 @@ en `CEREBRO\herramientas\prueba` (o la variable `PLAYWRIGHT_CORE` con la ruta de
 | 8. Clips | `node cortar.js [clip…]` | Corta los planos por las marcas → `remotion\public\capturas\<clip>.mp4` + `.json`. |
 | 9. Vista previa | `cd ..\remotion && npx remotion studio` | Ver y retocar antes de renderizar. |
 | 10. Montaje | `..\montaje.cmd [Video\|Horizontal\|Corto]` | Render + volumen −16 LUFS + portadas + `.srt` en `salida\`. Lanzarlo por su ruta desde PowerShell o cmd. |
-| 11. Revisión | `powershell -File revision.ps1 [-Mp4 salida\….mp4] [-Ids 1,5,10 -Pad 0.15]` | Dos fotogramas por escena en una hoja, medidas y volumen. Luego «🧐 Revisar vídeo» (Gemini) en la tarjeta. |
+| 11. Subtítulos YouTube | `python subtitulos-youtube.py` | Frases completas en es, en, pt, fr, hi y zh-Hans → `salida\youtube\loveLyrics.<idioma>.srt`. Tiempos (`T`) copiados de `salida\loveLyrics-video.srt`: si cambia el montaje o la voz, actualizarlos. |
+| 12. Revisión | `powershell -File revision.ps1 [-Mp4 salida\….mp4] [-Ids 1,5,10 -Pad 0.15]` | Dos fotogramas por escena en una hoja, medidas y volumen. Luego «🧐 Revisar vídeo» (Gemini) en la tarjeta. |
 
 Pista en silencio para la demo (Chrome pausa en segundo plano los vídeos sin audio):
 `ffmpeg -i cancion.mp4 -f lavfi -i anullsrc=r=48000:cl=stereo -shortest -c:v copy -c:a aac -b:a 32k cancion2.mp4`.
@@ -53,7 +54,7 @@ Pista en silencio para la demo (Chrome pausa en segundo plano los vídeos sin au
   ElevenLabs falla).
 - `tiempos.js` — inicio y fin de cada escena con las reglas de `Video.tsx` (voz + 0,25 s, la 10 + 0,5 s; transiciones de
   9 fotogramas).
-- `srt.js` — subtítulos `.srt` con los tiempos de cada palabra.
+- `srt.js` — subtítulos `.srt` con los tiempos de cada palabra. `subtitulos-youtube.py` — subtítulos de YouTube en seis idiomas.
 - `revision.ps1` — hoja de fotogramas, medidas y volumen.
 - `logo.js` — logo de 640 px con el dibujo de `tools\make-icons.js`.
 - `efectos.cmd` — efectos sintetizados y música.
