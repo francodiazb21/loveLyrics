@@ -18,6 +18,6 @@ const filas = card.table.rows.filter(r => (r.cells.texto || r.cells.voz)).map(r 
   if (v?.vozSeg) for (const k of ['origen', 'vozSeg', 'palabras', 'camara', 'camSeg', 'dicho']) if (v[k] != null) e[k] = v[k];
   return e;
 });
-fs.writeFileSync(OUT, JSON.stringify({ proyecto: 'loveLyrics', fps: 30, trans: 8, voz: viejo.voz, escenas: filas }, null, 2));
+fs.writeFileSync(OUT, JSON.stringify({ proyecto: 'loveLyrics', fps: 30, trans: 9, voz: viejo.voz, escenas: filas }, null, 2));
 const sinVoz = filas.filter(f => !f.vozSeg).map(f => f.escena);
 console.log(filas.length, 'escenas', filas.reduce((a, f) => a + f.dur, 0), 's', sinVoz.length ? '· falta la voz de ' + sinVoz.join(', ') + ' (voz-franco.py)' : '');

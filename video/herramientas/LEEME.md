@@ -12,8 +12,8 @@ en `CEREBRO\herramientas\prueba` (o la variable `PLAYWRIGHT_CORE` con la ruta de
 | Paso | Orden | Qué hace |
 |---|---|---|
 | 1. Guion | `node guion.js` | Copia la tabla de la tarjeta (`CEREBRO\Diseno\plan.json`) a `remotion\src\guion.json`. `node diff-guion.js` enseña qué cambió. |
-| 2. Voz | `uv run --with faster-whisper python voz-franco.py [escenas]` | Voz del propio Franco. Escenas con toma en la columna «adjuntos» (cámara): corta la toma por la primera y la última palabra → `remotion\public\camara\escena-NN.mp4` (sin sonido) + `remotion\public\voz\escena-NN.mp3`. Las demás: procesa la voz clonada de `..\voz-originales\escena-NN.mp3` (generada antes con el MCP de ElevenLabs, voz «Franco» `2bdqNezuQZs1QUKDc7EK`, `eleven_multilingual_v2`, una vez por escena con el texto de la columna voz). Mismo perfil a todas (−16 LUFS) y `vozSeg` + `palabras` (faster-whisper) en guion.json. Si cambia lo dicho en una toma, corregir `DICHO`. |
-| 3. Sonido | — | v4: solo voz (regla de tono). `efectos.cmd` y la música eran del vídeo v3. |
+| 2. Voz | `uv run --with faster-whisper python voz-franco.py [escenas]` | Voz REAL del propio Franco en las diez escenas (v5), de la columna «adjuntos» de la tabla: `.mp4` = toma a cámara → `remotion\public\camara\escena-NN.mp4` (sin sonido) + `remotion\publicoz\escena-NN.mp3`; `.wav` = voz en off → solo el mp3. Recorta el aire con silencedetect (0,15 s delante, 0,1 s en la escena 1; 0,25 s detrás), mismo perfil a todas (−16 LUFS) y `vozSeg` + `palabras` (faster-whisper) en guion.json. Si cambia lo dicho en una grabación, corregir `DICHO`. Sin adjunto: respaldo con la voz clonada de `..oz-originales\`. |
+| 3. Sonido | `efectos.cmd` | Baja la música de fondo («Electro Cabello», Kevin MacLeod, CC BY 4.0) a `remotion\public\audio\musica.mp3`. `Video.tsx` la pone con ducking (tarjeta «Música de fondo»). Los efectos ya no se usan. |
 | 4. Demo | `cd ..\remotion && npx remotion render src/index.ts Cancion ..\demo\cancion.mp4 --muted` y luego añadirle pista de audio en silencio (ver abajo) | Vídeo de la canción de demostración. |
 | 5. Prueba | `node nav\prueba.js` | Abre la demo con la extensión (letra en la página) y dice si la reconoce. No graba. |
 | 6. Ensayo | `ENSAYO=1 node nav\toma-demo.js` | Hace la toma sin grabar: OBS saca una foto en cada marca (`revision\ensayo-*.png`). |
@@ -49,10 +49,10 @@ Pista en silencio para la demo (Chrome pausa en segundo plano los vídeos sin au
 - `cortar.js` — lista `CLIPS` (toma, marca, desplazamiento, duración). La marca `pulsa` = primer momento con el botón pulsado
   (más fiable que la marca puesta antes de lanzar el ratón, porque PowerShell tarda en arrancar).
 - `guion.js`, `diff-guion.js` — tabla de la tarjeta ↔ guion.json.
-- `voz-franco.py` — voz real y clonada y tiempos por palabra (v4). `voz.py` — narración con edge-tts (v3; respaldo si
+- `voz-franco.py` — voz real (cámara y off) y tiempos por palabra (v5). `voz.py` — narración con edge-tts (v3; respaldo si
   ElevenLabs falla).
-- `tiempos.js` — inicio y fin de cada escena con las reglas de `Video.tsx` (la duración de la tabla, entre voz + 0,4 s y
-  voz + 2,5 s; transiciones de 8 fotogramas).
+- `tiempos.js` — inicio y fin de cada escena con las reglas de `Video.tsx` (voz + 0,25 s, la 10 + 0,5 s; transiciones de
+  9 fotogramas).
 - `srt.js` — subtítulos `.srt` con los tiempos de cada palabra.
 - `revision.ps1` — hoja de fotogramas, medidas y volumen.
 - `logo.js` — logo de 640 px con el dibujo de `tools\make-icons.js`.

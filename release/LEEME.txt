@@ -30,5 +30,5 @@ Configuración > Aplicaciones > Aplicaciones instaladas > loveLyrics > Desinstal
 USO, AJUSTES Y PROBLEMAS
 https://github.com/francodiazb21/loveLyrics
 
-Apóyame con un Ko-fi: https://ko-fi.com/N4R52BEP4H
+Apóyame con un Ko-fi: https://ko-fi.com/eumaker
 Licencia MIT.

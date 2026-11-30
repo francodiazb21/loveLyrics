@@ -1,8 +1,9 @@
-// Vídeo de presentación de loveLyrics, guion v4 (tarjeta nyje7q del planificador): la voz del propio Franco —real en las
-// escenas a cámara (1, 4 y 8: sus tomas, public/camara/escena-NN.mp4), clonada con ElevenLabs en las demás— sobre capturas
-// de la letra ARRIBA y en TRES líneas (public/capturas/<clip>.mp4 + .json, cortados de las tomas de OBS por
+// Vídeo de presentación de loveLyrics, guion v5 (tarjeta nyje7q del planificador): la voz REAL del propio Franco en las
+// diez escenas —a cámara en 1, 4 y 8 (sus tomas, public/camara/escena-NN.mp4) y en off en las demás, todo del mismo micro—
+// sobre capturas de la letra ARRIBA y en TRES líneas (public/capturas/<clip>.mp4 + .json, cortados de las tomas de OBS por
 // herramientas/cortar.js) y composiciones propias. Guion en src/guion.json (herramientas/guion.js + voz-franco.py).
-// Reglas de tono: solo voz (sin música ni efectos), un plano por escena salvo cortes de tarea, nada de edición rápida.
+// Ritmo (tarjeta «Ritmo»): cada escena dura su voz + 0,25 s (la 10, + 0,5 s de cola) y las transiciones son de 0,3 s.
+// Música de fondo libre de derechos con ducking (tarjeta «Música de fondo»); sin efectos.
 // La misma composición sirve en vertical (1080x1920) y en horizontal (1920x1080). Props: ids = escenas que entran, pad.
 import React from 'react';
 import {
@@ -22,7 +23,7 @@ import encima from '../public/capturas/encima.json';
 import arrastre from '../public/capturas/arrastre.json';
 
 export const FPS = 30;
-const TRANS = guion.trans ?? 8;
+const TRANS = guion.trans ?? 9;
 // marca: degradado del logo (rosa → violeta), fondo morado muy oscuro, tipografía Outfit (OFL, public/fuentes)
 export const C = {rosa: '#e8457c', rosaClaro: '#ff6eb4', violeta: '#7c3aed', lila: '#c084fc', fondo: '#12061f'};
 const FUENTE = 'Outfit, "Segoe UI", Arial, sans-serif';
@@ -36,13 +37,18 @@ type Escena = {escena: number; dur: number; texto: string; voz: string; anim: st
   camara?: string; camSeg?: number};
 const ESC = guion.escenas as unknown as Escena[];
 const nn = (n: number) => String(n).padStart(2, '0');
-// la duración de la tabla, pero nunca menos que la voz + 0,4 s ni más que la voz + 2,5 s; con pad (corte corto): voz + pad
-export const framesDe = (e: Escena, pad?: number) => Math.round((pad != null ? Math.max(e.vozSeg + pad, 1.5)
-  : Math.max(e.vozSeg + 0.4, Math.min(e.dur, e.vozSeg + 2.5))) * FPS);
+// la voz (ya recortada a 0,15 s de aire delante y 0,25 s detrás) + 0,25 s; el cierre (10), + 0,5 s de cola; con pad (corte corto): voz + pad
+export const framesDe = (e: Escena, pad?: number) =>
+  Math.round(Math.max(e.vozSeg + (pad ?? (e.escena === 10 ? 0.5 : 0.25)), 1.5) * FPS);
 const entrada = (e: Escena) => (e.anim === 'corte' ? null : e.anim === 'deslizar' ? 'slide' : 'fade');
 const escenasDe = (ids?: number[]) => (ids ? ids.map((i) => ESC.find((e) => e.escena === i)!) : ESC);
 export const duracionTotal = (ids?: number[], pad?: number) =>
   escenasDe(ids).reduce((a, e, i) => a + framesDe(e, pad) - (i > 0 && entrada(e) ? TRANS : 0), 0);
+// fotograma en que empieza cada escena en el vídeo final
+const inicios = (tl: Escena[], pad?: number) => {
+  let t = 0;
+  return tl.map((e, i) => { if (i > 0 && entrada(e)) t -= TRANS; const a = t; t += framesDe(e, pad); return a; });
+};
 // momento (s) en que se dice una palabra de la escena (para que lo que aparece en pantalla vaya con la voz)
 const cuando = (e: Escena, w: string, def: number) =>
   e.palabras.find((p) => p.w.toLowerCase().replace(/[^\wáéíóúñ]/g, '') === w)?.t ?? def;
@@ -369,7 +375,7 @@ const Trazo: React.FC<{pos: (x: number, y: number) => [number, number]; t: numbe
       style={{filter: `drop-shadow(0 0 8px ${C.rosa})`}} /></svg>;
 };
 
-// 8 · 4 horas: Franco a cámara (plano más cerrado) y dos datos que aparecen cuando los dice
+// 8 · 4 horas: Franco a cámara (plano más cerrado) y dos datos, extractos LITERALES de lo que dice, cuando los dice
 const E8: React.FC<P> = ({e}) => {
   const L = useL(), S = useSobre();
   const h = Math.round(cuando(e, '4', 1.1) * FPS) - 3, sub = Math.round(cuando(e, 'suscripción', 6.3) * FPS) - 3;
@@ -377,7 +383,7 @@ const E8: React.FC<P> = ({e}) => {
   return (<>
     <Camara e={e} zoom={[1.1, 1.15]} />
     <Dato texto="4 horas" retraso={h} style={{...dato, top: L.v ? 1430 : 420, ...(L.v ? {} : {left: S.cx})}} />
-    <Dato texto="suscripción ya pagada" retraso={sub} style={{...dato, top: L.v ? 1580 : 560, ...(L.v ? {} : {left: S.cx})}} />
+    <Dato texto="suscripción a Claude" retraso={sub} style={{...dato, top: L.v ? 1580 : 560, ...(L.v ? {} : {left: S.cx})}} />
     <Titular texto={e.texto} izq={S.izq} />
   </>);
 };
@@ -416,34 +422,56 @@ const E9: React.FC<P> = ({e}) => {
   </>);
 };
 
-// 10 · Cierre: logo, crédito, «Muy pronto en Edge y Chrome» (no está publicado: sin botón), TikTok y Ko-fi; fundido a negro
-const E10: React.FC<P> = () => {
+// 10 · Cierre: logo, crédito, «Consíguelo en GitHub» con el logo de GitHub y el repositorio (ya se descarga de GitHub
+// Releases; sin botón), y al pie, en UNA línea, «@francodiazb · ko-fi.com/eumaker» (Ko-fi cuando dice «invitarme un café»).
+// Caja segura de TikTok/Reels: nada en los últimos 250 px de abajo ni en los 120 px de la derecha. Fundido a negro 0,5 s.
+const GITHUB = 'M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z';
+const Taza: React.FC<{tam: number}> = ({tam}) => (
+  <svg width={tam} height={tam} viewBox="0 0 24 24" style={{verticalAlign: '-0.12em'}}>
+    <path d="M3 8h13v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8z" fill="white" />
+    <path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16" fill="none" stroke="white" strokeWidth={2} />
+    <path d="M9.5 15.2l-2.3-2.1a1.3 1.3 0 0 1 2.3-1.1 1.3 1.3 0 0 1 2.3 1.1z" fill={C.rosa} />
+  </svg>
+);
+const E10: React.FC<P> = ({e}) => {
   const f = useCurrentFrame(), L = useL(), n = useEscenaFrames();
   const negro = interpolate(f, [n - 15, n], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const pie = spring({frame: f - 40, fps: FPS, config: {damping: 14}});
   const logo = spring({frame: f - 2, fps: FPS, config: {damping: 12}});
+  const repo = spring({frame: f - (Math.round(cuando(e, 'repositorio', 1.4) * FPS) - 4), fps: FPS, config: {damping: 15}});
+  const pie = spring({frame: f - (Math.round(cuando(e, 'franco', 2.8) * FPS) - 4), fps: FPS, config: {damping: 15}});
+  const kofi = spring({frame: f - (Math.round(cuando(e, 'invitarme', 5.5) * FPS) - 4), fps: FPS, config: {damping: 15}});
   const grad = {background: `linear-gradient(90deg, ${C.rosaClaro}, ${C.lila})`, WebkitBackgroundClip: 'text', color: 'transparent'} as const;
+  // vertical: columna de 120 px a 960 px (caja segura); horizontal: centrada
+  const izq = L.v ? 120 : 160, der = L.v ? 120 : 160;
+  const y = L.v ? {logo: 150, nombre: 340, linea: 590, repo: 880, pie: 1130} : {logo: 40, nombre: 200, linea: 380, repo: 640, pie: 830};
   return (<>
     <AbsoluteFill><OffthreadVideo src={staticFile('capturas/encima.mp4')} muted startFrom={30}
       style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(28px) brightness(.3) saturate(1.3)'}} /></AbsoluteFill>
-    <Img src={staticFile('logo.png')} style={{position: 'absolute', left: L.W / 2 - 100, top: L.v ? 200 : 50, width: 200, height: 200,
-      transform: `scale(${logo})`, filter: `drop-shadow(0 0 40px ${C.rosa})`}} />
-    <div style={{position: 'absolute', left: 40, right: 40, top: L.v ? 430 : 270, textAlign: 'center', color: 'white', fontFamily: FUENTE}}>
-      <div style={{fontSize: L.v ? 96 : 84, fontWeight: 800, letterSpacing: -2}}>love<span style={grad}>Lyrics</span></div>
-      <div style={{fontSize: L.v ? 40 : 34, fontWeight: 500, opacity: 0.85, marginTop: 6}}>Franco Díaz · una herramienta de EU Maker</div>
+    <Img src={staticFile('logo.png')} style={{position: 'absolute', left: L.W / 2 - (L.v ? 90 : 75), top: y.logo, width: L.v ? 180 : 150,
+      height: L.v ? 180 : 150, transform: `scale(${logo})`, filter: `drop-shadow(0 0 40px ${C.rosa})`}} />
+    <div style={{position: 'absolute', left: izq, right: der, top: y.nombre, textAlign: 'center', color: 'white', fontFamily: FUENTE}}>
+      <div style={{fontSize: L.v ? 92 : 80, fontWeight: 800, letterSpacing: -2}}>love<span style={grad}>Lyrics</span></div>
+      <div style={{fontSize: L.v ? 38 : 34, fontWeight: 500, opacity: 0.85, marginTop: 6}}>Franco Díaz · una herramienta de EU Maker</div>
     </div>
-    <div style={{position: 'absolute', left: 50, right: 50, top: L.v ? 720 : 440, textAlign: 'center', color: 'white', fontFamily: FUENTE,
-      fontWeight: 800, fontSize: L.v ? 104 : 96, lineHeight: 1.05, textShadow: `0 0 40px ${C.rosa}88`}}>
-      <Linea t="Muy pronto" d={6} />
-      <div style={grad}><Linea t="en Edge y Chrome" d={11} /></div>
+    <div style={{position: 'absolute', left: izq, right: der, top: y.linea, textAlign: 'center', color: 'white', fontFamily: FUENTE,
+      fontWeight: 800, fontSize: L.v ? 108 : 96, lineHeight: 1.05, textShadow: `0 0 40px ${C.rosa}88`}}>
+      <Linea t="Consíguelo" d={6} />
+      <div style={grad}><Linea t="en GitHub" d={11} /></div>
     </div>
-    <div style={{position: 'absolute', left: L.W / 2 - (L.v ? 450 : 480), width: L.v ? 900 : 960, top: L.v ? 1150 : 700,
-      opacity: pie, transform: `scale(${0.85 + 0.15 * pie})`, borderRadius: 40, padding: L.v ? '34px 40px' : '22px 30px', textAlign: 'center',
-      background: 'rgba(255,255,255,.07)', border: `3px solid ${C.rosaClaro}`,
-      boxShadow: `0 20px 60px rgba(0,0,0,.5), 0 0 50px ${C.rosa}55`, fontFamily: FUENTE, color: 'white'}}>
-      <div style={{fontSize: L.v ? 52 : 40, fontWeight: 700}}>Sígueme en TikTok</div>
-      <div style={{fontSize: L.v ? 88 : 66, fontWeight: 800, marginTop: 4, ...grad}}>@francodiazb</div>
-      <div style={{fontSize: L.v ? 38 : 30, fontWeight: 500, marginTop: 14, opacity: 0.9}}>Apóyame en ko-fi.com/eumaker</div>
+    <div style={{position: 'absolute', left: izq, right: der, top: y.repo, display: 'flex', justifyContent: 'center',
+      opacity: repo, transform: `translateY(${(1 - repo) * 40}px)`}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 22, padding: L.v ? '22px 34px' : '18px 30px', borderRadius: 28,
+        background: 'rgba(13,17,23,.82)', border: '2px solid rgba(255,255,255,.25)', boxShadow: '0 20px 60px rgba(0,0,0,.5)',
+        fontFamily: FUENTE, color: 'white', fontWeight: 700, fontSize: L.v ? 44 : 40}}>
+        <svg width={L.v ? 66 : 58} height={L.v ? 66 : 58} viewBox="0 0 16 16"><path d={GITHUB} fill="white" /></svg>
+        francodiazb21/loveLyrics
+      </div>
+    </div>
+    <div style={{position: 'absolute', left: izq, right: der, top: y.pie, textAlign: 'center', whiteSpace: 'nowrap', fontFamily: FUENTE,
+      color: 'white', fontWeight: 700, fontSize: L.v ? 44 : 40, textShadow: '0 4px 20px rgba(0,0,0,.8)'}}>
+      <span style={{display: 'inline-block', opacity: pie, transform: `translateY(${(1 - pie) * 30}px)`}}>@francodiazb</span>
+      <span style={{display: 'inline-block', opacity: kofi, transform: `translateY(${(1 - kofi) * 30}px)`}}>
+        &nbsp;·&nbsp;<Taza tam={L.v ? 46 : 42} /> <span style={grad}>ko-fi.com/eumaker</span></span>
     </div>
     <AbsoluteFill style={{background: '#000', opacity: negro}} />
   </>);
@@ -457,12 +485,39 @@ const ESCENAS: Record<number, React.FC<P>> = {1: E1, 2: E2, 3: E3, 4: E4, 5: E5,
 // altura de los subtítulos: en las escenas a cámara, bajo la barbilla; en las demás, bajo la captura
 const subY = (e: Escena, v: boolean, H: number) => (!v ? H - 95 : e.camara ? 1235 : e.escena === 9 ? 1700 : e.escena === 5 ? 1500 : 1560);
 
+// ---------- música de fondo («Electro Cabello», Kevin MacLeod, incompetech.com, CC BY 4.0; herramientas/efectos.cmd la baja) ----------
+// Tarjeta «Música de fondo»: voz a −16 LUFS; música a −35 LUFS (−38 en las escenas a cámara, −33 en el resumen 9) y
+// ducking de −4 dB mientras hay voz, que baja en 0,1 s y vuelve en 0,3 s. Entra con fundido de 0,4 s y sale en 1 s.
+const MUSICA_LUFS = -10.8;   // medido con ebur128 sobre public/audio/musica.mp3
+const nivelBase = (e: Escena) => (e.camara ? -38 : e.escena === 9 ? -33 : -35);
+const envolvente = (tl: Escena[], pad: number | undefined, total: number) => {
+  const ini = inicios(tl, pad), base = new Array(total).fill(-35), voz = new Array(total).fill(false);
+  tl.forEach((e, i) => {
+    for (let k = Math.max(0, ini[i] + (i > 0 ? Math.floor(TRANS / 2) : 0)); k < Math.min(total, ini[i] + framesDe(e, pad)); k++) base[k] = nivelBase(e);
+    for (const p of e.palabras || []) {
+      const a = ini[i] + Math.floor(p.t * FPS) - 2, b = ini[i] + Math.ceil((p.t + p.d) * FPS) + 2;
+      for (let k = Math.max(0, a); k < Math.min(total, b); k++) voz[k] = true;
+    }
+  });
+  const out: number[] = []; let db = base[0] - 4;
+  for (let k = 0; k < total; k++) {
+    const meta = base[k] - (voz[k] ? 4 : 0);
+    db += meta < db ? Math.max(meta - db, -4 / 3) : Math.min(meta - db, 4 / 9);
+    const fundido = Math.min(1, k / (0.4 * FPS), (total - k) / FPS);
+    out.push(Math.pow(10, (db - MUSICA_LUFS) / 20) * Math.max(0, fundido));
+  }
+  return out;
+};
+
 export type VideoProps = {ids?: number[]; pad?: number};
 export const Video: React.FC<VideoProps> = ({ids, pad}) => {
   const {width, height} = useVideoConfig();
   const tl = escenasDe(ids);
+  const total = duracionTotal(ids, pad);
+  const musica = React.useMemo(() => envolvente(tl, pad, total), [ids, pad]);
   return (
     <AbsoluteFill style={{background: '#000'}}>
+      <Audio src={staticFile('audio/musica.mp3')} volume={(k) => musica[Math.min(musica.length - 1, Math.max(0, k))]} />
       <TransitionSeries>
         {tl.map((e, i) => {
           const Comp = ESCENAS[e.escena], t = i > 0 ? entrada(e) : null, n = framesDe(e, pad);

@@ -1,12 +1,9 @@
 {
   "proyecto": "loveLyrics",
   "fps": 30,
-  "trans": 8,
+  "trans": 9,
   "voz": {
-    "motor": "ElevenLabs (off) + voz real (cámara)",
-    "voz": "Franco",
-    "voice_id": "2bdqNezuQZs1QUKDc7EK",
-    "modelo": "eleven_multilingual_v2"
+    "motor": "voz real de Franco (micro de pedestal USB): tomas a cámara y grabaciones en off de la columna «adjuntos»"
   },
   "escenas": [
     {
@@ -17,125 +14,125 @@
       "voz": "La letra de la canción, flotando encima de todo.",
       "recurso": "cámara: webcam 4K grabando horizontal y recortada a vertical en Remotion, con micrófono de pedestal USB (VOZ REAL) + captura: letra de loveLyrics arriba y en tres líneas sobre un vídeo de YouTube, con OBS",
       "anim": "zoom lento",
-      "notas": "Sin música: solo voz (regla de tono). Gancho en los 2 primeros segundos con la letra; la cara entra en el segundo 1. Voz REAL, no clonada: hay labios. Sin notificaciones ni datos personales.",
+      "notas": "Música de fondo desde el primer fotograma a -38 LUFS (22 dB bajo la voz): nunca tapa el gancho. Gancho en los 2 primeros segundos con la letra; la cara entra en el segundo 1 y la voz arranca en 0,1 s (Gemini: el v4 tenía 1,5 s de imagen muda). Voz real grabada por el usuario. Sin notificaciones ni datos personales.",
       "adjuntos": "adjuntos/1.mp4",
-      "origen": "real",
-      "camara": "camara/escena-01.mp4",
-      "camSeg": 7.59,
-      "vozSeg": 6.99,
-      "dicho": "¿Alguna vez usaste MiniLyrics, esa aplicación que se usaba con Winamp para poder ver la letra de las canciones mientras se reproducían?",
+      "origen": "real (cámara)",
+      "vozSeg": 6.317,
       "palabras": [
         {
           "t": 0.0,
-          "d": 0.86,
+          "d": 0.38,
           "w": "¿Alguna"
         },
         {
-          "t": 0.86,
-          "d": 0.14,
+          "t": 0.38,
+          "d": 0.12,
           "w": "vez"
         },
         {
-          "t": 1.0,
-          "d": 0.26,
+          "t": 0.5,
+          "d": 0.28,
           "w": "usaste"
         },
         {
-          "t": 1.26,
+          "t": 0.78,
           "d": 0.62,
           "w": "MiniLyrics,"
         },
         {
-          "t": 2.18,
+          "t": 1.68,
           "d": 0.16,
           "w": "esa"
         },
         {
-          "t": 2.34,
-          "d": 0.58,
+          "t": 1.84,
+          "d": 0.62,
           "w": "aplicación"
         },
         {
-          "t": 2.92,
-          "d": 0.28,
+          "t": 2.46,
+          "d": 0.26,
           "w": "que"
         },
         {
-          "t": 3.2,
-          "d": 0.08,
+          "t": 2.72,
+          "d": 0.06,
           "w": "se"
         },
         {
-          "t": 3.28,
-          "d": 0.26,
+          "t": 2.78,
+          "d": 0.28,
           "w": "usaba"
         },
         {
-          "t": 3.54,
-          "d": 0.2,
+          "t": 3.06,
+          "d": 0.18,
           "w": "con"
         },
         {
-          "t": 3.74,
+          "t": 3.24,
           "d": 0.28,
           "w": "Winamp"
         },
         {
-          "t": 4.02,
-          "d": 0.28,
+          "t": 3.76,
+          "d": 0.05,
           "w": "para"
         },
         {
-          "t": 4.3,
-          "d": 0.26,
+          "t": 3.8,
+          "d": 0.28,
           "w": "poder"
         },
         {
-          "t": 4.56,
+          "t": 4.08,
           "d": 0.18,
           "w": "ver"
         },
         {
-          "t": 4.74,
+          "t": 4.26,
           "d": 0.14,
           "w": "la"
         },
         {
-          "t": 4.88,
-          "d": 0.18,
+          "t": 4.4,
+          "d": 0.2,
           "w": "letra"
         },
         {
-          "t": 5.06,
-          "d": 0.08,
+          "t": 4.6,
+          "d": 0.06,
           "w": "de"
         },
         {
-          "t": 5.14,
+          "t": 4.66,
           "d": 0.08,
           "w": "las"
         },
         {
-          "t": 5.22,
+          "t": 4.74,
           "d": 0.32,
           "w": "canciones"
         },
         {
-          "t": 5.54,
-          "d": 0.32,
+          "t": 5.06,
+          "d": 0.3,
           "w": "mientras"
         },
         {
-          "t": 5.86,
+          "t": 5.36,
           "d": 0.2,
           "w": "se"
         },
         {
-          "t": 6.06,
-          "d": 0.48,
+          "t": 5.56,
+          "d": 0.5,
           "w": "reproducían?"
         }
-      ]
+      ],
+      "camara": "camara/escena-01.mp4",
+      "camSeg": 6.951,
+      "dicho": "¿Alguna vez usaste MiniLyrics, esa aplicación que se usaba con Winamp para poder ver la letra de las canciones mientras se reproducían?"
     },
     {
       "escena": 2,
@@ -145,82 +142,83 @@
       "voz": "MiniLyrics lo hacía con Winamp. Hoy escucho música en YouTube y nada lo hace.",
       "recurso": "imágenes de archivo propias: capturas de Winamp y MiniLyrics (las adjuntas a la tarjeta) tratadas en B/N y desenfocadas + captura: YouTube reproduciendo una canción, con OBS",
       "anim": "deslizar",
-      "notas": "VOZ: ElevenLabs «Franco». El usuario aporta capturas de archivo reales y se muestran tal cual, pequeñas; no se amplían hasta pixelar ni se usan como icono del vídeo. Comprobar que no muestren rutas, nombres de archivo ni datos personales. No inventar el año. Voz apretada: 13 palabras en 5 s; si no cabe, acortar texto.",
-      "adjuntos": "",
-      "origen": "eleven:Franco",
-      "vozSeg": 4.18,
+      "notas": "El usuario aporta capturas de archivo reales y se muestran tal cual, pequeñas; no se amplían hasta pixelar ni se usan como icono del vídeo. Comprobar que no muestren rutas, nombres de archivo ni datos personales. No inventar el año. Gemini propuso abrir con un zoom al logo retro de Winamp/MiniLyrics: NO se puede (logos de terceros); se sustituye por un push-in a la captura tratada en B/N que se detiene antes de pixelar. Si la voz no cabe en la escena, acortar la frase, no acelerar por encima del 5 %.",
+      "adjuntos": "adjuntos/2.wav",
+      "vozSeg": 4.085,
+      "dicho": "MiniLyrics lo hacía con Winamp. Hoy escucho música en YouTube y nada lo hace.",
       "palabras": [
         {
           "t": 0.0,
-          "d": 0.72,
+          "d": 0.62,
           "w": "MiniLyrics"
         },
         {
-          "t": 0.72,
-          "d": 0.06,
+          "t": 0.62,
+          "d": 0.16,
           "w": "lo"
         },
         {
           "t": 0.78,
-          "d": 0.22,
+          "d": 0.14,
           "w": "hacía"
         },
         {
-          "t": 1.0,
-          "d": 0.22,
+          "t": 0.92,
+          "d": 0.16,
           "w": "con"
         },
         {
-          "t": 1.22,
-          "d": 0.42,
+          "t": 1.08,
+          "d": 0.38,
           "w": "Winamp."
         },
         {
-          "t": 1.82,
-          "d": 0.16,
+          "t": 1.86,
+          "d": 0.12,
           "w": "Hoy"
         },
         {
           "t": 1.98,
-          "d": 0.32,
+          "d": 0.4,
           "w": "escucho"
         },
         {
-          "t": 2.3,
+          "t": 2.38,
           "d": 0.26,
           "w": "música"
         },
         {
-          "t": 2.56,
-          "d": 0.16,
+          "t": 2.64,
+          "d": 0.14,
           "w": "en"
         },
         {
-          "t": 2.72,
-          "d": 0.24,
+          "t": 2.78,
+          "d": 0.18,
           "w": "YouTube"
         },
         {
           "t": 2.96,
-          "d": 0.36,
+          "d": 0.34,
           "w": "y"
         },
         {
-          "t": 3.32,
-          "d": 0.18,
+          "t": 3.3,
+          "d": 0.14,
           "w": "nada"
         },
         {
-          "t": 3.5,
-          "d": 0.2,
+          "t": 3.44,
+          "d": 0.18,
           "w": "lo"
         },
         {
-          "t": 3.7,
+          "t": 3.62,
           "d": 0.18,
           "w": "hace."
         }
-      ]
+      ],
+      "origen": "real (off)"
     },
     {
       "escena": 3,
@@ -230,72 +228,73 @@
       "voz": "Las que hay te abren otra ventana. Yo solo quería las letras.",
       "recurso": "componer en Remotion: mockup de ventana genérica, sin marca + captura: letra de loveLyrics arriba en tres líneas, sin caja ni fondo, con OBS",
       "anim": "fundido",
-      "notas": "VOZ: ElevenLabs «Franco». Regla de marca: nunca mostrar capturas de productos de terceros con su marca. El contraste es ventana con marco (antes) frente a tres líneas sueltas arriba (ahora).",
-      "adjuntos": "",
-      "origen": "eleven:Franco",
-      "vozSeg": 2.926,
+      "notas": "Regla de marca: nunca mostrar capturas de productos de terceros con su marca. El contraste es ventana con marco (antes) frente a tres líneas sueltas arriba (ahora). Música a -34 LUFS con ducking.",
+      "adjuntos": "adjuntos/3.wav",
+      "vozSeg": 3.592,
+      "dicho": "Las que hay te abren otra ventana. Yo solo quería las letras.",
       "palabras": [
         {
           "t": 0.0,
-          "d": 0.14,
+          "d": 0.3,
           "w": "Las"
         },
         {
-          "t": 0.14,
-          "d": 0.14,
+          "t": 0.3,
+          "d": 0.22,
           "w": "que"
         },
         {
-          "t": 0.28,
-          "d": 0.12,
+          "t": 0.52,
+          "d": 0.2,
           "w": "hay"
         },
         {
-          "t": 0.4,
+          "t": 0.92,
           "d": 0.12,
           "w": "te"
         },
         {
-          "t": 0.52,
-          "d": 0.16,
+          "t": 1.04,
+          "d": 0.18,
           "w": "abren"
         },
         {
-          "t": 0.68,
-          "d": 0.2,
+          "t": 1.22,
+          "d": 0.16,
           "w": "otra"
         },
         {
-          "t": 0.88,
-          "d": 0.52,
+          "t": 1.38,
+          "d": 0.42,
           "w": "ventana."
         },
         {
-          "t": 1.56,
-          "d": 0.06,
+          "t": 2.22,
+          "d": 0.1,
           "w": "Yo"
         },
         {
-          "t": 1.62,
-          "d": 0.16,
+          "t": 2.32,
+          "d": 0.2,
           "w": "solo"
         },
         {
-          "t": 1.78,
-          "d": 0.22,
+          "t": 2.52,
+          "d": 0.26,
           "w": "quería"
         },
         {
-          "t": 2.0,
-          "d": 0.22,
+          "t": 2.78,
+          "d": 0.2,
           "w": "las"
         },
         {
-          "t": 2.22,
-          "d": 0.38,
+          "t": 2.98,
+          "d": 0.3,
           "w": "letras."
         }
-      ]
+      ],
+      "origen": "real (off)"
     },
     {
       "escena": 4,
@@ -305,135 +304,135 @@
       "voz": "Así que hice loveLyrics. Una extensión para Edge y Chrome.",
       "recurso": "cámara: webcam 4K recortada a vertical, mismo plano que la escena 1, micrófono de pedestal USB (VOZ REAL) + captura: barras de Edge y Chrome con el icono fijado, con OBS",
       "anim": "texto que aparece",
-      "notas": "VOZ REAL, no clonada: hay labios. Misma ropa y luz que la escena 1. Se dice el nombre del producto y que es propio. Sin prometer funciones que no estén en el plan.",
+      "notas": "Misma ropa y luz que la escena 1. Se dice el nombre del producto y que es propio. Sin prometer funciones que no estén en el plan. Voz real grabada por el usuario, mismo micro que la escena 1.",
       "adjuntos": "adjuntos/4.mp4",
-      "origen": "real",
-      "camara": "camara/escena-04.mp4",
-      "camSeg": 8.01,
-      "vozSeg": 7.41,
-      "dicho": "Bueno, así que gracias al poder de la IA hice loveLyrics, un complemento para Edge y Chrome que hace exactamente lo que hacía MiniLyrics.",
+      "origen": "real (cámara)",
+      "vozSeg": 7.357,
       "palabras": [
         {
           "t": 0.0,
-          "d": 0.92,
+          "d": 0.26,
           "w": "Bueno,"
         },
         {
-          "t": 1.04,
+          "t": 0.36,
           "d": 0.05,
           "w": "así"
         },
         {
-          "t": 1.06,
+          "t": 0.4,
           "d": 0.08,
           "w": "que"
         },
         {
-          "t": 1.14,
+          "t": 0.48,
           "d": 0.2,
           "w": "gracias"
         },
         {
-          "t": 1.34,
-          "d": 0.24,
+          "t": 0.68,
+          "d": 0.22,
           "w": "al"
         },
         {
-          "t": 1.58,
-          "d": 0.12,
+          "t": 0.9,
+          "d": 0.14,
           "w": "poder"
         },
         {
-          "t": 1.7,
-          "d": 0.147,
+          "t": 1.04,
+          "d": 0.14,
           "w": "de"
         },
         {
-          "t": 1.847,
-          "d": 0.147,
+          "t": 1.18,
+          "d": 0.1,
           "w": "la"
         },
         {
-          "t": 1.993,
-          "d": 0.147,
+          "t": 1.28,
+          "d": 0.2,
           "w": "IA"
         },
         {
-          "t": 2.14,
-          "d": 0.36,
+          "t": 1.72,
+          "d": 0.14,
           "w": "hice"
         },
         {
-          "t": 2.5,
+          "t": 1.86,
           "d": 0.5,
           "w": "loveLyrics,"
         },
         {
-          "t": 3.28,
+          "t": 2.62,
           "d": 0.08,
           "w": "un"
         },
         {
-          "t": 3.36,
+          "t": 2.7,
           "d": 0.52,
           "w": "complemento"
         },
         {
-          "t": 3.88,
-          "d": 0.16,
+          "t": 3.22,
+          "d": 0.14,
           "w": "para"
         },
         {
-          "t": 4.04,
-          "d": 0.15,
+          "t": 3.36,
+          "d": 0.157,
           "w": "Edge"
         },
         {
-          "t": 4.19,
-          "d": 0.06,
+          "t": 3.517,
+          "d": 0.063,
           "w": "y"
         },
         {
-          "t": 4.25,
-          "d": 0.21,
+          "t": 3.58,
+          "d": 0.22,
           "w": "Chrome"
         },
         {
-          "t": 4.46,
+          "t": 3.8,
           "d": 0.72,
           "w": "que"
         },
         {
-          "t": 5.18,
-          "d": 0.16,
+          "t": 4.52,
+          "d": 0.14,
           "w": "hace"
         },
         {
-          "t": 5.34,
-          "d": 0.38,
+          "t": 4.66,
+          "d": 0.4,
           "w": "exactamente"
         },
         {
-          "t": 5.72,
+          "t": 5.06,
           "d": 0.28,
           "w": "lo"
         },
         {
-          "t": 6.0,
+          "t": 5.34,
           "d": 0.1,
           "w": "que"
         },
         {
-          "t": 6.1,
-          "d": 0.18,
+          "t": 5.44,
+          "d": 0.16,
           "w": "hacía"
         },
         {
-          "t": 6.28,
-          "d": 0.68,
+          "t": 5.6,
+          "d": 0.72,
           "w": "MiniLyrics."
         }
-      ]
+      ],
+      "camara": "camara/escena-04.mp4",
+      "camSeg": 7.414,
+      "dicho": "Bueno, así que gracias al poder de la IA hice loveLyrics, un complemento para Edge y Chrome que hace exactamente lo que hacía MiniLyrics."
     },
     {
       "escena": 5,
@@ -443,92 +442,93 @@
       "voz": "Pones una canción y te saca el título, el artista y la letra. Sin buscar nada.",
       "recurso": "captura: letra flotante arriba y en tres líneas, con título y artista, desplazándose, con OBS",
       "anim": "zoom lento",
-      "notas": "VOZ: ElevenLabs «Franco». Puede ser la misma toma de la escena 1. VERIFICAR antes de grabar que el complemento ya coloca la letra arriba y en tres líneas; si sigue al centro, no se graba así (pregunta hija). 15 palabras en 6,5 s: apretada.",
-      "adjuntos": "",
-      "origen": "eleven:Franco",
-      "vozSeg": 4.18,
+      "notas": "Puede ser la misma toma de la escena 1. CONFIRMADO: la letra ya se coloca arriba y en tres líneas (se ve así en el monitor Kambas 13); no hay que tocar el complemento, solo regrabar esta captura. Si la voz real no cabe, acortar la frase, no acelerar por encima del 5 %. Posición y estilo según el modelo de posición adjunto; no se muestran sus fotogramas. Música a -34 LUFS.",
+      "adjuntos": "adjuntos/5.wav",
+      "vozSeg": 4.115,
+      "dicho": "Pones una canción y te saca el título, el artista y la letra, sin buscar nada.",
       "palabras": [
         {
           "t": 0.0,
-          "d": 0.34,
+          "d": 0.28,
           "w": "Pones"
         },
         {
-          "t": 0.34,
-          "d": 0.16,
+          "t": 0.28,
+          "d": 0.18,
           "w": "una"
         },
         {
-          "t": 0.5,
-          "d": 0.26,
+          "t": 0.46,
+          "d": 0.38,
           "w": "canción"
         },
         {
-          "t": 0.76,
-          "d": 0.22,
+          "t": 0.84,
+          "d": 0.28,
           "w": "y"
         },
         {
-          "t": 0.98,
-          "d": 0.08,
+          "t": 1.12,
+          "d": 0.12,
           "w": "te"
         },
         {
-          "t": 1.06,
-          "d": 0.26,
+          "t": 1.24,
+          "d": 0.24,
           "w": "saca"
         },
         {
-          "t": 1.32,
-          "d": 0.1,
+          "t": 1.48,
+          "d": 0.05,
           "w": "el"
         },
         {
-          "t": 1.42,
-          "d": 0.34,
+          "t": 1.5,
+          "d": 0.26,
           "w": "título,"
         },
         {
-          "t": 1.98,
-          "d": 0.08,
+          "t": 2.06,
+          "d": 0.12,
           "w": "el"
         },
         {
-          "t": 2.06,
-          "d": 0.42,
+          "t": 2.18,
+          "d": 0.34,
           "w": "artista"
         },
         {
-          "t": 2.48,
-          "d": 0.1,
+          "t": 2.52,
+          "d": 0.08,
           "w": "y"
         },
         {
-          "t": 2.58,
-          "d": 0.1,
+          "t": 2.6,
+          "d": 0.08,
           "w": "la"
         },
         {
           "t": 2.68,
-          "d": 0.32,
-          "w": "letra."
+          "d": 0.34,
+          "w": "letra,"
         },
         {
-          "t": 3.06,
-          "d": 0.12,
-          "w": "Sin"
+          "t": 3.14,
+          "d": 0.22,
+          "w": "sin"
         },
         {
-          "t": 3.18,
-          "d": 0.26,
+          "t": 3.36,
+          "d": 0.24,
           "w": "buscar"
         },
         {
-          "t": 3.44,
-          "d": 0.34,
+          "t": 3.6,
+          "d": 0.28,
           "w": "nada."
         }
-      ]
+      ],
+      "origen": "real (off)"
     },
     {
       "escena": 6,
@@ -538,77 +538,88 @@
       "voz": "Minimizas el navegador, te pones a otra cosa, y las letras siguen ahí.",
       "recurso": "captura: escritorio sin iconos personales, navegador minimizado y la letra arriba en tres líneas sobre otro programa, con OBS",
       "anim": "fundido",
-      "notas": "VOZ: ElevenLabs «Franco». Escena clave: enseña que no hay ventana, solo texto. Sin notificaciones ni nombres de archivo. Confirmado: funciona con el navegador minimizado (no cerrado del todo). Si el desvanecido al pausar ya está implementado, se puede mostrar 1 s pausando.",
-      "adjuntos": "",
-      "origen": "eleven:Franco",
-      "vozSeg": 3.762,
+      "notas": "Escena clave: enseña que no hay ventana, solo texto. Sin notificaciones ni nombres de archivo. Confirmado: funciona con el navegador minimizado (no cerrado del todo). El desvanecido al pausar ya está implementado: mostrar 1 s pausando justo antes de minimizar. Seguir el modelo de posición adjunto; no se muestran sus fotogramas. Captura sin audio; la música de fondo sigue.",
+      "adjuntos": "adjuntos/6.wav",
+      "vozSeg": 3.691,
+      "dicho": "Puedes minimizar el navegador y ponerte a hacer otra cosa, y las letras siguen ahí.",
       "palabras": [
         {
           "t": 0.0,
-          "d": 0.64,
-          "w": "Minimizas"
+          "d": 0.26,
+          "w": "Puedes"
         },
         {
-          "t": 0.64,
+          "t": 0.26,
+          "d": 0.46,
+          "w": "minimizar"
+        },
+        {
+          "t": 0.72,
           "d": 0.1,
           "w": "el"
         },
         {
-          "t": 0.74,
+          "t": 0.82,
           "d": 0.46,
-          "w": "navegador,"
+          "w": "navegador"
         },
         {
-          "t": 1.44,
-          "d": 0.08,
-          "w": "te"
-        },
-        {
-          "t": 1.52,
-          "d": 0.24,
-          "w": "pones"
-        },
-        {
-          "t": 1.76,
-          "d": 0.12,
-          "w": "a"
-        },
-        {
-          "t": 1.88,
+          "t": 1.28,
           "d": 0.14,
-          "w": "otra"
-        },
-        {
-          "t": 2.02,
-          "d": 0.28,
-          "w": "cosa,"
-        },
-        {
-          "t": 2.3,
-          "d": 0.26,
           "w": "y"
         },
         {
-          "t": 2.56,
-          "d": 0.12,
+          "t": 1.42,
+          "d": 0.26,
+          "w": "ponerte"
+        },
+        {
+          "t": 1.68,
+          "d": 0.1,
+          "w": "a"
+        },
+        {
+          "t": 1.78,
+          "d": 0.08,
+          "w": "hacer"
+        },
+        {
+          "t": 1.86,
+          "d": 0.18,
+          "w": "otra"
+        },
+        {
+          "t": 2.04,
+          "d": 0.22,
+          "w": "cosa,"
+        },
+        {
+          "t": 2.6,
+          "d": 0.06,
+          "w": "y"
+        },
+        {
+          "t": 2.66,
+          "d": 0.08,
           "w": "las"
         },
         {
-          "t": 2.68,
-          "d": 0.3,
+          "t": 2.74,
+          "d": 0.28,
           "w": "letras"
         },
         {
-          "t": 2.98,
+          "t": 3.02,
           "d": 0.34,
           "w": "siguen"
         },
         {
-          "t": 3.32,
-          "d": 0.14,
+          "t": 3.36,
+          "d": 0.12,
           "w": "ahí."
         }
-      ]
+      ],
+      "origen": "real (off)"
     },
     {
       "escena": 7,
@@ -618,260 +629,296 @@
       "voz": "Y la puedes arrastrar a una esquina, al centro o donde quieras.",
       "recurso": "captura: cursor arrastrando el bloque de tres líneas y soltándolo en otro punto de la misma pantalla, con OBS",
       "anim": "deslizar",
-      "notas": "VOZ: ElevenLabs «Franco». Escena clave. CONFIRMADO: una sola pantalla (Kambas 13); no se muestra cambio de pantalla ni se simula en Remotion. Grabar en resolución nativa, sin audio, con el escritorio limpio (ver «Encuadre vertical de capturas horizontales»).",
-      "adjuntos": "",
-      "origen": "eleven:Franco",
-      "vozSeg": 3.204,
+      "notas": "Escena clave. CONFIRMADO: una sola pantalla (Kambas 13); no se muestra cambio de pantalla ni se simula en Remotion. Grabar en resolución nativa, sin audio, con el escritorio limpio (ver «Encuadre vertical de capturas horizontales»). Música a -34 LUFS.",
+      "adjuntos": "adjuntos/7.wav",
+      "vozSeg": 5.391,
+      "dicho": "También la puedes arrastrar a una esquina, al centro, donde quieras, o pasarla a otra pantalla si es que tienes.",
       "palabras": [
         {
           "t": 0.0,
-          "d": 0.22,
-          "w": "Y"
-        },
-        {
-          "t": 0.22,
-          "d": 0.1,
-          "w": "la"
+          "d": 0.32,
+          "w": "También"
         },
         {
           "t": 0.32,
+          "d": 0.12,
+          "w": "la"
+        },
+        {
+          "t": 0.44,
           "d": 0.16,
           "w": "puedes"
         },
         {
-          "t": 0.48,
-          "d": 0.52,
+          "t": 0.6,
+          "d": 0.44,
           "w": "arrastrar"
         },
         {
-          "t": 1.0,
+          "t": 1.04,
+          "d": 0.05,
+          "w": "a"
+        },
+        {
+          "t": 1.04,
+          "d": 0.12,
+          "w": "una"
+        },
+        {
+          "t": 1.16,
+          "d": 0.46,
+          "w": "esquina,"
+        },
+        {
+          "t": 1.62,
+          "d": 0.24,
+          "w": "al"
+        },
+        {
+          "t": 1.86,
+          "d": 0.3,
+          "w": "centro,"
+        },
+        {
+          "t": 2.16,
+          "d": 0.38,
+          "w": "donde"
+        },
+        {
+          "t": 2.54,
+          "d": 0.5,
+          "w": "quieras,"
+        },
+        {
+          "t": 3.14,
+          "d": 0.2,
+          "w": "o"
+        },
+        {
+          "t": 3.34,
+          "d": 0.46,
+          "w": "pasarla"
+        },
+        {
+          "t": 3.8,
           "d": 0.1,
           "w": "a"
         },
         {
-          "t": 1.1,
-          "d": 0.14,
-          "w": "una"
+          "t": 3.9,
+          "d": 0.16,
+          "w": "otra"
         },
         {
-          "t": 1.24,
-          "d": 0.4,
-          "w": "esquina,"
+          "t": 4.06,
+          "d": 0.36,
+          "w": "pantalla"
         },
         {
-          "t": 1.64,
-          "d": 0.28,
-          "w": "al"
+          "t": 4.42,
+          "d": 0.22,
+          "w": "si"
         },
         {
-          "t": 1.92,
-          "d": 0.26,
-          "w": "centro"
+          "t": 4.64,
+          "d": 0.08,
+          "w": "es"
         },
         {
-          "t": 2.18,
-          "d": 0.05,
-          "w": "o"
+          "t": 4.72,
+          "d": 0.06,
+          "w": "que"
         },
         {
-          "t": 2.18,
-          "d": 0.24,
-          "w": "donde"
-        },
-        {
-          "t": 2.42,
-          "d": 0.5,
-          "w": "quieras."
+          "t": 4.78,
+          "d": 0.2,
+          "w": "tienes."
         }
-      ]
+      ],
+      "origen": "real (off)"
     },
     {
       "escena": 8,
       "dur": 6.5,
       "visual": "Franco a cámara, plano más cerrado que la escena 1. Sobreimpresión: dos líneas de datos, «4 horas» y «suscripción ya pagada». Fondo: la mesa con el PC.",
-      "texto": "4 horas",
+      "texto": "4 horas · 0 pesos extra",
       "voz": "Cuatro horas y la suscripción que ya pagaba. De momento solo está en Edge y Chrome.",
       "recurso": "cámara: webcam 4K recortada a vertical, plano más cerrado que la escena 1, micrófono de pedestal USB (VOZ REAL)",
       "anim": "texto que aparece",
-      "notas": "VOZ REAL, no clonada: hay labios. Datos: 4 horas de trabajo y una suscripción de Claude Code que ya se pagaba (no es gasto nuevo; no inventar cifra en pesos). El usuario respondió que no hay fallo pendiente («funciona al 100%»), así que en vez de inventar un error se dice el ALCANCE real: solo Edge y Chrome y aún sin publicar. Sin música. Sin prometer funciones que no estén en el plan.",
+      "notas": "Datos: 4 horas de trabajo y una suscripción de Claude Code que ya se pagaba (no es gasto nuevo; no inventar cifra en pesos). No hay fallo pendiente («funciona al 100%»), así que se dice el ALCANCE real: solo Edge y Chrome y aún sin publicar. OJO (Gemini): el texto en pantalla debe ser un extracto LITERAL de lo que se dice en el audio; en el v4 la voz decía «suscripción a Claude» y la pantalla «suscripción ya pagada», y se nota. Música a -38 LUFS (escena íntima).",
       "adjuntos": "adjuntos/8.mp4",
-      "origen": "real",
-      "camara": "camara/escena-08.mp4",
-      "camSeg": 9.56,
-      "vozSeg": 9.25,
-      "dicho": "Solo me demoré unas 4 horas, y en la mayoría fue solo ajustando lo que no me gustaba. En plata solo me salió mi suscripción a Claude, así que básicamente no me salió nada.",
+      "origen": "real (cámara)",
+      "vozSeg": 8.713,
       "palabras": [
         {
-          "t": 0.2,
-          "d": 0.42,
+          "t": 0.0,
+          "d": 0.26,
           "w": "Solo"
         },
         {
-          "t": 0.62,
-          "d": 0.16,
-          "w": "me"
-        },
-        {
-          "t": 0.78,
-          "d": 0.24,
-          "w": "demoré"
-        },
-        {
-          "t": 1.02,
-          "d": 0.1,
-          "w": "unas"
-        },
-        {
-          "t": 1.12,
-          "d": 0.2,
-          "w": "4"
-        },
-        {
-          "t": 1.32,
-          "d": 0.32,
-          "w": "horas,"
-        },
-        {
-          "t": 2.12,
-          "d": 0.06,
-          "w": "y"
-        },
-        {
-          "t": 2.18,
-          "d": 0.06,
-          "w": "en"
-        },
-        {
-          "t": 2.24,
-          "d": 0.05,
-          "w": "la"
-        },
-        {
-          "t": 2.28,
-          "d": 0.3,
-          "w": "mayoría"
-        },
-        {
-          "t": 2.58,
-          "d": 0.38,
-          "w": "fue"
-        },
-        {
-          "t": 2.96,
-          "d": 0.22,
-          "w": "solo"
-        },
-        {
-          "t": 3.18,
-          "d": 0.46,
-          "w": "ajustando"
-        },
-        {
-          "t": 3.64,
-          "d": 0.12,
-          "w": "lo"
-        },
-        {
-          "t": 3.76,
-          "d": 0.1,
-          "w": "que"
-        },
-        {
-          "t": 3.86,
-          "d": 0.08,
-          "w": "no"
-        },
-        {
-          "t": 3.94,
-          "d": 0.1,
-          "w": "me"
-        },
-        {
-          "t": 4.04,
-          "d": 0.4,
-          "w": "gustaba."
-        },
-        {
-          "t": 5.02,
-          "d": 0.12,
-          "w": "En"
-        },
-        {
-          "t": 5.14,
-          "d": 0.24,
-          "w": "plata"
-        },
-        {
-          "t": 5.38,
-          "d": 0.42,
-          "w": "solo"
-        },
-        {
-          "t": 5.8,
+          "t": 0.26,
           "d": 0.18,
           "w": "me"
         },
         {
-          "t": 5.98,
+          "t": 0.44,
+          "d": 0.24,
+          "w": "demoré"
+        },
+        {
+          "t": 0.68,
+          "d": 0.08,
+          "w": "unas"
+        },
+        {
+          "t": 0.76,
+          "d": 0.22,
+          "w": "4"
+        },
+        {
+          "t": 0.98,
+          "d": 0.32,
+          "w": "horas,"
+        },
+        {
+          "t": 1.76,
+          "d": 0.06,
+          "w": "y"
+        },
+        {
+          "t": 1.82,
+          "d": 0.1,
+          "w": "la"
+        },
+        {
+          "t": 1.92,
+          "d": 0.32,
+          "w": "mayoría"
+        },
+        {
+          "t": 2.24,
+          "d": 0.36,
+          "w": "fue"
+        },
+        {
+          "t": 2.6,
+          "d": 0.24,
+          "w": "solo"
+        },
+        {
+          "t": 2.84,
+          "d": 0.46,
+          "w": "ajustando"
+        },
+        {
+          "t": 3.3,
+          "d": 0.12,
+          "w": "lo"
+        },
+        {
+          "t": 3.42,
+          "d": 0.08,
+          "w": "que"
+        },
+        {
+          "t": 3.5,
+          "d": 0.1,
+          "w": "no"
+        },
+        {
+          "t": 3.6,
+          "d": 0.08,
+          "w": "me"
+        },
+        {
+          "t": 3.68,
+          "d": 0.4,
+          "w": "gustaba."
+        },
+        {
+          "t": 4.66,
+          "d": 0.12,
+          "w": "En"
+        },
+        {
+          "t": 4.78,
+          "d": 0.26,
+          "w": "plata"
+        },
+        {
+          "t": 5.04,
+          "d": 0.42,
+          "w": "solo"
+        },
+        {
+          "t": 5.46,
+          "d": 0.16,
+          "w": "me"
+        },
+        {
+          "t": 5.62,
           "d": 0.2,
           "w": "salió"
         },
         {
-          "t": 6.18,
+          "t": 5.82,
           "d": 0.1,
           "w": "mi"
         },
         {
-          "t": 6.28,
+          "t": 5.92,
           "d": 0.42,
           "w": "suscripción"
         },
         {
-          "t": 6.7,
-          "d": 0.06,
+          "t": 6.34,
+          "d": 0.08,
           "w": "a"
         },
         {
-          "t": 6.76,
+          "t": 6.42,
           "d": 0.26,
           "w": "Claude,"
         },
         {
-          "t": 7.2,
-          "d": 0.2,
+          "t": 6.9,
+          "d": 0.16,
           "w": "así"
         },
         {
-          "t": 7.4,
-          "d": 0.16,
+          "t": 7.06,
+          "d": 0.14,
           "w": "que"
         },
         {
-          "t": 7.56,
+          "t": 7.2,
           "d": 0.42,
           "w": "básicamente"
         },
         {
-          "t": 7.98,
+          "t": 7.62,
           "d": 0.28,
           "w": "no"
         },
         {
-          "t": 8.26,
-          "d": 0.1,
+          "t": 7.9,
+          "d": 0.12,
           "w": "me"
         },
         {
-          "t": 8.36,
+          "t": 8.02,
           "d": 0.22,
           "w": "salió"
         },
         {
-          "t": 8.58,
-          "d": 0.22,
+          "t": 8.24,
+          "d": 0.2,
           "w": "nada."
         }
-      ]
+      ],
+      "camara": "camara/escena-08.mp4",
+      "camSeg": 8.862,
+      "dicho": "Solo me demoré unas 4 horas, y la mayoría fue solo ajustando lo que no me gustaba. En plata solo me salió mi suscripción a Claude, así que básicamente no me salió nada."
     },
     {
       "escena": 9,
@@ -881,177 +928,214 @@
       "voz": "Reconoce la canción, te muestra la letra y se queda encima. Eso es todo.",
       "recurso": "captura: tres recortes de la misma sesión de OBS",
       "anim": "pantalla dividida",
-      "notas": "VOZ: ElevenLabs «Franco». Recapitulación. Las tres columnas entran escalonadas 0,15 s.",
-      "adjuntos": "",
-      "origen": "eleven:Franco",
-      "vozSeg": 3.576,
+      "notas": "Recapitulación. Las tres columnas entran escalonadas 0,15 s. Único momento en que la música sube 2 dB y respira. Sin texto nuevo que no esté dicho en voz.",
+      "adjuntos": "adjuntos/9.1.wav",
+      "vozSeg": 4.099,
+      "dicho": "Reconoce la canción, te muestra la letra y se queda encima. Eso es todo.",
       "palabras": [
         {
           "t": 0.0,
-          "d": 0.54,
+          "d": 0.56,
           "w": "Reconoce"
         },
         {
-          "t": 0.54,
+          "t": 0.56,
           "d": 0.08,
           "w": "la"
         },
         {
-          "t": 0.62,
-          "d": 0.28,
+          "t": 0.64,
+          "d": 0.36,
           "w": "canción,"
         },
         {
-          "t": 1.08,
-          "d": 0.06,
+          "t": 1.26,
+          "d": 0.142,
           "w": "te"
         },
         {
-          "t": 1.14,
-          "d": 0.24,
+          "t": 1.402,
+          "d": 0.378,
           "w": "muestra"
         },
         {
-          "t": 1.38,
-          "d": 0.12,
+          "t": 1.78,
+          "d": 0.1,
           "w": "la"
         },
         {
-          "t": 1.5,
-          "d": 0.3,
+          "t": 1.88,
+          "d": 0.48,
           "w": "letra"
         },
         {
-          "t": 1.8,
-          "d": 0.08,
+          "t": 2.36,
+          "d": 0.14,
           "w": "y"
         },
         {
-          "t": 1.88,
+          "t": 2.5,
           "d": 0.08,
           "w": "se"
         },
         {
-          "t": 1.96,
-          "d": 0.14,
+          "t": 2.58,
+          "d": 0.16,
           "w": "queda"
         },
         {
-          "t": 2.1,
-          "d": 0.32,
+          "t": 2.74,
+          "d": 0.34,
           "w": "encima."
         },
         {
-          "t": 2.76,
+          "t": 3.44,
           "d": 0.18,
           "w": "Eso"
         },
         {
-          "t": 2.94,
-          "d": 0.14,
+          "t": 3.62,
+          "d": 0.12,
           "w": "es"
         },
         {
-          "t": 3.08,
-          "d": 0.14,
+          "t": 3.74,
+          "d": 0.16,
           "w": "todo."
         }
-      ]
+      ],
+      "origen": "real (off)"
     },
     {
       "escena": 10,
       "dur": 6.5,
-      "visual": "Logo de loveLyrics arriba; debajo, «Franco Díaz · una herramienta de EU Maker» y el texto de salida en dos líneas grandes, SIN botón. Al pie, «Sígueme en TikTok @francodiazb». Fondo: la letra flotante desenfocada y oscurecida.",
-      "texto": "Muy pronto · @francodiazb",
-      "voz": "Muy pronto en Edge y Chrome. Soy Franco, de EU Maker. Sígueme y lo ves primero.",
+      "visual": "Logo de loveLyrics arriba; debajo, «Franco Díaz · una herramienta de EU Maker» y el texto de salida en dos líneas grandes, SIN botón. Al pie, en UNA sola línea: «@francodiazb · ko-fi.com/eumaker». Fondo: la letra flotante desenfocada y oscurecida.",
+      "texto": "Consíguelo en Github · @francodiazb · ko-fi.com/eumaker",
+      "voz": "Ya lo puedes descargar desde mi repositorio de github, soy Franco Díaz, el EU Maker\n\nhttps://github.com/francodiazb21/loveLyrics\n\nsi te gustó, siempre puedes invitarme un café (aparece el enlace a kofy)\n\n",
       "recurso": "logo + captura: letra flotante sobre el escritorio, reutilizada de la escena 6, desenfocada",
       "anim": "fundido",
-      "notas": "VOZ: ElevenLabs «Franco». Crédito según la regla de nombres: EU Maker para el producto, Franco Díaz para la persona. NO está publicado: se dice «muy pronto» y se quita el botón (decidido). Fundido a negro de 0,5 s.",
-      "adjuntos": "",
-      "origen": "eleven:Franco",
-      "vozSeg": 4.737,
+      "notas": "Crédito según la regla de nombres: EU Maker para el producto, Franco Díaz para la persona. logo de github con el nombre del repositorio y KO-FI (decidido por el usuario): el cierre lo menciona con una línea pequeña, «ko-fi.com/eumaker», FUSIONADA con el TikTok en el pie para no añadir un quinto bloque. Va SOLO EN PANTALLA: el audio ya grabado no lo dice (dice lo mismo que la columna voz, que no lo incluía); si se quisiera en voz habría que regrabar esta escena. CAJA SEGURA (Gemini): subir todo el bloque 200 px; nada de texto en los últimos 250 px de abajo ni en los 120 px de la derecha, que es donde TikTok/Reels ponen la descripción, el usuario y la barra de audio. El pie va en el borde superior de la caja segura, nunca al ras. Fundido a negro de 0,5 s con la música bajando; cola máxima de 0,5 s.",
+      "adjuntos": "adjuntos/10.wav",
+      "vozSeg": 7.341,
+      "dicho": "Ya lo puedes descargar desde mi repositorio en GitHub. Soy Franco Díaz, el EU Maker. Si te gustó, siempre puedes invitarme un café.",
       "palabras": [
         {
           "t": 0.0,
-          "d": 0.16,
-          "w": "Muy"
+          "d": 0.22,
+          "w": "Ya"
         },
         {
-          "t": 0.16,
-          "d": 0.28,
-          "w": "pronto"
-        },
-        {
-          "t": 0.44,
-          "d": 0.16,
-          "w": "en"
-        },
-        {
-          "t": 0.6,
-          "d": 0.2,
-          "w": "Edge"
-        },
-        {
-          "t": 0.8,
-          "d": 0.2,
-          "w": "y"
-        },
-        {
-          "t": 1.0,
-          "d": 0.2,
-          "w": "Chrome."
-        },
-        {
-          "t": 1.64,
-          "d": 0.14,
-          "w": "Soy"
-        },
-        {
-          "t": 1.78,
-          "d": 0.26,
-          "w": "Franco,"
-        },
-        {
-          "t": 2.34,
-          "d": 0.05,
-          "w": "de"
-        },
-        {
-          "t": 2.38,
-          "d": 0.3,
-          "w": "EU"
-        },
-        {
-          "t": 2.68,
-          "d": 0.3,
-          "w": "Maker."
-        },
-        {
-          "t": 3.26,
-          "d": 0.46,
-          "w": "Sígueme"
-        },
-        {
-          "t": 3.72,
-          "d": 0.14,
-          "w": "y"
-        },
-        {
-          "t": 3.86,
-          "d": 0.1,
+          "t": 0.22,
+          "d": 0.12,
           "w": "lo"
         },
         {
-          "t": 3.96,
-          "d": 0.1,
-          "w": "ves"
+          "t": 0.34,
+          "d": 0.2,
+          "w": "puedes"
         },
         {
-          "t": 4.06,
+          "t": 0.54,
+          "d": 0.48,
+          "w": "descargar"
+        },
+        {
+          "t": 1.02,
+          "d": 0.14,
+          "w": "desde"
+        },
+        {
+          "t": 1.16,
+          "d": 0.16,
+          "w": "mi"
+        },
+        {
+          "t": 1.32,
+          "d": 0.5,
+          "w": "repositorio"
+        },
+        {
+          "t": 1.82,
+          "d": 0.08,
+          "w": "en"
+        },
+        {
+          "t": 1.9,
           "d": 0.3,
-          "w": "primero."
+          "w": "GitHub."
+        },
+        {
+          "t": 2.54,
+          "d": 0.18,
+          "w": "Soy"
+        },
+        {
+          "t": 2.72,
+          "d": 0.22,
+          "w": "Franco"
+        },
+        {
+          "t": 2.94,
+          "d": 0.42,
+          "w": "Díaz,"
+        },
+        {
+          "t": 3.5,
+          "d": 0.1,
+          "w": "el"
+        },
+        {
+          "t": 3.6,
+          "d": 0.1,
+          "w": "EU"
+        },
+        {
+          "t": 3.7,
+          "d": 0.24,
+          "w": "Maker."
+        },
+        {
+          "t": 4.64,
+          "d": 0.44,
+          "w": "Si"
+        },
+        {
+          "t": 5.08,
+          "d": 0.08,
+          "w": "te"
+        },
+        {
+          "t": 5.16,
+          "d": 0.54,
+          "w": "gustó,"
+        },
+        {
+          "t": 5.92,
+          "d": 0.1,
+          "w": "siempre"
+        },
+        {
+          "t": 6.02,
+          "d": 0.34,
+          "w": "puedes"
+        },
+        {
+          "t": 6.36,
+          "d": 0.42,
+          "w": "invitarme"
+        },
+        {
+          "t": 6.78,
+          "d": 0.06,
+          "w": "un"
+        },
+        {
+          "t": 6.84,
+          "d": 0.18,
+          "w": "café."
         }
-      ]
+      ],
+      "origen": "real (off)"
     }
   ]
 }
