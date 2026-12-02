@@ -1,3 +1,6 @@
 desktop/bin/
 desktop/obj/
 dist/
+
+# ajuste del render de este PC (boton de ajustes del editor de montaje)
+video/render-ajustes.cmd

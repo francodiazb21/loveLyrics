@@ -6,8 +6,9 @@ rem Guion: remotion\src\guion.json (herramientas\guion.js lo copia de la tarjeta
 rem Clips: remotion\public\capturas (herramientas\cortar.js). Antes de renderizar se puede mirar: cd remotion ^& npx remotion studio
 chcp 65001 >nul
 setlocal
-rem GPU para dibujar los cuadros (unas 2,4 veces mas rapido que la CPU con la RTX 3060); sin GPU: set "GL="
+rem GPU para dibujar los cuadros (unas 2,4 veces mas rapido que la CPU); se cambia con el boton de ajustes del editor de montaje
 set "GL=--gl=angle"
+if exist "%~dp0render-ajustes.cmd" call "%~dp0render-ajustes.cmd"
 set "FFBIN=%LOCALAPPDATA%\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin"
 where ffmpeg >nul 2>nul || set "PATH=%FFBIN%;%PATH%"
 cd /d "%~dp0remotion" || exit /b 1
