@@ -14,7 +14,8 @@ $t = [IO.File]::ReadAllText((Join-Path $root 'release\notas-release.md'), [Text.
 
 Push-Location $root
 try {
-  & gh release view "v$version" *> $null
+  # por cmd: en PowerShell 5.1 con Stop, cualquier texto de gh en stderr («release not found») corta el script
+  & cmd /c "gh release view v$version >nul 2>nul"
   if ($LASTEXITCODE -eq 0) {
     Write-Host "La versión v$version ya existe: se reemplazan sus archivos."
     & gh release upload "v$version" @files --clobber
