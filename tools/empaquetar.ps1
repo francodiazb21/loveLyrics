@@ -1,6 +1,7 @@
-﻿# Crea la versión descargable para Windows: dist\loveLyrics-<versión>-windows.zip
-# (extensión + programa de escritorio compilado autocontenido + instalador). Se sube a GitHub Releases.
-# Requisito solo en esta máquina: SDK de .NET 10. Uso: tools\empaquetar.cmd
+﻿# Crea la versión descargable para Windows: dist\loveLyrics-<versión>-instalador.exe (Inno Setup, release\loveLyrics.iss)
+# y dist\loveLyrics-<versión>-windows.zip (extensión + programa autocontenido + instalador .cmd).
+# Se suben a GitHub Releases con tools\publicar-release.cmd.
+# Requisitos solo en esta máquina: SDK de .NET 10 e Inno Setup 6. Uso: tools\empaquetar.cmd
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $m = Get-Content (Join-Path $root 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -57,6 +58,17 @@ try {
   }
 } finally { $z.Dispose() }
 $mb = [math]::Round((Get-Item $zip).Length / 1MB, 1)
+Write-Host "ZIP: $zip ($mb MB)" -ForegroundColor Green
+
+# Instalador .exe (Inno Setup 6: winget install JRSoftware.InnoSetup)
+$iscc = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+  "$env:ProgramFiles\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $iscc) { throw "Falta Inno Setup 6 para el instalador .exe (winget install JRSoftware.InnoSetup)" }
+Write-Host "Creando el instalador .exe ..."
+& $iscc /Q "/DVersion=$version" "/DExtId=$extId" "/DSrc=$out" "/O$dist" (Join-Path $root 'release\loveLyrics.iss')
+if ($LASTEXITCODE -ne 0) { throw "Falló Inno Setup" }
+$setup = Join-Path $dist "loveLyrics-$version-instalador.exe"
+$mb = [math]::Round((Get-Item $setup).Length / 1MB, 1)
 Write-Host ""
-Write-Host "Listo: $zip ($mb MB)" -ForegroundColor Green
-Write-Host "Súbelo a GitHub: Releases > Draft a new release > etiqueta v$version > adjunta el ZIP > Publish release."
+Write-Host "Listo: $setup ($mb MB)" -ForegroundColor Green
+Write-Host "Publicar: tools\publicar-release.cmd (sube el .exe y el ZIP a GitHub Releases con gh)."

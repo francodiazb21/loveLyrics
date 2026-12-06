@@ -64,19 +64,27 @@ otro programa.
   de Windows con el programa de escritorio.
 
 ## Instalación fácil (Windows)
-1. Descarga **`loveLyrics-<versión>-windows.zip`** de la [última versión](https://github.com/francodiazb21/loveLyrics/releases/latest)
-   y descomprímelo (clic derecho → **Extraer todo**).
-2. Doble clic en **`Instalar loveLyrics.cmd`**. Si Windows avisa «Windows protegió su PC», pulsa **Más información →
-   Ejecutar de todas formas** (el instalador no está firmado; el código es este repositorio).
-   Instala el programa de escritorio ya compilado (no hace falta .NET ni Node), copia la extensión a
-   `%LOCALAPPDATA%\loveLyrics\extension` y abre la página de extensiones del navegador.
-3. En esa página activa **Modo de desarrollador**, pulsa **Cargar descomprimida** y elige la carpeta que dice el
-   instalador (la ruta queda copiada: pégala con Ctrl+V).
+1. Descarga **`loveLyrics-<versión>-instalador.exe`** de la
+   [última versión](https://github.com/francodiazb21/loveLyrics/releases/latest) y ábrelo. Si Windows avisa «Windows
+   protegió su PC», pulsa **Más información → Ejecutar de todas formas** (el instalador no está firmado; el código es
+   este repositorio).
+2. Sigue el asistente. Instala el programa de escritorio ya compilado (no hace falta .NET ni Node), copia la extensión
+   a `%LOCALAPPDATA%\loveLyrics\extension`, la registra en Chrome y Edge y al pulsar **Finalizar** abre la página de
+   extensiones del navegador.
+3. Solo la primera vez: en esa página activa **Modo de desarrollador**, pulsa **Cargar descomprimida** y elige la
+   carpeta que dice el instalador (la ruta queda copiada: pégala con Ctrl+V). El navegador no deja instalar
+   extensiones de fuera de su tienda de otra forma.
 4. Recarga YouTube y pon un vídeo musical.
 
 Todo se instala solo para tu usuario, sin permisos de administrador. Para **actualizar**, ejecuta el instalador de
 la versión nueva y pulsa recargar en la extensión. Para **desinstalar**: Configuración → Aplicaciones → Aplicaciones
 instaladas → loveLyrics, y luego **Quitar** la extensión en el navegador.
+
+Sin .exe: la misma versión está como **`loveLyrics-<versión>-windows.zip`**; descomprímelo y haz doble clic en
+**`Instalar loveLyrics.cmd`**.
+
+Para publicar una versión (mantenedor): sube `version` en `manifest.json`, ejecuta `tools\empaquetar.cmd` (necesita
+el SDK de .NET 10 e Inno Setup 6) y luego `tools\publicar-release.cmd` (necesita `gh` con sesión iniciada).
 
 ## Instalación
 
