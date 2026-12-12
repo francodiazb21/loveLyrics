@@ -2,6 +2,7 @@
 globalThis.LL = globalThis.LL || {};
 LL.DEFAULTS = {
   enabled: true,
+  lang: 'auto',      // idioma de la interfaz: auto (el del navegador), es o en (ver i18n.js)
   fontSize: 28,      // px de la frase actual
   context: 2,        // frases visibles antes y después de la actual
   posX: 0.5,         // centro del panel, fracción del ancho de la ventana

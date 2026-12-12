@@ -4,6 +4,7 @@
   if (globalThis.__loveLyricsLoaded) return;
   globalThis.__loveLyricsLoaded = true;
 
+  const t = LL.t;
   const S = {
     settings: { ...LL.DEFAULTS },
     info: null,          // resultado de LL.identify()
@@ -31,7 +32,7 @@
     onMove: (posX, posY) => chrome.storage.sync.set({ posX, posY }),
     onPipSize: (pipW, pipH) => { if (alive()) chrome.storage.sync.set({ pipW, pipH }); },
     onPipChange: (open) => {
-      if (open && !S.info) setStatus('Esperando una canción…', 0);
+      if (open && !S.info) setStatus(t('Esperando una canción…'), 0);
       if (!open && !S.lines.length) setStatus('');
       refreshVisibility();
       startLoop(true);
@@ -87,7 +88,7 @@
   const desktopActive = () => desktopWanted() && S.desktop.status === 'ok';
 
   const dConfig = () => ({
-    type: 'config', fontSize: S.settings.fontSize, color: S.settings.color, context: S.settings.context,
+    type: 'config', lang: LL.lang, fontSize: S.settings.fontSize, color: S.settings.color, context: S.settings.context,
     gradient: S.settings.gradient, color2: S.settings.color2, outline: S.settings.outline,
     glow: S.settings.glow, glowColor: S.settings.glowColor, glowSize: S.settings.glowSize
   });
@@ -129,6 +130,7 @@
   // ---------- ajustes ----------
   (async () => {
     S.settings = await LL.loadSettings();
+    LL.setLang(S.settings.lang);
     overlay.applySettings(S.settings);
     refreshVisibility();
   })();
@@ -138,6 +140,7 @@
     for (const [k, { newValue }] of Object.entries(changes)) {
       if (k in LL.DEFAULTS) S.settings[k] = newValue ?? LL.DEFAULTS[k];
     }
+    LL.setLang(S.settings.lang);
     overlay.applySettings(S.settings);
     if ('enabled' in changes && !S.settings.enabled) overlay.closePip();
     if (wasWanted && !desktopWanted()) {
@@ -186,7 +189,7 @@
     S.loadedSig = sig; S.info = info; S.phase = 'searching'; S.lyrics = null; S.picked = false;
     S.candidates = null;
     S.lines = []; overlay.setLines([]); S.offset = 0; overlay.setOffset(0);
-    setStatus('Buscando letra…', 0);
+    setStatus(t('Buscando letra…'), 0);
 
     let queries = info.queries;
     const ovKey = 'ovr:' + info.videoId;
@@ -221,12 +224,12 @@
 
     if (!res?.ok) {
       S.phase = 'error';
-      setStatus('loveLyrics: error al buscar la letra');
+      setStatus(t('loveLyrics: error al buscar la letra'));
       return;
     }
     if (!res.result) {
       S.phase = 'notfound';
-      setStatus(`Sin letra para «${info.artist ? info.artist + ' – ' : ''}${info.track}»`);
+      setStatus(t('Sin letra para «{song}»', { song: (info.artist ? info.artist + ' – ' : '') + info.track }));
       return;
     }
     await applyLyrics(res.result);
@@ -280,7 +283,7 @@
       if (S.info) {
         S.info = null; S.loadedSig = null; S.lines = []; S.lyrics = null; S.phase = 'idle';
         S.picked = false; S.candidates = null; S.queries = [];
-        overlay.setLines([]); setStatus(overlay.pip ? 'Esperando una canción…' : '', 0);
+        overlay.setLines([]); setStatus(overlay.pip ? t('Esperando una canción…') : '', 0);
         desktopSend([{ type: 'hide' }]);
       }
     } else if (sig !== S.loadedSig && sig === S.pendingSig) {

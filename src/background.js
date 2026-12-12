@@ -7,7 +7,7 @@
 //   ovh     — https://api.lyrics.ovh        letras sin tiempos (último recurso)
 // Lo que devuelven se trata como texto: se valida el tipo, se recorta y se quitan caracteres de control.
 
-const CLIENT = 'loveLyrics 0.6.0 (browser extension)';
+const CLIENT = 'loveLyrics 0.8.0 (browser extension)';
 const TIMEOUT_MS = 8000;
 const MAX_TEXT = 60000;
 

@@ -2,6 +2,7 @@
 // escritorio, sin ventana ni fondo, siempre encima y dejando pasar los clics.
 // Lo abre el navegador (native messaging): mensajes JSON por stdin con 4 bytes de longitud delante.
 // Se cierra solo cuando el navegador corta la conexión. Prueba sin navegador: LoveLyricsDesktop.exe --demo
+// (con --lang=es o --lang=en, en ese idioma). Textos e idiomas: I18n.cs.
 // El desfase de la letra se puede corregir desde la bandeja (±0,5 s) o arrastrando la letra («Ajustar la letra con
 // el ratón»); el programa se lo devuelve a la extensión (setOffset), que lo guarda por canción.
 using System;
@@ -21,6 +22,7 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Effects;
 using System.Windows.Threading;
+using static LoveLyrics.I18n;
 
 namespace LoveLyrics;
 
@@ -33,6 +35,7 @@ static class Program
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         app.DispatcherUnhandledException += (_, e) => { LogError(e.Exception); e.Handled = true; };
         bool demo = args.Contains("--demo");
+        foreach (var a in args) if (a.StartsWith("--lang=")) Set(a[7..]);
         var win = new LyricsWindow();
         var host = new NativeHost(win);
         win.Host = host;
@@ -199,7 +202,7 @@ sealed class LyricsWindow : Window
     readonly DispatcherTimer toastTimer;
     readonly System.Windows.Forms.NotifyIcon tray;
     readonly System.Windows.Forms.ContextMenuStrip menu;
-    readonly System.Windows.Forms.ToolStripMenuItem moveItem, adjustItem, hideItem, offsetLabel, earlierItem, laterItem, resetOffsetItem;
+    readonly System.Windows.Forms.ToolStripMenuItem moveItem, adjustItem, hideItem, offsetLabel, earlierItem, laterItem, resetOffsetItem, resetItem, quitItem;
     readonly DispatcherTimer saveTimer;
     IntPtr hwnd;
 
@@ -298,23 +301,24 @@ sealed class LyricsWindow : Window
         SourceInitialized += (_, _) => { hwnd = new WindowInteropHelper(this).Handle; ApplyLock(); RestorePosition(); };
 
         // --- icono de la bandeja ---
-        offsetLabel = new System.Windows.Forms.ToolStripMenuItem("Desfase de la letra") { Enabled = false };
-        earlierItem = new System.Windows.Forms.ToolStripMenuItem("◀  Va tarde: adelantar 0,5 s");
+        offsetLabel = new System.Windows.Forms.ToolStripMenuItem { Enabled = false };
+        earlierItem = new System.Windows.Forms.ToolStripMenuItem();
         earlierItem.Click += (_, _) => ChangeOffset(-OffsetStep);
-        laterItem = new System.Windows.Forms.ToolStripMenuItem("▶  Va antes: retrasar 0,5 s");
+        laterItem = new System.Windows.Forms.ToolStripMenuItem();
         laterItem.Click += (_, _) => ChangeOffset(+OffsetStep);
-        resetOffsetItem = new System.Windows.Forms.ToolStripMenuItem("↺  Quitar el desfase");
+        resetOffsetItem = new System.Windows.Forms.ToolStripMenuItem();
         resetOffsetItem.Click += (_, _) => ChangeOffset(-offset);
-        adjustItem = new System.Windows.Forms.ToolStripMenuItem("Ajustar la letra con el ratón…");
+        adjustItem = new System.Windows.Forms.ToolStripMenuItem();
         adjustItem.Click += (_, _) => SetMode(mode == Mode.Adjust ? Mode.Locked : Mode.Adjust);
-        moveItem = new System.Windows.Forms.ToolStripMenuItem("Mover y cambiar tamaño");
+        moveItem = new System.Windows.Forms.ToolStripMenuItem();
         moveItem.Click += (_, _) => SetMode(mode == Mode.Move ? Mode.Locked : Mode.Move);
-        hideItem = new System.Windows.Forms.ToolStripMenuItem("Ocultar la letra") { CheckOnClick = true };
+        hideItem = new System.Windows.Forms.ToolStripMenuItem { CheckOnClick = true };
         hideItem.Click += (_, _) => { userHidden = hideItem.Checked; UpdateVisibility(); };
-        var resetItem = new System.Windows.Forms.ToolStripMenuItem("Volver abajo al centro");
+        resetItem = new System.Windows.Forms.ToolStripMenuItem();
         resetItem.Click += (_, _) => ResetPosition();
-        var quitItem = new System.Windows.Forms.ToolStripMenuItem("Salir");
+        quitItem = new System.Windows.Forms.ToolStripMenuItem();
         quitItem.Click += (_, _) => { Host?.Send(new { type = "bye" }); Quit(); };
+        ApplyTexts();
         menu = new System.Windows.Forms.ContextMenuStrip();
         menu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             offsetLabel, earlierItem, laterItem, resetOffsetItem, adjustItem, new System.Windows.Forms.ToolStripSeparator(),
@@ -338,6 +342,19 @@ sealed class LyricsWindow : Window
         UpdateVisibility();
     }
 
+    /// <summary>Textos fijos del menú en el idioma actual (los que cambian con el desfase, en RefreshMenu).</summary>
+    void ApplyTexts()
+    {
+        earlierItem.Text = T("◀  Va tarde: adelantar 0,5 s");
+        laterItem.Text = T("▶  Va antes: retrasar 0,5 s");
+        resetOffsetItem.Text = T("↺  Quitar el desfase");
+        adjustItem.Text = T("Ajustar la letra con el ratón…");
+        moveItem.Text = T("Mover y cambiar tamaño");
+        hideItem.Text = T("Ocultar la letra");
+        resetItem.Text = T("Volver abajo al centro");
+        quitItem.Text = T("Salir");
+    }
+
     static System.Drawing.Icon LoadTrayIcon()
     {
         try { return new System.Drawing.Icon(Path.Combine(AppContext.BaseDirectory, "icon.ico"), 16, 16); }
@@ -353,6 +370,7 @@ sealed class LyricsWindow : Window
         switch (type)
         {
             case "config":
+                if (Set(Str(m, "lang"))) { ApplyTexts(); RefreshMenu(); UpdateHint(); }
                 if (m.TryGetProperty("fontSize", out var fs) && fs.TryGetDouble(out var f)) fontSize = Math.Clamp(f, 10, 120);
                 if (m.TryGetProperty("context", out var cx) && cx.TryGetInt32(out var c)) context = Math.Clamp(c, 0, 6);
                 textColor = ParseColor(Str(m, "color"), textColor);
@@ -549,11 +567,11 @@ sealed class LyricsWindow : Window
         ShowToast();
     }
 
-    static string Secs(double s) => Math.Abs(s).ToString("0.0") + " s";
+    static string Secs(double s) => Num(Math.Abs(s)) + " s";
     static string FormatOffset(double s) => Math.Abs(s) < 0.05 ? "0 s" : (s > 0 ? "+" : "−") + Secs(s);
 
-    string OffsetText() => Math.Abs(offset) < 0.05 ? "Letra sin desfase"
-        : offset < 0 ? $"Letra adelantada {Secs(offset)}" : $"Letra retrasada {Secs(offset)}";
+    string OffsetText() => Math.Abs(offset) < 0.05 ? T("Letra sin desfase")
+        : offset < 0 ? T("Letra adelantada {0}", Secs(offset)) : T("Letra retrasada {0}", Secs(offset));
 
     void ShowToast()
     {
@@ -566,7 +584,7 @@ sealed class LyricsWindow : Window
     void RefreshMenu()
     {
         bool has = lines.Count > 0;
-        offsetLabel.Text = has ? $"Desfase de la letra: {FormatOffset(offset)}" : "Desfase: no hay letra cargada";
+        offsetLabel.Text = has ? T("Desfase de la letra: {0}", FormatOffset(offset)) : T("Desfase: no hay letra cargada");
         earlierItem.Enabled = laterItem.Enabled = adjustItem.Enabled = has;
         resetOffsetItem.Enabled = has && Math.Abs(offset) > 0.001;
         adjustItem.Checked = mode == Mode.Adjust;
@@ -653,8 +671,8 @@ sealed class LyricsWindow : Window
     }
 
     void UpdateHint() => hint.Text = mode == Mode.Adjust
-        ? $"{OffsetText()} · arrastra la letra hasta la frase que está sonando y suelta · rueda: ±0,1 s · Esc o clic derecho para terminar"
-        : "Arrastra para mover · cambia el tamaño desde la esquina · doble clic en el icono de la bandeja para fijar";
+        ? T("{0} · arrastra la letra hasta la frase que está sonando y suelta · rueda: ±0,1 s · Esc o clic derecho para terminar", OffsetText())
+        : T("Arrastra para mover · cambia el tamaño desde la esquina · doble clic en el icono de la bandeja para fijar");
 
     /// <summary>Fijada: los clics la atraviesan y nunca toma el foco. Si no, recibe el ratón.</summary>
     void ApplyLock()
@@ -745,7 +763,7 @@ sealed class LyricsWindow : Window
     {
         Handle(grad ? """{"type":"config","fontSize":30,"color":"#ffffff","color2":"#ff6eb4","gradient":true,"outline":"#2a0018","glow":true,"glowColor":"#ff2d8a","glowSize":16,"context":2}"""
             : """{"type":"config","fontSize":30,"color":"#ffffff","context":2}""");
-        var demo = new[] { "loveLyrics · modo de prueba", "La letra flota sobre el escritorio", "sin ventana y sin fondo", "la frase actual se ve entera", "y las demás se desvanecen", "doble clic en el icono de la bandeja", "para moverla a otra pantalla", "♪" };
+        var demo = new[] { T("loveLyrics · modo de prueba"), T("La letra flota sobre el escritorio"), T("sin ventana y sin fondo"), T("la frase actual se ve entera"), T("y las demás se desvanecen"), T("doble clic en el icono de la bandeja"), T("para moverla a otra pantalla"), "♪" };
         var payload = new { type = "lyrics", lines = demo.Select((t, i) => new { t = i * 2.5, text = t }) };
         Handle(JsonSerializer.Serialize(payload));
         Handle("""{"type":"state","t":0,"playing":true,"rate":1}""");

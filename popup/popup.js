@@ -1,5 +1,6 @@
 // Popup: estado de la canción detectada, desfase, corrección manual y apariencia.
 const $ = (id) => document.getElementById(id);
+const t = LL.t;
 
 async function activeTabId() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -16,30 +17,30 @@ async function send(msg) {
   }
 }
 
-const PHASES = {
-  idle: 'Abre un vídeo de YouTube.',
-  searching: 'Buscando letra…',
-  found: 'Letra encontrada',
-  notfound: 'No se encontró letra',
-  error: 'Error al buscar la letra'
-};
+// función y no constante: el idioma se sabe después de cargar los ajustes
+const phaseText = (phase, approx) => ({
+  idle: t('Abre un vídeo de YouTube.'),
+  searching: t('Buscando letra…'),
+  found: approx ? t('Letra encontrada (sin sincronizar: tiempos aproximados)') : t('Letra encontrada'),
+  notfound: t('No se encontró letra'),
+  error: t('Error al buscar la letra')
+})[phase] || '';
 
 const SOURCES = { lrclib: 'LRCLIB', netease: 'NetEase', ovh: 'lyrics.ovh' };
 const mmss = (sec) => (sec ? `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}` : '');
 
 function render(st) {
   if (!st || !st.onWatch) {
-    $('state').textContent = st ? PHASES.idle : 'Abre YouTube o YouTube Music (recarga la pestaña si ya estaba abierta).';
+    $('state').textContent = st ? phaseText('idle') : t('Abre YouTube o YouTube Music (recarga la pestaña si ya estaba abierta).');
     $('match').textContent = '';
     $('offsetBox').hidden = true; $('fixBox').hidden = true; $('sourceBox').hidden = true;
     return;
   }
   $('fixBox').hidden = false;
-  let state = PHASES[st.phase] || '';
-  if (st.phase === 'found' && st.approx) state += ' (sin sincronizar: tiempos aproximados)';
-  $('state').textContent = state;
-  $('match').textContent = st.match
-    ? `${st.match.artist} – ${st.match.track} · ${SOURCES[st.match.source] || st.match.source}${st.picked ? ' (elegida a mano)' : ''}`
+  $('state').textContent = phaseText(st.phase, st.approx);
+  const song = st.match && `${st.match.artist} – ${st.match.track} · ${SOURCES[st.match.source] || st.match.source}`;
+  $('match').textContent = song
+    ? (st.picked ? t('{song} (elegida a mano)', { song }) : song)
     : `${st.artist ? st.artist + ' – ' : ''}${st.track}`;
   renderCandidates(st);
   $('offsetBox').hidden = st.phase !== 'found';
@@ -58,12 +59,12 @@ function renderDesktop(d) {
   $('desktopRetry').hidden = !(d?.dismissed);
   $('desktopTake').hidden = !(mode === 'desktop' && d?.status === 'ok' && d.otherOwner);
   if (mode !== 'desktop' || !d) { el.textContent = ''; return; }
-  if (d.status === 'ok' && d.otherOwner) el.textContent = 'El escritorio muestra la letra de otra pestaña (la primera que sonó con música). Esta pestaña no se la quita.';
-  else if (d.status === 'ok') el.textContent = '✔ Programa de escritorio conectado. Para moverlo: doble clic en el icono de loveLyrics en la bandeja de Windows.';
-  else if (d.status === 'pending' || d.status === 'off') el.textContent = 'Conectando con el programa de escritorio…';
-  else if (d.dismissed) el.textContent = 'Cerraste el programa de escritorio; mientras tanto la letra se ve en la página.';
-  else if (/not found|no se encontr/i.test(d.error || '')) el.textContent = 'El programa de escritorio no está instalado: ejecuta desktop\\instalar.cmd (la letra se ve en la página mientras tanto).';
-  else el.textContent = 'Sin conexión con el programa de escritorio: ' + (d.error || '') + ' (la letra se ve en la página).';
+  if (d.status === 'ok' && d.otherOwner) el.textContent = t('El escritorio muestra la letra de otra pestaña (la primera que sonó con música). Esta pestaña no se la quita.');
+  else if (d.status === 'ok') el.textContent = t('✔ Programa de escritorio conectado. Para moverlo: doble clic en el icono de loveLyrics en la bandeja de Windows.');
+  else if (d.status === 'pending' || d.status === 'off') el.textContent = t('Conectando con el programa de escritorio…');
+  else if (d.dismissed) el.textContent = t('Cerraste el programa de escritorio; mientras tanto la letra se ve en la página.');
+  else if (/not found|no se encontr/i.test(d.error || '')) el.textContent = t('El programa de escritorio no está instalado: ejecuta desktop\\instalar.cmd (la letra se ve en la página mientras tanto).');
+  else el.textContent = t('Sin conexión con el programa de escritorio: {error} (la letra se ve en la página).', { error: t(d.error || '') });
 }
 
 // Lista de letras de todas las fuentes. Solo se rehace cuando cambia (el popup se refresca cada 1,5 s).
@@ -74,8 +75,8 @@ function renderCandidates(st) {
   $('clearPick').hidden = !st.picked;
   const list = st.candidates;
   $('sourceState').textContent = !list
-    ? 'Buscando en LRCLIB, NetEase y lyrics.ovh…'
-    : list.length ? 'Pulsa una para usarla en este vídeo (se recuerda).' : 'Ninguna fuente tiene otra letra para esta canción.';
+    ? t('Buscando en LRCLIB, NetEase y lyrics.ovh…')
+    : list.length ? t('Pulsa una para usarla en este vídeo (se recuerda).') : t('Ninguna fuente tiene otra letra para esta canción.');
   const sig = JSON.stringify(list);
   if (sig === candSig) return;
   candSig = sig;
@@ -86,18 +87,18 @@ function renderCandidates(st) {
     const b = document.createElement('button');
     b.type = 'button';
     if (c.current) b.classList.add('current');
-    const t = document.createElement('span'); t.className = 't';
-    t.textContent = `${c.artist} – ${c.track}`;
+    const name = document.createElement('span'); name.className = 't';
+    name.textContent = `${c.artist} – ${c.track}`;
     const m = document.createElement('span'); m.className = 'm';
     const src = document.createElement('span'); src.className = 'badge'; src.textContent = SOURCES[c.source] || c.source;
     const kind = document.createElement('span'); kind.className = 'badge' + (c.synced ? ' sync' : '');
-    kind.textContent = c.synced ? 'sincronizada' : 'sin tiempos';
+    kind.textContent = c.synced ? t('sincronizada') : t('sin tiempos');
     m.append(src, kind, [mmss(c.duration), c.album].filter(Boolean).join(' · '));
     const pv = document.createElement('span'); pv.className = 'p'; pv.textContent = c.preview;
-    b.append(t, m, pv);
-    b.title = c.current ? 'Es la letra que se está mostrando' : 'Usar esta letra';
+    b.append(name, m, pv);
+    b.title = c.current ? t('Es la letra que se está mostrando') : t('Usar esta letra');
     b.addEventListener('click', async () => {
-      $('state').textContent = 'Cargando la letra elegida…';
+      $('state').textContent = t('Cargando la letra elegida…');
       render(await send({ type: 'pick', key: c.key, withCandidates: true }));
     });
     li.append(b);
@@ -110,6 +111,15 @@ async function refresh() { render(await send({ type: 'status', withCandidates: t
 // ---------- ajustes ----------
 async function initSettings() {
   const s = await LL.loadSettings();
+  LL.setLang(s.lang);
+  LL.translatePage(document);
+  document.body.dataset.ready = '';
+  $('lang').value = s.lang;
+  // los textos fijos ya están traducidos: para cambiar de idioma se vuelve a cargar el popup
+  $('lang').addEventListener('change', async (e) => {
+    await chrome.storage.sync.set({ lang: e.target.value });
+    location.reload();
+  });
   $('enabled').checked = s.enabled;
   $('fontSize').value = s.fontSize; $('fontSizeOut').textContent = s.fontSize;
   $('context').value = s.context; $('contextOut').textContent = s.context;
@@ -168,18 +178,20 @@ $('offPlus').addEventListener('click', async () => render(await send({ type: 'of
 $('offReset').addEventListener('click', async () => render(await send({ type: 'resetOffset' })));
 $('fix').addEventListener('submit', async (e) => {
   e.preventDefault();
-  $('state').textContent = PHASES.searching;
+  $('state').textContent = phaseText('searching');
   render(await send({ type: 'override', artist: $('artist').value.trim(), track: $('track').value.trim() }));
 });
 $('clearPick').addEventListener('click', async () => {
-  $('state').textContent = PHASES.searching;
+  $('state').textContent = phaseText('searching');
   render(await send({ type: 'clearPick', withCandidates: true }));
 });
 $('clearFix').addEventListener('click', async () => {
-  $('state').textContent = PHASES.searching;
+  $('state').textContent = phaseText('searching');
   render(await send({ type: 'clearOverride' }));
 });
 
-initSettings();
-refresh();
-setInterval(refresh, 1500);
+// primero los ajustes: dicen el idioma y dónde se ve la letra
+initSettings().then(() => {
+  refresh();
+  setInterval(refresh, 1500);
+});

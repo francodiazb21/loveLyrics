@@ -1,5 +1,6 @@
 loveLyrics __VERSION__ para Windows
 ====================================
+(English below)
 
 La letra de la canción que suena en YouTube, sincronizada y transparente,
 sobre la página o directamente sobre el escritorio.
@@ -19,6 +20,10 @@ INSTALAR (unos 2 minutos)
 Después de instalar puedes borrar el ZIP y esta carpeta: todo queda en %LOCALAPPDATA%\loveLyrics.
 No hace falta instalar .NET ni nada más. Funciona con Chrome y Edge.
 
+IDIOMA
+loveLyrics sale en el idioma del navegador (español o inglés). Para cambiarlo: icono de loveLyrics en
+el navegador > Apariencia > Idioma.
+
 ACTUALIZAR
 Baja la versión nueva, ejecuta otra vez «Instalar loveLyrics.cmd» y pulsa recargar (la flecha
 circular) en loveLyrics, en la página de extensiones.
@@ -32,3 +37,43 @@ https://github.com/francodiazb21/loveLyrics
 
 Apóyame con un Ko-fi: https://ko-fi.com/eumaker
 Licencia MIT.
+
+
+------------------------------------------------------------------------
+ENGLISH
+
+Lyrics for the song playing on YouTube, synced and transparent,
+over the page or right on your desktop.
+
+INSTALL (about 2 minutes)
+1. Extract the whole ZIP (right-click > Extract All).
+2. Double-click "Instalar loveLyrics.cmd" (Install).
+   If Windows shows "Windows protected your PC": "More info" > "Run anyway"
+   (the installer isn't signed; the code is on GitHub).
+3. The installer opens your browser's extensions page. There:
+   - turn on "Developer mode" (Chrome: top right; Edge: left panel),
+   - click "Load unpacked" and choose the folder shown by the installer:
+       %LOCALAPPDATA%\loveLyrics\extension
+     (the path is already copied: paste it with Ctrl+V in the folder dialog).
+4. Reload YouTube and play a music video.
+
+After installing you can delete the ZIP and this folder: everything is in %LOCALAPPDATA%\loveLyrics.
+You don't need .NET or anything else. Works with Chrome and Edge.
+
+LANGUAGE
+loveLyrics uses your browser's language (Spanish or English). To change it: the loveLyrics icon in
+the browser > Appearance > Language.
+
+UPDATE
+Download the new version, run "Instalar loveLyrics.cmd" again and click reload (the circular arrow)
+on loveLyrics, on the extensions page.
+
+UNINSTALL
+Settings > Apps > Installed apps > loveLyrics > Uninstall
+(or "Desinstalar loveLyrics.cmd" in this folder). Then "Remove" the extension in the browser.
+
+HELP
+https://github.com/francodiazb21/loveLyrics
+
+Support me on Ko-fi: https://ko-fi.com/eumaker
+MIT License.

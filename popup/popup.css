@@ -1,6 +1,8 @@
 :root { color-scheme: light dark; --accent: #e8457c; --line: color-mix(in srgb, currentColor 18%, transparent); }
 * { box-sizing: border-box; }
 body { width: 320px; margin: 0; padding: 12px 14px; font: 13px/1.4 "Segoe UI", system-ui, sans-serif; }
+/* hasta saber el idioma (popup.js), para que no parpadee en español */
+body:not([data-ready]) { visibility: hidden; }
 header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
 h1 { font-size: 16px; margin: 0; flex: 1; }
 h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; opacity: .65; margin: 0 0 6px; }
@@ -17,6 +19,7 @@ output#offset { min-width: 52px; text-align: center; font-variant-numeric: tabul
 form input:not([type]) { width: 100%; font: inherit; padding: 5px 8px; margin-bottom: 6px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: inherit; }
 .field { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 .field input[type=range] { flex: 1; accent-color: var(--accent); }
+.field select { flex: 1; font: inherit; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--line); background: Field; color: FieldText; }
 .field output { width: 28px; text-align: right; font-variant-numeric: tabular-nums; }
 .cands { list-style: none; margin: 0 0 6px; padding: 0; max-height: 220px; overflow-y: auto; }
 .cands button { display: block; width: 100%; text-align: left; margin-bottom: 4px; padding: 6px 8px; background: transparent; color: inherit; border-color: var(--line); }

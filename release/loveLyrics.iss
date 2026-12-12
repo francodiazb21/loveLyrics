@@ -29,7 +29,7 @@ AppPublisherURL={#Repo}
 AppSupportURL={#Repo}
 AppUpdatesURL={#Repo}/releases/latest
 VersionInfoVersion={#Version}
-VersionInfoDescription=Instalador de loveLyrics
+VersionInfoDescription=loveLyrics Setup / Instalador
 DefaultDirName={localappdata}\loveLyrics
 DisableWelcomePage=no
 DisableDirPage=yes
@@ -44,17 +44,42 @@ SetupIconFile=..\desktop\icon.ico
 UninstallDisplayIcon={app}\desktop\LoveLyricsDesktop.exe
 UninstallDisplayName=loveLyrics
 WizardStyle=modern
+; sin preguntar: español si Windows está en español; si no, el primero de [Languages] (inglés). Probar: /LANG=en, /LANG=es
+ShowLanguageDialog=no
 Compression=lzma2/max
 SolidCompression=yes
 OutputBaseFilename=loveLyrics-{#Version}-instalador
 
 [Languages]
+Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
 
 [Messages]
-WelcomeLabel2=Se instalará loveLyrics {#Version} en este equipo:%n%n• el programa que muestra la letra transparente sobre el escritorio,%n• la extensión para Chrome y Edge.%n%nSe instala solo para tu usuario y no necesita permisos de administrador ni .NET.
+es.WelcomeLabel2=Se instalará loveLyrics {#Version} en este equipo:%n%n• el programa que muestra la letra transparente sobre el escritorio,%n• la extensión para Chrome y Edge.%n%nSe instala solo para tu usuario y no necesita permisos de administrador ni .NET.
+en.WelcomeLabel2=This will install loveLyrics {#Version} on your computer:%n%n• the app that shows transparent lyrics on your desktop,%n• the extension for Chrome and Edge.%n%nIt installs for your user only and needs neither administrator rights nor .NET.
 
-FinishedLabel=Al pulsar Finalizar se abre la página de extensiones del navegador para terminar, con los pasos de la página anterior (la carpeta de la extensión ya está copiada: Ctrl+V).
+; NoIcons: la que usa Inno cuando no se crean accesos directos (como aquí)
+es.FinishedLabelNoIcons=Al pulsar Finalizar se abre la página de extensiones del navegador para terminar, con los pasos de la página anterior (la carpeta de la extensión ya está copiada: Ctrl+V).
+en.FinishedLabelNoIcons=When you click Finish, the browser's extensions page opens so you can complete the steps from the previous page (the extension folder is already copied: Ctrl+V).
+
+[CustomMessages]
+es.OpenEdge=Abrir la página de extensiones de Edge
+en.OpenEdge=Open the Edge extensions page
+es.OpenChrome=Abrir la página de extensiones de Chrome
+en.OpenChrome=Open the Chrome extensions page
+es.StepsTitle=Último paso: la extensión del navegador
+en.StepsTitle=Last step: the browser extension
+es.StepsSubtitle=El programa ya está instalado. Lee esto antes de pulsar Siguiente.
+en.StepsSubtitle=The app is installed. Read this before clicking Next.
+es.StepsUpdate=Era una actualización. Para terminar:%n%n1. En la página de extensiones del navegador (se abre al pulsar Finalizar), pulsa la flecha circular (recargar) de loveLyrics.%n%n2. Recarga las pestañas de YouTube.
+en.StepsUpdate=This was an update. To finish:%n%n1. On the browser's extensions page (it opens when you click Finish), click the circular arrow (reload) on loveLyrics.%n%n2. Reload your YouTube tabs.
+; %1 = carpeta de la extensión
+es.StepsNew=El navegador no deja instalar extensiones de fuera de su tienda automáticamente, así que falta añadirla a mano (solo esta vez, menos de un minuto):%n%n1. Al pulsar Finalizar se abre la página de extensiones del navegador (si no, escribe edge://extensions o chrome://extensions en la barra de direcciones).%n%n2. Activa «Modo de desarrollador» (Edge: en el panel de la izquierda; Chrome: arriba a la derecha).%n%n3. Pulsa «Cargar descomprimida» y elige esta carpeta:%n      %1%n   Ya está copiada: pégala con Ctrl+V en la barra de direcciones del cuadro y pulsa «Seleccionar carpeta».%n%n4. Recarga las pestañas de YouTube y pon un vídeo musical.
+en.StepsNew=Browsers don't allow extensions from outside their store to be installed automatically, so you need to add it by hand (just this once, less than a minute):%n%n1. When you click Finish, the browser's extensions page opens (if not, type edge://extensions or chrome://extensions in the address bar).%n%n2. Turn on “Developer mode” (Edge: in the left panel; Chrome: top right).%n%n3. Click “Load unpacked” and choose this folder:%n      %1%n   It's already copied: paste it with Ctrl+V in the dialog's address bar and click “Select Folder”.%n%n4. Reload your YouTube tabs and play a music video.
+es.HostError=No se pudo escribir el registro del programa de escritorio.
+en.HostError=Couldn't write the desktop app's registration file.
+es.Uninstalled=loveLyrics se ha desinstalado. Tus ajustes se conservan en %1.%n%nFalta quitar la extensión del navegador: en edge://extensions o chrome://extensions, pulsa «Quitar» en loveLyrics.
+en.Uninstalled=loveLyrics has been uninstalled. Your settings are kept in %1.%n%nThe extension is still in your browser: on edge://extensions or chrome://extensions, click “Remove” on loveLyrics.
 
 [InstallDelete]
 ; la extensión se reemplaza entera (sin archivos viejos de versiones anteriores)
@@ -78,9 +103,9 @@ Type: filesandordirs; Name: "{app}\desktop"
 Type: dirifempty; Name: "{app}"
 
 [Run]
-Filename: "{code:EdgePath}"; Parameters: "edge://extensions"; Description: "Abrir la página de extensiones de Edge"; Flags: postinstall nowait skipifsilent; Check: HasEdge
-Filename: "{code:ChromePath}"; Parameters: "chrome://extensions"; Description: "Abrir la página de extensiones de Chrome"; Flags: postinstall nowait skipifsilent; Check: HasChromeOnly
-Filename: "{code:ChromePath}"; Parameters: "chrome://extensions"; Description: "Abrir la página de extensiones de Chrome"; Flags: postinstall nowait skipifsilent unchecked; Check: HasChromeAndEdge
+Filename: "{code:EdgePath}"; Parameters: "edge://extensions"; Description: "{cm:OpenEdge}"; Flags: postinstall nowait skipifsilent; Check: HasEdge
+Filename: "{code:ChromePath}"; Parameters: "chrome://extensions"; Description: "{cm:OpenChrome}"; Flags: postinstall nowait skipifsilent; Check: HasChromeOnly
+Filename: "{code:ChromePath}"; Parameters: "chrome://extensions"; Description: "{cm:OpenChrome}"; Flags: postinstall nowait skipifsilent unchecked; Check: HasChromeAndEdge
 
 [Code]
 var
@@ -183,7 +208,7 @@ begin
   Lines[6] := '}';
   // UTF-8 sin BOM: el navegador no acepta el BOM (y la ruta puede llevar tildes en el nombre de usuario)
   if not SaveStringsToUTF8FileWithoutBOM(ExpandConstant('{app}\desktop\{#HostName}.json'), Lines, False) then
-    RaiseException('No se pudo escribir el registro del programa de escritorio.');
+    RaiseException(CustomMessage('HostError'));
 end;
 
 procedure CopyToClipboard(const S: String);
@@ -199,8 +224,7 @@ end;
 
 procedure InitializeWizard;
 begin
-  StepsPage := CreateOutputMsgMemoPage(wpInfoAfter, 'Último paso: la extensión del navegador',
-    'El programa ya está instalado. Lee esto antes de pulsar Siguiente.', '', '');
+  StepsPage := CreateOutputMsgMemoPage(wpInfoAfter, CustomMessage('StepsTitle'), CustomMessage('StepsSubtitle'), '', '');
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
@@ -213,22 +237,9 @@ begin
     ExtDir := ExpandConstant('{app}\extension');
     CopyToClipboard(ExtDir);
     if IsUpdate then
-      StepsPage.RichEditViewer.Text :=
-        'Era una actualización. Para terminar:' + #13#10#13#10 +
-        '1. En la página de extensiones del navegador (se abre al pulsar Finalizar), pulsa la flecha circular ' +
-        '(recargar) de loveLyrics.' + #13#10#13#10 +
-        '2. Recarga las pestañas de YouTube.'
+      StepsPage.RichEditViewer.Text := CustomMessage('StepsUpdate')
     else
-      StepsPage.RichEditViewer.Text :=
-        'El navegador no deja instalar extensiones de fuera de su tienda automáticamente, así que falta ' +
-        'añadirla a mano (solo esta vez, menos de un minuto):' + #13#10#13#10 +
-        '1. Al pulsar Finalizar se abre la página de extensiones del navegador (si no, escribe ' +
-        'edge://extensions o chrome://extensions en la barra de direcciones).' + #13#10#13#10 +
-        '2. Activa «Modo de desarrollador» (Edge: en el panel de la izquierda; Chrome: arriba a la derecha).' + #13#10#13#10 +
-        '3. Pulsa «Cargar descomprimida» y elige esta carpeta:' + #13#10 +
-        '      ' + ExtDir + #13#10 +
-        '   Ya está copiada: pégala con Ctrl+V en la barra de direcciones del cuadro y pulsa «Seleccionar carpeta».' + #13#10#13#10 +
-        '4. Recarga las pestañas de YouTube y pon un vídeo musical.';
+      StepsPage.RichEditViewer.Text := FmtMessage(CustomMessage('StepsNew'), [ExtDir]);
   end;
 end;
 
@@ -249,7 +260,5 @@ begin
     end;
   end;
   if (CurUninstallStep = usPostUninstall) and not UninstallSilent then
-    MsgBox('loveLyrics se ha desinstalado. Tus ajustes se conservan en %APPDATA%\loveLyrics.' + #13#10#13#10 +
-      'Falta quitar la extensión del navegador: en edge://extensions o chrome://extensions, pulsa «Quitar» en loveLyrics.',
-      mbInformation, MB_OK);
+    MsgBox(FmtMessage(CustomMessage('Uninstalled'), ['%APPDATA%\loveLyrics']), mbInformation, MB_OK);
 end;

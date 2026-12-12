@@ -60,6 +60,8 @@ otro programa.
   para la misma canción en otros vídeos.
 - **Corregir artista/canción** a mano cuando el título del vídeo despista.
 - **Personalizable:** tamaño, número de frases visibles, color (con degradado), contorno y resplandor.
+- **En español y en inglés** (*also in English*): usa el idioma del navegador y se puede cambiar en el icono de la
+  extensión.
 - **Tres sitios donde verla:** dentro de la página, en una ventanita flotante siempre encima, o sobre el escritorio
   de Windows con el programa de escritorio.
 
@@ -159,6 +161,7 @@ Para probar el programa sin navegador: `%LOCALAPPDATA%\loveLyrics\desktop\LoveLy
   quita la elección.
 - **Corregir artista/canción** si la detección falló (se recuerda para ese vídeo).
 - Tamaño de letra, frases alrededor de la actual, color, degradado, contorno, resplandor y recolocar el panel.
+- **Idioma** (en «Apariencia»): Automático, Español o English. También cambia el del programa de escritorio.
 - **Mostrar la letra de esta pestaña** (cuando hay varias pestañas de YouTube con música).
 
 ### Sobre el escritorio (Windows)
@@ -221,10 +224,11 @@ ejecutar `desktop\instalar.cmd`.
 | `manifest.json` | Manifiesto de la extensión (Manifest V3) |
 | `src/background.js` | Service worker: búsqueda de letras, caché y puente con el programa de escritorio |
 | `src/content/` | Scripts de la página de YouTube: identificación, LRC, panel y sincronización |
+| `_locales/` | Descripción de la extensión en cada idioma (`manifest.json`) |
 | `popup/` | La ventana del icono de la extensión |
 | `icons/` | Iconos de la extensión |
 | `desktop/` | Programa de escritorio (C#/WPF, .NET 10) e instaladores `instalar.cmd` / `desinstalar.cmd` |
-| `tools/` | `make-icons.js` (regenera los PNG y `desktop/icon.ico`), `extension-key.js` (ID de la extensión) y `empaquetar.cmd` (crea el ZIP de la versión descargable en `dist/`) |
+| `tools/` | `make-icons.js` (regenera los PNG y `desktop/icon.ico`), `extension-key.js` (ID de la extensión), `comprobar-i18n.js` (textos sin traducir) y `empaquetar.cmd` (crea el ZIP de la versión descargable en `dist/`) |
 | `release/` | Instalador, desinstalador y LEEME que van dentro del ZIP descargable |
 | `video/` | Vídeo de presentación: guion, grabación con OBS, voz y montaje con Remotion (ver [video/herramientas/LEEME.md](video/herramientas/LEEME.md)) |
 | `docs/` | Imágenes de este README |
@@ -233,6 +237,9 @@ ejecutar `desktop\instalar.cmd`.
 - No hay paso de compilación para la extensión: edita los archivos y pulsa recargar en `chrome://extensions`.
 - Programa de escritorio: `dotnet build desktop` para compilar; `desktop\instalar.cmd` para instalar la versión
   compilada.
+- Textos: el español es el original y va dentro de `LL.t('…')` (extensión) o `T("…")` (escritorio); el inglés está en
+  `src/content/i18n.js` y `desktop/I18n.cs`, con el texto en español como clave. `node tools/comprobar-i18n.js` dice qué
+  falta por traducir.
 - Errores del programa de escritorio: `%APPDATA%\loveLyrics\error.log`.
 - Versión descargable: sube `version` en `manifest.json`, ejecuta `tools\empaquetar.cmd` y adjunta
   `dist\loveLyrics-<versión>-windows.zip` a una release nueva en GitHub (etiqueta `v<versión>`).

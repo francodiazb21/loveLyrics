@@ -22,7 +22,7 @@ if (Test-Path $zip) { Remove-Item $zip -Force }
 New-Item -ItemType Directory -Force (Join-Path $out 'extension'), (Join-Path $out 'programa') | Out-Null
 
 Write-Host "Extensión $version (ID $extId) ..."
-foreach ($p in 'manifest.json', 'src', 'popup', 'icons', 'LICENSE') {
+foreach ($p in 'manifest.json', '_locales', 'src', 'popup', 'icons', 'LICENSE') {
   Copy-Item (Join-Path $root $p) (Join-Path $out 'extension') -Recurse
 }
 

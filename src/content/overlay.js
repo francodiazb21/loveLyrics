@@ -58,13 +58,13 @@ LL.Overlay = class {
   :host([data-pip]) .view { flex: 1; height: auto !important; }
 </style>
 <div class="bar" part="bar">
-  <button class="grip" title="Arrastrar">⠿⠿</button>
-  <button class="minus" title="Letra antes (−0,5 s)">−</button>
-  <span class="off" title="Desfase de la letra">0.0 s</span>
-  <button class="plus" title="Letra después (+0,5 s)">+</button>
+  <button class="grip">⠿⠿</button>
+  <button class="minus">−</button>
+  <span class="off">0.0 s</span>
+  <button class="plus">+</button>
   <span class="tag"></span>
-  <button class="pip" title="Ventana flotante (Alt+L): siempre visible aunque cambies de pestaña o minimices, y la puedes llevar a otra pantalla">⧉ Flotante</button>
-  <button class="close" title="Ocultar loveLyrics">✕</button>
+  <button class="pip"></button>
+  <button class="close">✕</button>
 </div>
 <div class="view"><div class="list"></div></div>
 <div class="status"></div>`;
@@ -75,10 +75,24 @@ LL.Overlay = class {
     this.$('.close').addEventListener('click', () => { this.closePip(); this.onClose(); });
     this.$('.pip').addEventListener('click', () => this.togglePip());
     this.initDrag();
+    this.applyTexts();
 
     this.attach();
     document.addEventListener('fullscreenchange', () => this.attach());
     window.addEventListener('resize', () => this.relayout());
+  }
+
+  // Textos de la barra en el idioma actual. Se repite en applySettings: el panel se crea antes de saber el ajuste.
+  applyTexts() {
+    const t = LL.t;
+    this.$('.grip').title = t('Arrastrar');
+    this.$('.minus').title = t('Letra antes (−0,5 s)');
+    this.$('.off').title = t('Desfase de la letra');
+    this.$('.plus').title = t('Letra después (+0,5 s)');
+    this.$('.pip').title = t('Ventana flotante (Alt+L): siempre visible aunque cambies de pestaña o minimices, y la puedes llevar a otra pantalla');
+    this.$('.pip').textContent = t('⧉ Flotante');
+    this.$('.close').title = t('Ocultar loveLyrics');
+    this.$('.tag').textContent = this.approx ? t('aprox.') : '';
   }
 
   get pip() { return !!this.pipWin; }
@@ -92,12 +106,12 @@ LL.Overlay = class {
   async togglePip() {
     if (this.pipWin) { this.closePip(); return; }
     const dpip = window.documentPictureInPicture;
-    if (!dpip) { this.onError?.('Tu navegador no admite ventanas flotantes (Chrome/Edge 116 o superior).'); return; }
+    if (!dpip) { this.onError?.(LL.t('Tu navegador no admite ventanas flotantes (Chrome/Edge 116 o superior).')); return; }
     let win;
     try {
       win = await dpip.requestWindow({ width: this.settings.pipW, height: this.settings.pipH });
     } catch (err) {
-      this.onError?.('No se pudo abrir la ventana flotante: ' + (err?.message || err));
+      this.onError?.(LL.t('No se pudo abrir la ventana flotante: {error}', { error: err?.message || err }));
       return;
     }
     this.pipWin = win;
@@ -166,6 +180,7 @@ LL.Overlay = class {
 
   applySettings(s) {
     this.settings = { ...this.settings, ...s };
+    this.applyTexts();
     this.host.style.setProperty('--ll-color', this.settings.color);
     this.host.style.setProperty('--ll-color2', this.settings.color2);
     this.host.style.setProperty('--ll-outline', this.settings.outline);
@@ -186,8 +201,8 @@ LL.Overlay = class {
   setStatus(text) { this.statusEl.textContent = text || ''; this.statusEl.style.display = text ? '' : 'none'; }
 
   setLines(lines, { approx = false } = {}) {
-    this.lines = lines; this.current = -2;
-    this.$('.tag').textContent = approx ? 'aprox.' : '';
+    this.lines = lines; this.current = -2; this.approx = approx;
+    this.$('.tag').textContent = approx ? LL.t('aprox.') : '';
     this.list.replaceChildren(...lines.map((l) => {
       const div = document.createElement('div');
       div.className = 'line';

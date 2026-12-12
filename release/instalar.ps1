@@ -4,8 +4,11 @@
 # - Copia el programa de escritorio (ya compilado, no necesita .NET) a %LOCALAPPDATA%\loveLyrics\desktop
 # - Lo registra en Chrome y Edge (native messaging) y en «Aplicaciones instaladas» de Windows
 # - Abre la página de extensiones del navegador y deja la ruta de la carpeta en el portapapeles
-param([switch]$SinNavegador, [switch]$SinPausa)  # para pruebas
+param([switch]$SinNavegador, [switch]$SinPausa, [string]$Idioma)  # para pruebas
 $ErrorActionPreference = 'Stop'
+# textos en español o inglés según el idioma de Windows (-Idioma es|en para probar)
+if (-not $Idioma) { $Idioma = if ((Get-UICulture).TwoLetterISOLanguageName -eq 'es') { 'es' } else { 'en' } }
+function L($textoEs, $textoEn) { if ($Idioma -eq 'es') { $textoEs } else { $textoEn } }
 $version = '__VERSION__'
 $extId = '__EXT_ID__'
 $name = 'com.lovelyrics.desktop'
@@ -19,25 +22,26 @@ function Copy-Retry($from, $to) {
   for ($i = 1; ; $i++) {
     Get-Process LoveLyricsDesktop -ErrorAction SilentlyContinue | Stop-Process -Force
     try { Copy-Item $from $to -Recurse -Force -ErrorAction Stop; return }
-    catch { if ($i -ge 30) { throw "No se pudo copiar ($to): $_" }; Start-Sleep -Milliseconds 300 }
+    catch { if ($i -ge 30) { throw (L "No se pudo copiar ($to): $_" "Couldn't copy ($to): $_") }; Start-Sleep -Milliseconds 300 }
   }
 }
 
 try {
   Write-Host ""
-  Write-Host "  loveLyrics $version - instalación" -ForegroundColor Magenta
+  Write-Host (L "  loveLyrics $version - instalación" "  loveLyrics $version - setup") -ForegroundColor Magenta
   Write-Host ""
   if (-not (Test-Path (Join-Path $here 'extension\manifest.json'))) {
-    throw "No encuentro la carpeta «extension». Descomprime el ZIP entero antes de ejecutar el instalador."
+    throw (L "No encuentro la carpeta «extension». Descomprime el ZIP entero antes de ejecutar el instalador." `
+      "Can't find the extension folder. Extract the whole ZIP before running the installer.")
   }
   $update = Test-Path (Join-Path $extDest 'manifest.json')
 
-  Write-Host "Copiando la extensión a $extDest ..."
+  Write-Host (L "Copiando la extensión a $extDest ..." "Copying the extension to $extDest ...")
   New-Item -ItemType Directory -Force $extDest | Out-Null
   Get-ChildItem $extDest -Force | Remove-Item -Recurse -Force
   Copy-Item (Join-Path $here 'extension\*') $extDest -Recurse -Force
 
-  Write-Host "Copiando el programa de escritorio a $deskDest ..."
+  Write-Host (L "Copiando el programa de escritorio a $deskDest ..." "Copying the desktop app to $deskDest ...")
   New-Item -ItemType Directory -Force $deskDest | Out-Null
   Copy-Retry (Join-Path $here 'programa\*') $deskDest
   Copy-Item (Join-Path $here 'desinstalar.ps1') $base -Force
@@ -79,22 +83,40 @@ try {
   Set-Clipboard -Value $extDest
 
   Write-Host ""
-  Write-Host "Programa de escritorio instalado." -ForegroundColor Green
+  Write-Host (L "Programa de escritorio instalado." "Desktop app installed.") -ForegroundColor Green
   Write-Host ""
-  if ($update) {
-    Write-Host "Era una actualización. Para terminar:" -ForegroundColor Yellow
-    Write-Host "  1. En la página de extensiones del navegador, pulsa la flecha circular (recargar) de loveLyrics."
-    Write-Host "  2. Recarga las pestañas de YouTube."
+  if ($Idioma -eq 'es') {
+    if ($update) {
+      Write-Host "Era una actualización. Para terminar:" -ForegroundColor Yellow
+      Write-Host "  1. En la página de extensiones del navegador, pulsa la flecha circular (recargar) de loveLyrics."
+      Write-Host "  2. Recarga las pestañas de YouTube."
+    } else {
+      Write-Host "Falta añadir la extensión al navegador (solo esta vez):" -ForegroundColor Yellow
+      Write-Host "  1. En la página de extensiones que se va a abrir (si no se abre, escribe edge://extensions"
+      Write-Host "     o chrome://extensions en la barra de direcciones), activa «Modo de desarrollador»"
+      Write-Host "     (Chrome: arriba a la derecha. Edge: en el panel de la izquierda)."
+      Write-Host "  2. Pulsa «Cargar descomprimida» y elige esta carpeta:"
+      Write-Host "       $extDest" -ForegroundColor Cyan
+      Write-Host "     (ya está copiada: pega la ruta con Ctrl+V en la barra de direcciones del cuadro y pulsa"
+      Write-Host "     «Seleccionar carpeta»)."
+      Write-Host "  3. Recarga las pestañas de YouTube y pon un vídeo musical."
+    }
   } else {
-    Write-Host "Falta añadir la extensión al navegador (solo esta vez):" -ForegroundColor Yellow
-    Write-Host "  1. En la página de extensiones que se va a abrir (si no se abre, escribe edge://extensions"
-    Write-Host "     o chrome://extensions en la barra de direcciones), activa «Modo de desarrollador»"
-    Write-Host "     (Chrome: arriba a la derecha. Edge: en el panel de la izquierda)."
-    Write-Host "  2. Pulsa «Cargar descomprimida» y elige esta carpeta:"
-    Write-Host "       $extDest" -ForegroundColor Cyan
-    Write-Host "     (ya está copiada: pega la ruta con Ctrl+V en la barra de direcciones del cuadro y pulsa"
-    Write-Host "     «Seleccionar carpeta»)."
-    Write-Host "  3. Recarga las pestañas de YouTube y pon un vídeo musical."
+    if ($update) {
+      Write-Host "This was an update. To finish:" -ForegroundColor Yellow
+      Write-Host "  1. On the browser's extensions page, click the circular arrow (reload) on loveLyrics."
+      Write-Host "  2. Reload your YouTube tabs."
+    } else {
+      Write-Host "Now add the extension to your browser (just this once):" -ForegroundColor Yellow
+      Write-Host "  1. On the extensions page that is about to open (if it doesn't, type edge://extensions"
+      Write-Host "     or chrome://extensions in the address bar), turn on Developer mode"
+      Write-Host "     (Chrome: top right. Edge: in the left panel)."
+      Write-Host "  2. Click Load unpacked and choose this folder:"
+      Write-Host "       $extDest" -ForegroundColor Cyan
+      Write-Host "     (already copied: paste the path with Ctrl+V in the dialog's address bar and click"
+      Write-Host "     Select Folder)."
+      Write-Host "  3. Reload your YouTube tabs and play a music video."
+    }
   }
   Write-Host ""
 
@@ -106,21 +128,22 @@ try {
   if ($edge) { $browsers += , @('Edge', $edge, 'edge://extensions') }
   if ($chrome) { $browsers += , @('Chrome', $chrome, 'chrome://extensions') }
   $pick = $null
-  if ($SinNavegador) { $browsers = @() ; Write-Host "(prueba: no se abre el navegador)" }
+  if ($SinNavegador) { $browsers = @() ; Write-Host (L "(prueba: no se abre el navegador)" "(test: the browser is not opened)") }
   elseif ($browsers.Count -eq 1) { $pick = $browsers[0] }
   elseif ($browsers.Count -gt 1) {
-    $a = Read-Host "¿Qué navegador usas? [E] Edge / [C] Chrome (Intro = Edge)"
+    $a = Read-Host (L "¿Qué navegador usas? [E] Edge / [C] Chrome (Intro = Edge)" "Which browser do you use? [E] Edge / [C] Chrome (Enter = Edge)")
     $pick = if ($a -match '^\s*[cC]') { $browsers[1] } else { $browsers[0] }
   }
   if ($pick) {
-    Write-Host "Abriendo $($pick[2]) en $($pick[0]) ..."
+    Write-Host (L "Abriendo $($pick[2]) en $($pick[0]) ..." "Opening $($pick[2]) in $($pick[0]) ...")
     Start-Process $pick[1] $pick[2]
   } elseif (-not $SinNavegador) {
-    Write-Host "No encuentro Chrome ni Edge: abre chrome://extensions o edge://extensions a mano."
+    Write-Host (L "No encuentro Chrome ni Edge: abre chrome://extensions o edge://extensions a mano." `
+      "Chrome and Edge not found: open chrome://extensions or edge://extensions yourself.")
   }
 } catch {
   Write-Host ""
   Write-Host "Error: $_" -ForegroundColor Red
 }
 Write-Host ""
-if (-not $SinPausa) { Read-Host "Pulsa Intro para cerrar" | Out-Null }
+if (-not $SinPausa) { Read-Host (L "Pulsa Intro para cerrar" "Press Enter to close") | Out-Null }

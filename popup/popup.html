@@ -8,7 +8,7 @@
 <body>
   <header>
     <img src="../icons/icon-32.png" alt="" width="20" height="20">
-    <h1>loveLyrics</h1>
+    <h1 translate="no">loveLyrics</h1>
     <label class="switch" title="Mostrar letras">
       <input type="checkbox" id="enabled">
       <span></span>
@@ -24,7 +24,7 @@
     <h2>Sincronía</h2>
     <div class="row">
       <button id="offMinus" title="La letra va tarde: adelantarla 0,5 s">−0,5 s</button>
-      <output id="offset">0.0 s</output>
+      <output id="offset" translate="no">0.0 s</output>
       <button id="offPlus" title="La letra va antes: retrasarla 0,5 s">+0,5 s</button>
       <button id="offReset" class="ghost" title="Quitar desfase">↺</button>
     </div>
@@ -61,13 +61,18 @@
   <section>
     <h2>Ventana flotante del navegador</h2>
     <p class="muted">Para ver la letra en otra pestaña, con el navegador minimizado o en otra pantalla: en YouTube
-      pulsa <b>Alt+L</b> o el botón <b>⧉ Flotante</b> de la barrita que hay encima de la letra. La ventana queda siempre
+      pulsa <b translate="no">Alt+L</b> o el botón <b>⧉ Flotante</b> de la barrita que hay encima de la letra. La ventana queda siempre
       encima y la puedes arrastrar a cualquier monitor.</p>
     <label class="field">Fondo de la ventana <input type="color" id="pipBg"></label>
   </section>
 
   <section>
     <h2>Apariencia</h2>
+    <label class="field">Idioma <select id="lang">
+      <option value="auto">Automático</option>
+      <option value="es" translate="no">Español</option>
+      <option value="en" translate="no">English</option>
+    </select></label>
     <label class="field">Tamaño <input type="range" id="fontSize" min="16" max="56" step="1"> <output id="fontSizeOut"></output></label>
     <label class="field">Frases alrededor <input type="range" id="context" min="0" max="4" step="1"> <output id="contextOut"></output></label>
     <label class="field">Color <input type="color" id="color"></label>
@@ -80,11 +85,12 @@
 
   <a class="kofi" href="https://ko-fi.com/eumaker" target="_blank" rel="noopener" title="Invítame a un café en Ko-fi">☕ Apóyame con un Ko-fi</a>
 
-  <footer class="muted">Letras de <a href="https://lrclib.net" target="_blank" rel="noopener">LRCLIB</a>,
-    <a href="https://music.163.com" target="_blank" rel="noopener">NetEase Cloud Music</a> y
-    <a href="https://lyricsovh.docs.apiary.io" target="_blank" rel="noopener">lyrics.ovh</a></footer>
+  <footer class="muted">Letras de <a href="https://lrclib.net" target="_blank" rel="noopener" translate="no">LRCLIB</a>,
+    <a href="https://music.163.com" target="_blank" rel="noopener" translate="no">NetEase Cloud Music</a> y
+    <a href="https://lyricsovh.docs.apiary.io" target="_blank" rel="noopener" translate="no">lyrics.ovh</a></footer>
 
   <script src="../src/content/settings.js"></script>
+  <script src="../src/content/i18n.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
